@@ -1,22 +1,29 @@
 // Arribação · a página. Funciona sem este arquivo: sem ele, tudo vira lista e links comuns.
-// 1) a lamparina (capa, mapa, noite); 2) os cards dos lugares no mapa de 1800; 3) a esteira de folhetos em 3D
-// (three.js, MIT, local); 4) o roadmap como trilha; 5) os quatro caminhos para a protagonista.
-// Com movimento reduzido, nada se move. As cores da cena 3D e a fonte das capas vêm do CSS.
+// 1) a lamparina (capa, mapa, noite); 2) o mundo em 3D: o mapa de 1800 sobre o relevo real, com a câmera que
+// viaja de lugar em lugar (assets/js/mundo.js, three.js MIT, local, carregados sob demanda); 3) a esteira de
+// folhetos em 3D; 4) o roadmap como trilha; 5) os quatro caminhos para a protagonista; 6) os cards do mapa.
+// Com movimento reduzido, sem WebGL ou com o 3D desligado, nada de 3D: a página mostra tudo como lista e foto.
 const BASE = new URL(".", document.currentScript ? document.currentScript.src : location.href).href;
 const LINGUA = (document.documentElement.lang || "pt").slice(0, 2);
 const T = {
   pt: { escolhaLugar: "Escolha um nome no mapa para ler aqui o lugar real e a parte da página que ele abre.", nestaParte: "Nesta parte da página", aq: ["“", "”"], dicaCapaF: "Mova o cursor: a lamparina vai junto. Foto: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.", dicaCapaT: "Toque ou role a tela: a lamparina vai junto. Foto: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.",
         esteiraF: "A esteira do folheteiro, à noite. Mova a lamparina com o cursor; clique num folheto para ler.", esteiraT: "A esteira do folheteiro, à noite. Toque num folheto para ler.",
         painel: "Folheto aberto", fecharFolheto: "Fechar o folheto", fases: "Fases do roadmap", caminhos: "Os quatro caminhos para a protagonista", aDefinir: "a definir",
-        real: "Lugar real", noMapa: "No mapa:", irPara: "Ir para", fecharCard: "Fechar", capa: "Arribação · folheto n.º " },
+        real: "Lugar real", noMapa: "No mapa:", irPara: "Ir para", fecharCard: "Fechar", capa: "Arribação · folheto n.º ",
+        dica3dF: "Role a página: a câmera viaja pelo mapa de 1800, sobre o relevo real. Mova o cursor: a lamparina vai junto.", dica3dT: "Role a página: a câmera viaja pelo mapa de 1800, sobre o relevo real.",
+        creditoCena: "Mapa de Mariano Gregório do Amaral, 1800 (domínio público), sobre o relevo do Copernicus GLO-90, com a altura exagerada 20 vezes", sem3d: "Ver sem 3D", com3d: "Ver em 3D" },
   en: { escolhaLugar: "Choose a name on the map to read here about the real place and the part of the page it opens.", nestaParte: "In this part of the page", aq: ["“", "”"], dicaCapaF: "Move the cursor: the oil lamp goes with it. Photo: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.", dicaCapaT: "Touch or scroll: the oil lamp goes with you. Photo: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.",
         esteiraF: "The pamphlet seller’s mat, at night. Move the lamp with the cursor; click a folheto to read it.", esteiraT: "The pamphlet seller’s mat, at night. Tap a folheto to read it.",
         painel: "Open folheto", fecharFolheto: "Close the folheto", fases: "Roadmap phases", caminhos: "The four paths for the protagonist", aDefinir: "to be decided",
-        real: "Real place", noMapa: "On the map:", irPara: "Go to", fecharCard: "Close", capa: "Arribação · folheto no. " },
+        real: "Real place", noMapa: "On the map:", irPara: "Go to", fecharCard: "Close", capa: "Arribação · folheto no. ",
+        dica3dF: "Scroll down: the camera travels across the 1800 map, over the real terrain. Move the cursor: the oil lamp goes with it.", dica3dT: "Scroll down: the camera travels across the 1800 map, over the real terrain.",
+        creditoCena: "Map by Mariano Gregório do Amaral, 1800 (public domain), over Copernicus GLO-90 terrain, with height exaggerated 20 times", sem3d: "View without 3D", com3d: "View in 3D" },
   es: { escolhaLugar: "Elige un nombre en el mapa para leer aquí el lugar real y la parte de la página que abre.", nestaParte: "En esta parte de la página", aq: ["«", "»"], dicaCapaF: "Mueve el cursor: el candil va contigo. Foto: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.", dicaCapaT: "Toca o desplázate: el candil va contigo. Foto: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.",
         esteiraF: "La estera del vendedor de folhetos, de noche. Mueve el candil con el cursor; haz clic en un folheto para leerlo.", esteiraT: "La estera del vendedor de folhetos, de noche. Toca un folheto para leerlo.",
         painel: "Folheto abierto", fecharFolheto: "Cerrar el folheto", fases: "Fases de la hoja de ruta", caminhos: "Los cuatro caminos para el protagonista", aDefinir: "por definir",
-        real: "Lugar real", noMapa: "En el mapa:", irPara: "Ir a", fecharCard: "Cerrar", capa: "Arribação · folheto n.º " },
+        real: "Lugar real", noMapa: "En el mapa:", irPara: "Ir a", fecharCard: "Cerrar", capa: "Arribação · folheto n.º ",
+        dica3dF: "Desplázate: la cámara viaja por el mapa de 1800, sobre el relieve real. Mueve el cursor: el candil va contigo.", dica3dT: "Desplázate: la cámara viaja por el mapa de 1800, sobre el relieve real.",
+        creditoCena: "Mapa de Mariano Gregório do Amaral, 1800 (dominio público), sobre el relieve del Copernicus GLO-90, con la altura exagerada 20 veces", sem3d: "Ver sin 3D", com3d: "Ver en 3D" },
 }[LINGUA] || null;
 // O texto de cada parte ligada a um pino do mapa, guardado antes que os módulos abaixo transformem a página.
 const PARTES = {};
@@ -80,31 +87,41 @@ if (palcoMapa) {
   lamparina(palcoMapa, lume, "--mx", "--my", [42, 28]);
 }
 // a luz fraca que acompanha o ponteiro pela página
-if (!reduzir && fino) {
+if (!reduzir && fino && !document.documentElement.classList.contains("tem-3d")) {
   const g = document.createElement("div"); g.className = "luz-global"; g.setAttribute("aria-hidden", "true"); document.body.appendChild(g);
   let raf = 0, gx = 0, gy = 0;
   addEventListener("pointermove", (e) => { gx = e.clientX; gy = e.clientY; if (!raf) raf = requestAnimationFrame(() => { raf = 0; g.style.setProperty("--gx", gx + "px"); g.style.setProperty("--gy", gy + "px"); }); });
 }
 
-// 2) A esteira de folhetos em 3D
+// 2) O 3D só existe com WebGL, sem movimento reduzido e com o 3D ligado: a classe tem-3d vem do <head>.
+const raiz = document.documentElement;
+const tem3d = raiz.classList.contains("tem-3d");
+const celular = matchMedia("(max-width: 760px), (pointer: coarse)").matches;
+const carregar = (src) => new Promise((ok, erro) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = erro; document.head.appendChild(s); });
+let pThree = null;
+// antes de baixar o three.js, confere se o aparelho cria mesmo um contexto WebGL (o navegador pode ter o WebGL e recusá-lo)
+// WebGL só conta se for desenhado pela placa de vídeo: com o desenho feito no processador (o navegador avisa), fica a versão sem 3D
+const webglDeVerdade = () => { try { const c = document.createElement("canvas"), op = { failIfMajorPerformanceCaveat: true }; const gl = c.getContext("webgl2", op) || c.getContext("webgl", op); if (gl) gl.getExtension("WEBGL_lose_context")?.loseContext(); return !!gl; } catch (e) { return false; } };
+const carregarThree = () => (pThree ||= window.THREE ? Promise.resolve() : webglDeVerdade() ? carregar(BASE + "assets/js/three-arribacao.min.js") : Promise.reject(new Error("sem WebGL")));
+// A esteira de folhetos monta logo depois do mundo em 3D, num momento de folga (como na versão publicada,
+// os botões das encomendas já existem quando o teclado chega ao livro), ou quando o livro se aproxima,
+// se isso vier antes. Até lá, as encomendas são texto comum.
 const livro = document.querySelector("#livro");
 const lista = livro?.querySelector(".encomendas");
-const temWebGL = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } })();
-if (livro && lista && temWebGL) {
-  const s = document.createElement("script");
-  s.src = BASE + "assets/js/three-arribacao.min.js";
-  s.onload = () => montarEsteira().catch(() => {});
-  document.head.appendChild(s);
+let esteiraPedida = false;
+const pedirEsteira = () => { if (esteiraPedida || !tem3d || !livro || !lista || !T) return; esteiraPedida = true; carregarThree().then(montarEsteira).catch(() => {}); };
+if (tem3d && livro && lista && T) {
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); pedirEsteira(); } }, { rootMargin: "300% 0px" });
+  io.observe(livro);
 }
 
 const css = (n, d) => (getComputedStyle(document.documentElement).getPropertyValue(n).trim() || d);
 async function montarEsteira() {
-  const T = window.THREE; if (!T) return;
+  const T3 = window.THREE; if (!T3) return;
   const FONTE = css('--fonte-capa', '"Holtwood One SC", Georgia, serif');
   const COR = { fundo: css('--cena-fundo', '#0b0a09'), esteira: css('--cena-esteira', '#4a3021'), luz: css('--cena-luz', '#ffb060'), amb: css('--cena-ambiente', '#6b4a2a'), papel: css('--cena-papel', '#E5D3AE'), tinta: css('--cena-tinta', '#16130F'), destaque: css('--cena-destaque', '#A3422B') };
   const FORCA = Number(css('--cena-forca', '26')), AMB = Number(css('--cena-amb-forca', '0.35'));
   const encs = [...lista.querySelectorAll(".encomenda")].map((el) => ({ el, selo: el.querySelector(".selo").textContent, titulo: el.querySelector("h3").textContent, texto: el.querySelector("p:not(.selo)").textContent }));
-  try { await Promise.all([document.fonts.load('60px ' + FONTE), document.fonts.load('600 24px "Gabarito"')]); } catch {}
 
   // palco, painel e lista acessível
   const palco = document.createElement("div"); palco.className = "esteira-palco";
@@ -113,26 +130,30 @@ async function montarEsteira() {
   const painel = document.createElement("div"); painel.className = "esteira-painel"; painel.setAttribute("role", "region"); painel.setAttribute("aria-live", "polite"); painel.setAttribute("aria-label", T.painel);
   palco.append(dica, painel); lista.before(palco);
   livro.classList.add("com-3d");
+  // os botões existem antes da cena: o teclado pode chegar a eles enquanto a fonte das capas carrega;
+  // um clique nesse meio-tempo é atendido quando a cena fica pronta
+  let pronta = false, pedido = -1;
   const botoes = encs.map((e, i) => {
     const b = document.createElement("button"); b.type = "button"; b.textContent = e.titulo; b.setAttribute("aria-pressed", "false");
     const h3 = e.el.querySelector("h3"); h3.textContent = ""; h3.appendChild(b);
-    b.addEventListener("click", () => escolher(i, true));
+    b.addEventListener("click", () => (pronta ? escolher(i, true) : (pedido = i)));
     return b;
   });
+  try { await Promise.all([document.fonts.load('60px ' + FONTE), document.fonts.load('600 24px "Gabarito"')]); } catch {}
 
   // cena
-  const renderer = new T.WebGLRenderer({ antialias: true });
+  const renderer = new T3.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.outputColorSpace = T.SRGBColorSpace;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.outputColorSpace = T3.SRGBColorSpace;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T3.PCFShadowMap;
   renderer.domElement.setAttribute("aria-hidden", "true");
   palco.prepend(renderer.domElement);
-  const cena = new T.Scene(); cena.background = new T.Color(COR.fundo);
-  const cam = new T.PerspectiveCamera(38, 1, 0.1, 100);
-  const esteira = new T.Mesh(new T.PlaneGeometry(22, 14), new T.MeshStandardMaterial({ color: new T.Color(COR.esteira), roughness: 1 }));
+  const cena = new T3.Scene(); cena.background = new T3.Color(COR.fundo);
+  const cam = new T3.PerspectiveCamera(38, 1, 0.1, 100);
+  const esteira = new T3.Mesh(new T3.PlaneGeometry(22, 14), new T3.MeshStandardMaterial({ color: new T3.Color(COR.esteira), roughness: 1 }));
   esteira.rotation.x = -Math.PI / 2; esteira.receiveShadow = true; cena.add(esteira);
-  cena.add(new T.AmbientLight(new T.Color(COR.amb), AMB));
-  const luz = new T.PointLight(new T.Color(COR.luz), FORCA, 14, 1.6); luz.position.set(0, 2.4, 1); luz.castShadow = true; luz.shadow.mapSize.set(1024, 1024); cena.add(luz);
+  cena.add(new T3.AmbientLight(new T3.Color(COR.amb), AMB));
+  const luz = new T3.PointLight(new T3.Color(COR.luz), FORCA, 14, 1.6); luz.position.set(0, 2.4, 1); luz.castShadow = true; luz.shadow.mapSize.set(1024, 1024); cena.add(luz);
 
   const capaTextura = (e, i) => {
     const c = document.createElement("canvas"); c.width = 512; c.height = 732; const g = c.getContext("2d");
@@ -145,11 +166,11 @@ async function montarEsteira() {
     for (const p of palavras) { const t = linha ? linha + " " + p : p; if (g.measureText(t).width > 400 && linha) { g.fillText(linha, 56, y); y += 56; linha = p; } else linha = t; }
     g.fillText(linha, 56, y);
     g.font = '500 22px "Gabarito", sans-serif'; g.fillStyle = "#3d3226"; g.fillText(T.capa + (i + 1), 56, 668);
-    const tx = new T.CanvasTexture(c); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 4; return tx;
+    const tx = new T3.CanvasTexture(c); tx.colorSpace = T3.SRGBColorSpace; tx.anisotropy = 4; return tx;
   };
   const lugares = [[-4.6, -2.2, .08], [-1.6, -2.5, -.06], [1.5, -2.1, .05], [4.5, -2.4, -.09], [-4.4, 1.7, -.05], [-1.5, 1.9, .07], [1.6, 1.6, -.04], [4.6, 1.9, .06]];
   const folhetos = encs.map((e, i) => {
-    const m = new T.Mesh(new T.PlaneGeometry(2.3, 3.29), new T.MeshStandardMaterial({ map: capaTextura(e, i), roughness: .9 }));
+    const m = new T3.Mesh(new T3.PlaneGeometry(2.3, 3.29), new T3.MeshStandardMaterial({ map: capaTextura(e, i), roughness: .9 }));
     m.rotation.x = -Math.PI / 2; m.rotation.z = lugares[i][2];
     m.position.set(lugares[i][0], 0.02, lugares[i][1]);
     m.castShadow = true; m.receiveShadow = true; m.userData = { i, base: m.position.clone(), alvo: 0 };
@@ -162,7 +183,7 @@ async function montarEsteira() {
     const longe = w < 700 ? 1.55 : 1;
     cam.position.set(0, 14 * longe, 8.6 * longe); cam.lookAt(0, 0, 0.1); cam.updateProjectionMatrix(); desenhar();
   };
-  const ray = new T.Raycaster(), ptr = new T.Vector2(), chao = new T.Plane(new T.Vector3(0, 1, 0), 0), ponto = new T.Vector3();
+  const ray = new T3.Raycaster(), ptr = new T3.Vector2(), chao = new T3.Plane(new T3.Vector3(0, 1, 0), 0), ponto = new T3.Vector3();
   const sob = (e) => { const r = renderer.domElement.getBoundingClientRect(); ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, cam); };
   let escolhido = -1, quente = -1;
   function escolher(i, doTeclado) {
@@ -206,6 +227,7 @@ async function montarEsteira() {
   new IntersectionObserver(([e]) => { visivel = e.isIntersecting; if (visivel) animar(); }).observe(palco);
   new ResizeObserver(medir).observe(palco);
   medir(); animar();
+  pronta = true; if (pedido >= 0) escolher(pedido, true);
 }
 
 
@@ -303,11 +325,11 @@ if (navMapa && T) {
   const vazio = () => { card.removeAttribute("aria-labelledby"); card.setAttribute("aria-label", T.noMapa.replace(":", ""));
     card.innerHTML = `<div class="mapa-card-rolo"><p class="mapa-card-selo">${T.real}</p><p class="mapa-card-vazio">${T.escolhaLugar}</p></div>`; card.hidden = !lado.matches; };
   let pinoAberto = null;
-  const fechar = (devolver) => { if (pinoAberto) { pinoAberto.setAttribute("aria-expanded", "false"); if (devolver) pinoAberto.focus({ preventScroll: true }); } pinoAberto = null; vazio(); };
+  const fechar = (devolver) => { if (pinoAberto) { pinoAberto.setAttribute("aria-expanded", "false"); if (devolver) pinoAberto.focus({ preventScroll: true }); } pinoAberto = null; vazio(); if (mundo) mundo.focar(-1); };
   vazio();
   lado.addEventListener("change", () => { if (!pinoAberto) vazio(); });
-  for (const li of navMapa.querySelectorAll(".pino")) {
-    const a = li.querySelector("a"); if (!li.dataset.fato) continue;
+  [...navMapa.querySelectorAll(".pino")].forEach((li, indice) => {
+    const a = li.querySelector("a"); if (!li.dataset.fato) return;
     a.setAttribute("aria-expanded", "false"); a.setAttribute("aria-controls", "mapa-card");
     a.addEventListener("click", (e) => {
       e.preventDefault();
@@ -325,8 +347,77 @@ if (navMapa && T) {
       card.querySelector(".mapa-card-rolo").scrollTop = 0;
       a.setAttribute("aria-expanded", "true"); pinoAberto = a;
       card.querySelector(".mapa-card-fechar").addEventListener("click", () => fechar(true));
+      if (mundo) mundo.focar(indice); // em 3D, a câmera voa até o lugar
     });
-  }
+  });
   card.id = "mapa-card";
   addEventListener("keydown", (e) => { if (e.key === "Escape" && pinoAberto) fechar(true); });
+  // em 3D, a câmera deixa o lugar quando se rola para fora do mapa; o card vai junto (salvo se o foco estiver nele)
+  if (tem3d) new IntersectionObserver(([v]) => { if (!v.isIntersecting && pinoAberto && !card.contains(document.activeElement)) fechar(false); })
+    .observe(document.getElementById("mapa"));
+}
+
+
+// 7) O mundo em 3D. No computador, carrega logo depois da página; no celular, só quando se começa a rolar
+//    ou se pede o mapa. Até lá (e se algo falhar), a capa e o mapa são a foto e o mapa plano da versão sem 3D.
+let mundo = null, pMundo = null;
+function semMundo() {
+  // se a página já estava em 3D (o aparelho não deu conta), guarda o texto que está no alto da tela,
+  // para a leitura não pular quando a página volta a ser a versão sem 3D
+  let ancora = null, antes = 0;
+  for (const y of [12, innerHeight / 3, innerHeight / 2]) {
+    ancora = document.elementFromPoint(innerWidth / 2, y)?.closest("h2, h3, p, li, figure, dt, dd, blockquote");
+    if (ancora) { antes = ancora.getBoundingClientRect().top; break; }
+  }
+  raiz.classList.remove("tem-3d", "mundo-pronto", "no-mapa", "cena-canto");
+  raiz.setAttribute("data-3d", "nao");
+  document.querySelectorAll(".mundo, .placa, .cena-credito, .botao-3d").forEach((el) => el.remove());
+  document.querySelectorAll(".mapa-nav .pino").forEach((li) => { li.style.left = li.style.top = ""; li.classList.remove("pino-fora"); });
+  document.querySelectorAll(".opaco").forEach((el) => el.classList.remove("opaco"));
+  mundo = null;
+  const dica = document.querySelector(".dica-lamparina");
+  if (dica && T) dica.textContent = fino ? T.dicaCapaF : T.dicaCapaT;
+  if (ancora && ancora.isConnected) scrollTo({ top: scrollY + ancora.getBoundingClientRect().top - antes, behavior: "instant" });
+}
+function carregarMundo() {
+  if (!tem3d || !T) return null;
+  return (pMundo ||= carregarThree()
+    .then(() => carregar(BASE + "assets/js/mundo.js"))
+    .then(() => window.ARRIBACAO_MUNDO.iniciar({ base: BASE, celular, T, aoFalhar: semMundo, aoFicarPronto }))
+    .then((m) => { if (!m) semMundo(); mundo = m; return m; })
+    .catch(() => { semMundo(); return null; }));
+}
+function aoFicarPronto() {
+  const dica = document.querySelector(".dica-lamparina");
+  if (dica) dica.textContent = fino ? T.dica3dF : T.dica3dT;
+  if ("requestIdleCallback" in window) requestIdleCallback(pedirEsteira, { timeout: 2000 }); else setTimeout(pedirEsteira, 1000);
+}
+if (tem3d && T) {
+  // o que cobre a cena por inteiro: atrás disso a cena não precisa desenhar
+  document.querySelectorAll(".papel > section, .papel > .artigo-meta, .noite-palco, .inacia, .pilares, .livro, .roadmap, .regra, .faq, .convite, .rodape, .situacao").forEach((el) => el.classList.add("opaco"));
+  const ir = () => { carregarMundo(); };
+  if (!celular) {
+    const cedo = () => ("requestIdleCallback" in window ? requestIdleCallback(ir, { timeout: 1200 }) : setTimeout(ir, 300));
+    if (document.readyState === "complete") cedo(); else addEventListener("load", cedo, { once: true });
+  } else {
+    const rolou = () => { if (scrollY > innerHeight * 0.2) { removeEventListener("scroll", rolou); ir(); } };
+    addEventListener("scroll", rolou, { passive: true });
+    document.querySelectorAll('a[href="#mapa"], .mapa-nav a').forEach((a) => { a.addEventListener("click", ir); a.addEventListener("focus", ir); });
+  }
+  // pelo teclado: ao chegar aos pinos antes do mapa, a página vai até o mapa, e a câmera mostra o mapa inteiro
+  const navPinos = document.querySelector(".mapa-nav"), mesaMapa = document.querySelector(".mapa-mesa");
+  navPinos?.addEventListener("focusin", () => {
+    if (mesaMapa && raiz.classList.contains("mundo-pronto") && !raiz.classList.contains("no-mapa")) scrollTo({ top: mesaMapa.getBoundingClientRect().top + scrollY, behavior: "instant" });
+  });
+}
+// Ligar e desligar o 3D (fica guardado neste navegador). Só aparece onde o 3D é possível.
+const estado3d = raiz.getAttribute("data-3d");
+if (T && (estado3d === "sim" || estado3d === "desligado")) {
+  const b = document.createElement("button"); b.type = "button"; b.className = "botao-3d";
+  b.textContent = estado3d === "sim" ? T.sem3d : T.com3d;
+  b.addEventListener("click", () => {
+    try { if (estado3d === "sim") localStorage.setItem("arribacao-3d", "nao"); else localStorage.removeItem("arribacao-3d"); } catch {}
+    location.reload();
+  });
+  document.querySelector(".imprint .langs")?.after(b);
 }

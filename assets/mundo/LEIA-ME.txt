@@ -1,0 +1,29 @@
+Dados do mapa em 3D (relevo-512.js, relevo-256.js, mapa-1800.js, mapa-1024.js)
+
+O que é: a altitude real do terreno, reposicionada na geometria do mapa manuscrito de 1800
+(Mariano Gregório do Amaral, Mapa Geográphico da Capitania do Ceará, domínio público).
+Cada pixel corresponde a um ponto do mapa de 1800; a altitude foi lida no lugar real
+correspondente, calculado por uma interpolação (thin plate spline) a partir de 28 vilas
+escritas no mapa e das coordenadas delas hoje (erro médio de cerca de 18 km, que vem do próprio
+desenho de 1800). A borda do papel e a cartela do título ficam planas, com uma rampa suave de
+transição. Na página, a altura aparece exagerada 20 vezes.
+
+Formato: cada arquivo .js guarda uma imagem em base64 (data URL), para que a página funcione também
+aberta direto do disco (file://), onde o navegador bloqueia imagens locais no WebGL.
+- relevo-512.js e relevo-256.js (computador e celular): PNG de 8 bits por canal;
+  altitude em metros = (vermelho x 256 + verde) / 50.
+- mapa-1800.js: o mesmo JPEG de assets/img/mapa-ceara-1800.jpg, byte a byte.
+- mapa-1024.js (celular): o mesmo mapa reduzido para 1024 px de largura.
+
+Fonte: Copernicus DEM GLO-90 (versão 2021), ladrilhos do bucket público copernicus-dem-90m,
+reduzidos de 90 m para cerca de 1 km.
+
+produced using Copernicus WorldDEM™-90 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH
+2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+The organisations in charge of the Copernicus programme by law or by delegation do not incur any
+liability for any use of the Copernicus WorldDEM™-90.
+(As organizações responsáveis pelo programa Copernicus, por lei ou por delegação, não respondem
+por nenhum uso do Copernicus WorldDEM™-90.)
+
+Este uso não tem endosso do programa Copernicus, da ESA nem da União Europeia.

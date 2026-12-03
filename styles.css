@@ -376,3 +376,95 @@ h1{margin:0 0 22px}
 .rodape-sub{font:700 15px/1.3 var(--ui);color:var(--pergaminho);margin:20px 0 6px}
 .autoria,.como-feita{font-size:14px;line-height:1.6;color:var(--cinza)}
 .autoria [data-autor]{color:var(--pergaminho);font-weight:600}
+
+/* ===== O mundo em 3D: o mapa de 1800 sobre o relevo real (assets/js/mundo.js) =====
+   .tem-3d (posto no <head>): o aparelho pode ter 3D. Abre os vãos entre as folhas, por onde se vê a cena.
+   .mundo-pronto: a cena desenhou o primeiro quadro; somem a foto da capa e o mapa plano, que eram o pôster.
+   Sem WebGL, com movimento reduzido ou com o 3D desligado, nenhuma destas regras vale: é a página de sempre. */
+/* As folhas que cobrem a cena usam fundo com 99,5% de opacidade: com fundo 100% opaco, o Chrome dá a cena por
+   escondida também no vão acima de algumas seções (o livro, o convite) e pinta ali o fundo da página. */
+:root{--noite-cobre:rgba(11,10,9,.995)}
+.mundo{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:-1;opacity:0;transition:opacity 1.6s var(--sai);pointer-events:none}
+.mundo canvas{display:block;width:100%;height:100%}
+.mundo-pronto .mundo{opacity:1}
+.tem-3d .site-header{background:linear-gradient(rgba(11,10,9,.94),rgba(11,10,9,.78))}
+.botao-3d{min-height:36px;padding:2px 14px;font:600 12px/1 var(--ui);letter-spacing:.04em;background:transparent;color:var(--pergaminho);border:1px solid var(--linha);border-radius:18px;cursor:pointer}
+.botao-3d:hover{border-color:var(--ocre);color:var(--ocre)}
+.imprint .langs+.botao-3d{margin-left:-8px}
+
+/* a capa vira a tela de abertura: o pôster (a foto da noite) dá lugar à cena */
+.capa-noite{transition:opacity 1.6s var(--sai)}
+.mundo-pronto .capa-noite{opacity:0}
+.mundo-pronto .capa::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(11,10,9,.9) 0,rgba(11,10,9,.62) 38%,rgba(11,10,9,.1) 66%,rgba(11,10,9,0) 80%)}
+.tem-3d .capa{min-height:calc(100svh - 118px)}
+.tem-3d .situacao{position:relative;z-index:2;width:100%;background:var(--noite-cobre);border-top:1px solid var(--linha)}
+
+/* o mapa: a cena inteira, com os pinos do HTML por cima e o card ao lado (ou subindo, no celular) */
+.tem-3d .mapa{z-index:2}
+.mundo-pronto .mapa{padding:0}
+.mundo-pronto .mapa-cab{position:sticky;top:0;z-index:4;max-width:none;margin:0;padding:22px max(24px,calc((100% - 1240px)/2)) 26px;background:linear-gradient(rgba(11,10,9,.9),rgba(11,10,9,.72) 70%,rgba(11,10,9,0));pointer-events:none}
+.mundo-pronto .mapa-cab h2{font-size:clamp(34px,4vw,52px);margin-bottom:8px}
+.mundo-pronto .mapa-cab p{max-width:60ch;margin:0;font-size:17px;color:#d8ccb2}
+.mundo-pronto .mapa-mesa{width:100%;max-width:none;margin:0;min-height:150svh;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:0}
+.mundo-pronto .mapa-palco{grid-column:1/-1;grid-row:1;position:sticky;top:0;height:100svh;max-width:none;overflow:hidden}
+.mundo-pronto .mapa-palco>img,.mundo-pronto .mapa-lume{display:none}
+.mundo-pronto .mapa-card{background:rgba(229,211,174,.995);grid-column:2;grid-row:1;z-index:5;top:150px;margin:150px 24px 0 0;max-height:calc(100svh - 176px)}
+.mundo-pronto .legenda-mapa{position:sticky;bottom:0;z-index:4;width:100%;max-width:none;margin:0;padding:26px max(24px,calc((100% - 1240px)/2)) 12px;padding-right:min(46%,600px);background:linear-gradient(rgba(11,10,9,0),rgba(11,10,9,.82) 45%);color:#d8ccb2}
+.mundo-pronto .mapa-nav{opacity:0;transition:opacity .6s var(--sai)}
+.mundo-pronto.no-mapa .mapa-nav,.mundo-pronto .mapa-nav:focus-within{opacity:1}
+.mundo-pronto:not(.no-mapa) .mapa-nav .pino a{pointer-events:none}
+.mundo-pronto .pino{transition:opacity .3s}
+.mundo-pronto .pino-fora{opacity:0;pointer-events:none}
+.mundo-pronto .pino-borda::before{display:none}
+.mundo-pronto .pino-borda a{--dx:0px;--dy:0px;border-style:dashed}
+.mundo-pronto .pino::before{box-shadow:0 0 0 4px rgba(196,154,85,.3),0 0 18px rgba(255,176,96,.55)}
+.mundo-pronto .pino a{box-shadow:0 6px 18px rgba(0,0,0,.55)}
+@media (max-width:1179px){
+  .mundo-pronto .mapa-mesa{display:block;min-height:130svh}
+  /* a folha que sobe deixa a metade de cima para o lugar e os pinos */
+  .mundo-pronto .mapa-card{margin:0;top:auto;max-height:min(52svh,480px)}
+}
+
+/* o artigo: folhas soltas sobre o mapa; entre elas, o vão por onde a câmera viaja */
+.tem-3d .leitura{padding-top:0}
+.tem-3d .papel{background:none;box-shadow:none;padding:0;margin-top:46vh;color:var(--tinta)}
+.tem-3d .papel>.artigo-meta,.tem-3d .papel>section{background:rgba(229,211,174,.995);box-shadow:0 34px 60px -24px rgba(0,0,0,.75);padding-inline:clamp(22px,5vw,64px)}
+.tem-3d .papel>.artigo-meta{margin:0;padding-top:40px;padding-bottom:24px}
+.tem-3d .papel>section{margin:0;padding-top:34px;padding-bottom:18px}
+.tem-3d .papel>.artigo-meta{box-shadow:none}
+.tem-3d .papel>.artigo-meta+section{padding-top:0}
+.tem-3d .papel>section+section{margin-top:46vh}
+.tem-3d .indice{background:rgba(11,10,9,.84);padding:14px 16px;border:1px solid var(--linha)}
+.tem-3d .indice{top:20px;margin-top:46vh}
+
+/* os outros lugares do mapa: a noite (Rio Jaguaribe), as encomendas (Uruburetama), as dúvidas (Riacho do Sangue) e a volta */
+.tem-3d .noite,.tem-3d .livro,.tem-3d .faq{margin-top:46vh}
+.tem-3d .convite{margin-top:52vh}
+.tem-3d .noite{background:linear-gradient(rgba(11,10,9,0),rgba(11,10,9,.55) 90px,rgba(11,10,9,.8) 220px)}
+.tem-3d .noite-cab{position:relative;padding:40px 0 6px;text-shadow:0 2px 10px #000}
+.tem-3d .noite-palco{background:var(--noite-cobre)}
+.tem-3d .inacia,.tem-3d .livro,.tem-3d .roadmap,.tem-3d .regra,.tem-3d .faq,.tem-3d .rodape{background:var(--noite-cobre)}
+.tem-3d .pilares{background-color:rgba(74,48,33,.995)}
+.tem-3d .convite{background-color:rgba(138,63,42,.995)}
+
+/* a placa do lugar e o crédito da cena */
+.placa{position:fixed;left:24px;top:0;z-index:6;display:flex;flex-direction:column;gap:3px;max-width:min(380px,calc(100% - 48px));padding:12px 18px 13px 16px;border-left:3px solid var(--ocre);background:rgba(11,10,9,.86);color:var(--pergaminho);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .6s var(--sai);pointer-events:none}
+.placa.viva{opacity:1;transform:none}
+.placa-selo{font:600 11px/1.2 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ocre)}
+.placa-nome{font:400 32px/1.02 var(--madeira)}
+.placa-mapa{font:13px/1.4 var(--ui);color:#d8ccb2}
+.cena-credito{position:fixed;right:14px;bottom:8px;z-index:6;margin:0;max-width:min(560px,56%);font:12px/1.4 var(--ui);color:#d8ccb2;text-align:right;text-shadow:0 1px 3px #000,0 0 8px #000;opacity:0;transition:opacity .5s;pointer-events:none}
+.mundo-pronto.cena-canto .cena-credito{opacity:1}
+@media (max-width:760px){
+  .tem-3d .papel,.tem-3d .papel>section+section,.tem-3d .noite,.tem-3d .livro,.tem-3d .faq{margin-top:36vh}
+  .tem-3d .indice{margin-top:0}
+  .tem-3d .convite{margin-top:40vh}
+  .tem-3d .papel>.artigo-meta,.tem-3d .papel>section{padding-inline:18px}
+  .mundo-pronto .capa::before{background:linear-gradient(0deg,rgba(11,10,9,.94) 0,rgba(11,10,9,.7) 52%,rgba(11,10,9,.15) 100%)}
+  .mundo-pronto .mapa-cab{padding:14px 16px 30px}
+  .mundo-pronto .mapa-cab h2{font-size:30px;margin-bottom:4px}
+  .mundo-pronto .mapa-cab p{font-size:14.5px;line-height:1.45}
+  .placa{left:12px;padding:9px 14px 10px 12px}
+  .placa-nome{font-size:25px}
+  .cena-credito{left:12px;right:12px;max-width:none;bottom:6px;font-size:10.5px;text-align:left}
+}
