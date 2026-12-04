@@ -1,8 +1,12 @@
 // Arribação · o mundo em 3D (three.js r187, licença MIT, nesta pasta). Carregado sob demanda por script.js.
 // O mapa manuscrito de 1800 (Mariano Gregório do Amaral, domínio público) assentado sobre o relevo real do Ceará
-// (Copernicus GLO-90), à noite, sob a lua e uma lamparina. A rolagem leva a câmera de lugar em lugar; os pinos
-// do mapa continuam sendo os links do HTML, só reposicionados sobre a cena. Nenhum texto da página mora aqui:
-// a cena é apresentação, e sem ela (sem WebGL, com movimento reduzido ou com o 3D desligado) a página mostra tudo.
+// (Copernicus GLO-90), à noite, sob a lua e uma lamparina. A câmera só se move quando alguém escolhe um lugar (um nome
+// sobre o mapa, o roteiro ou o card): ela voa direto, rente ao relevo, e a rolagem só rola a página. Atrás da leitura,
+// a cena fica parada. Perto de um lugar, a povoação sobe do papel em miniatura (vilas.js e os
+// arquivos de cada vila, feitos à mão a partir de fotos e documentos reais, carregados só quando a câmera chega
+// perto); ao se afastar, ela recolhe. Rios e caminhos são os que o mapa de 1800 desenha.
+// Nenhum texto da página mora aqui: a cena é apresentação, e sem ela (sem WebGL, com movimento reduzido ou com o
+// 3D desligado) a página mostra tudo. Os nomes sobre a cena são cópias decorativas dos links do roteiro.
 (() => {
   "use strict";
   const T3 = window.THREE;
@@ -14,12 +18,34 @@
   const liso = (t) => t * t * t * (t * (t * 6 - 15) + 10);
   const lim = (v, a, b) => Math.min(b, Math.max(a, v));
   const mix = (a, b, t) => a + (b - a) * t;
+  const suave = (a, b, v) => { const t = lim((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const giro = (d) => { d %= 360; if (d > 180) d -= 360; if (d < -180) d += 360; return d; };
 
-  // ---------- dados locais (em .js, para funcionar também aberto por file://, sem servidor) ----------
+  // As povoações, na ordem dos pinos. sitio: onde a vila assenta, em unidades a partir do pino do mapa (o desenho de
+  // 1800 erra uns 18 km, e o relevo encaixado nele às vezes põe a vila em cima da serra; a vila vai para o pé dela).
+  // vila: o arquivo de assets/mundo/ com a maquete (null enquanto não houver). az: de que lado a câmera olha a vila.
+  // raio: o chão da vila é aplanado nesse raio, como a base de uma maquete (o relevo em volta continua o real).
+  const LUGARES = [
+    { id: "jardim", sitio: [3.9, -3.7], vila: "vila-jardim", az: -105, raio: 2.4 },
+    { id: "crato", sitio: [-5.4, 1.2], vila: "vila-crato", az: 0, raio: 3.0 },
+    { id: "ico", sitio: [-2.4, 0.5], vila: "vila-ico", az: -18, raio: 3.4 },
+    { id: "inhamuns", sitio: [0.5, -1.2], vila: "vila-inhamuns", az: 10, raio: 3.0 },
+    { id: "jaguaribe", sitio: [0.82, 0.52], vila: "vila-jaguaribe", az: 46, raio: 3.0 },
+    { id: "uruburetama", sitio: [-0.91, 1.71], vila: "vila-uruburetama", az: 180, raio: 2.6 },
+    { id: "riacho-do-sangue", sitio: [0.82, -1.66], vila: "vila-riacho-do-sangue", az: -10, raio: 2.8 },
+  ];
+
+  // ---------- dados locais ----------
+  // Por http(s), os arquivos binários (o mapa é o mesmo JPEG da página, que o navegador já pode ter guardado).
+  // Aberta do disco (file://), o navegador não deixa o WebGL usar imagens locais: aí vêm os mesmos dados em .js.
   function carregarScript(src) {
     return new Promise((ok, erro) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = erro; document.head.appendChild(s); });
   }
-  async function dado(base, nome) {
+  const porRede = /^https?:$/.test(location.protocol);
+  async function dado(base, nome, arquivo) {
+    if (porRede && arquivo) {
+      try { const r = await fetch(base + arquivo); if (r.ok) return await r.blob(); } catch (e) { /* cai no .js */ }
+    }
     const D = (window.ARRIBACAO_DADOS = window.ARRIBACAO_DADOS || {});
     if (!D[nome]) await carregarScript(base + "assets/mundo/" + nome + ".js");
     const url = D[nome]; delete D[nome];
@@ -41,7 +67,11 @@
   async function iniciar(op) {
     const { base, celular, T, aoFalhar } = op;
     const raiz = document.documentElement;
-    const [rBlob, mBlob] = await Promise.all([dado(base, celular ? "relevo-256" : "relevo-512"), dado(base, celular ? "mapa-1024" : "mapa-1800")]);
+    const [rBlob, mBlob] = await Promise.all([
+      dado(base, celular ? "relevo-256" : "relevo-512", celular ? "assets/mundo/relevo-256.png" : "assets/mundo/relevo-512.png"),
+      dado(base, celular ? "mapa-1024" : "mapa-1800", celular ? "assets/mundo/mapa-1024.jpg" : "assets/img/mapa-ceara-1800.jpg"),
+      carregarScript(base + "assets/mundo/caminhos.js").catch(() => {}),
+    ]);
     const R = await lerRelevo(rBlob);
     const bmpMapa = await createImageBitmap(mBlob, { imageOrientation: "flipY" });
 
@@ -51,8 +81,30 @@
       const x0 = Math.floor(x), y0 = Math.floor(y), x1 = Math.min(R.w - 1, x0 + 1), y1 = Math.min(R.h - 1, y0 + 1), fx = x - x0, fy = y - y0, m = R.m, w = R.w;
       return (m[y0 * w + x0] * (1 - fx) + m[y0 * w + x1] * fx) * (1 - fy) + (m[y1 * w + x0] * (1 - fx) + m[y1 * w + x1] * fx) * fy;
     };
-    const altura = (x, z) => altM(x / LARG + 0.5, z / PROF + 0.5) * ESC;
+    const alturaReal = (x, z) => altM(x / LARG + 0.5, z / PROF + 0.5) * ESC;
     const noPapel = (u, v) => new T3.Vector3((u - 0.5) * LARG, 0, (v - 0.5) * PROF);
+    // os patamares das vilas: no raio da vila, o chão fica na altura média do lugar; em volta, volta ao relevo real
+    const patamares = [];
+    {
+      const pinosCss = [...document.querySelectorAll(".mapa-nav .pino")];
+      LUGARES.forEach((L, i) => {
+        if (!L.vila || !L.raio || !pinosCss[i]) return;
+        const cs = getComputedStyle(pinosCss[i]);
+        const p = noPapel(parseFloat(cs.getPropertyValue("--x")) / 100, parseFloat(cs.getPropertyValue("--y")) / 100);
+        const x = p.x + L.sitio[0], z = p.z + L.sitio[1];
+        let soma = 0, n = 0;
+        for (let a = -L.raio; a <= L.raio; a += 0.25) for (let b = -L.raio; b <= L.raio; b += 0.25) if (a * a + b * b <= L.raio * L.raio) { soma += alturaReal(x + a, z + b); n++; }
+        patamares.push({ x, z, r: L.raio, R: L.raio + 1.6, h: soma / n });
+      });
+    }
+    const altura = (x, z) => {
+      let y = alturaReal(x, z);
+      for (const p of patamares) {
+        const d = Math.hypot(x - p.x, z - p.z); if (d >= p.R) continue;
+        y = mix(p.h, y, suave(p.r, p.R, d));
+      }
+      return y;
+    };
 
     // ---------- palco ----------
     const palco = document.createElement("div"); palco.className = "mundo"; palco.setAttribute("aria-hidden", "true");
@@ -61,6 +113,7 @@
       renderer = new T3.WebGLRenderer({ antialias: !celular, powerPreference: "high-performance" });
     } catch (e) { aoFalhar && aoFalhar(e); return null; }
     let dpr = Math.min(devicePixelRatio || 1, celular ? 1.5 : 2);
+    let semDesfoque = false;
     renderer.setPixelRatio(dpr);
     renderer.outputColorSpace = T3.SRGBColorSpace;
     renderer.shadowMap.enabled = !celular; renderer.shadowMap.type = T3.PCFShadowMap;
@@ -70,7 +123,7 @@
 
     const cena = new T3.Scene(); cena.background = new T3.Color(NOITE);
     cena.fog = new T3.FogExp2(NOITE, 0.004);
-    const cam = new T3.PerspectiveCamera(40, 1, 0.5, 600);
+    const cam = new T3.PerspectiveCamera(40, 1, 0.2, 600);
 
     // o papel do mapa, levantado pelo relevo real
     const tex = new T3.Texture(bmpMapa); tex.flipY = false; tex.colorSpace = T3.SRGBColorSpace;
@@ -89,12 +142,11 @@
     const CEU = 0.34, LUA = 0.85;
     const ceu = new T3.HemisphereLight(0x9c8c70, 0x0b0a09, CEU); cena.add(ceu);
     const lua = new T3.DirectionalLight(0xcfc8ba, LUA);
-    lua.position.set(-55, 38, -42);
-    if (!celular) {
-      lua.castShadow = true; lua.shadow.mapSize.set(2048, 2048);
-      const sc = lua.shadow.camera; sc.left = -78; sc.right = 78; sc.top = 78; sc.bottom = -78; sc.near = 1; sc.far = 220;
-      lua.shadow.bias = -0.0006; lua.shadow.normalBias = 0.04;
-    }
+    const LUA_DIR = new T3.Vector3(-55, 38, -42);
+    // de perto, a lua vem mais da frente e da esquerda: o relevo ainda ganha sombra, e as fachadas das vilas recebem luz
+    const LUA_PERTO = new T3.Vector3(-48, 44, 34), luaDir = new T3.Vector3();
+    lua.position.copy(LUA_DIR);
+    if (!celular) { lua.castShadow = true; lua.shadow.mapSize.set(2048, 2048); lua.shadow.camera.near = 1; lua.shadow.camera.far = 220; }
     cena.add(lua); cena.add(lua.target);
     const lamp = new T3.PointLight(0xffb060, 0, 30, 1.25); cena.add(lamp);
 
@@ -108,247 +160,444 @@
     const mCinza = new T3.PointsMaterial({ color: 0xc9bba0, size: celular ? 0.17 : 0.13, map: disco, transparent: true, opacity: 0, depthWrite: false, sizeAttenuation: true });
     const cinza = new T3.Points(gCinza, mCinza); cinza.frustumCulled = false; cena.add(cinza);
 
+    // ---------- rios e caminhos do mapa de 1800 (assets/mundo/caminhos.js), em fitas sobre o relevo ----------
+    // Os pontos estão em pixels do mapa de 1800 x 1810, traçados sobre o desenho de Mariano Gregório do Amaral.
+    const fitas = [];
+    function fita(pts, largura, material, elev, cortes) {
+      // reamostra a cada ~0.12 unidade e assenta cada ponto no relevo
+      const P = pts.map(([px, py]) => noPapel(px / 1800, py / 1810));
+      const todas = [];
+      for (let k = 0; k < P.length - 1; k++) {
+        const a = P[k], b = P[k + 1], n = Math.max(1, Math.ceil(a.distanceTo(b) / 0.12));
+        for (let j = 0; j < n; j++) todas.push(a.clone().lerp(b, j / n));
+      }
+      todas.push(P[P.length - 1].clone());
+      // a estrada some no chão das vilas (as ruas da maquete continuam o caminho) e volta do outro lado
+      if (cortes) {
+        let run = [];
+        for (const p of todas) {
+          if (cortes.some((c) => Math.hypot(p.x - c.x, p.z - c.z) < c.r * 0.92)) { if (run.length) fitaParte(run, largura, material, elev); run = []; }
+          else run.push(p);
+        }
+        if (run.length) fitaParte(run, largura, material, elev);
+      } else fitaParte(todas, largura, material, elev);
+    }
+    function fitaParte(amostras, largura, material, elev) {
+      const L = amostras.length; if (L < 2) return;
+      const vs = new Float32Array(L * 2 * 3), uv = new Float32Array(L * 2 * 2), idx = [];
+      let s = 0;
+      for (let k = 0; k < L; k++) {
+        const p = amostras[k], q = amostras[Math.min(L - 1, k + 1)], o = amostras[Math.max(0, k - 1)];
+        let tx = q.x - o.x, tz = q.z - o.z; const tl = Math.hypot(tx, tz) || 1; tx /= tl; tz /= tl;
+        // a largura afina nas pontas (nascente e foz)
+        const w = (typeof largura === "function" ? largura(k / (L - 1)) : largura) / 2;
+        for (let lado = 0; lado < 2; lado++) {
+          const sgn = lado ? 1 : -1, x = p.x - tz * w * sgn, z = p.z + tx * w * sgn;
+          vs.set([x, altura(x, z) + elev, z], (k * 2 + lado) * 3); uv.set([lado, s], (k * 2 + lado) * 2);
+        }
+        if (k) s += amostras[k].distanceTo(amostras[k - 1]);
+        if (k < L - 1) idx.push(k * 2, k * 2 + 1, k * 2 + 2, k * 2 + 1, k * 2 + 3, k * 2 + 2);
+      }
+      const g = new T3.BufferGeometry(); g.setAttribute("position", new T3.BufferAttribute(vs, 3)); g.setAttribute("uv", new T3.BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+      const m = new T3.Mesh(g, material); m.receiveShadow = !celular; m.renderOrder = 1; cena.add(m); fitas.push(m);
+    }
+    const mRio = new T3.MeshStandardMaterial({ color: 0x3b565c, roughness: 0.28, metalness: 0.05, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    const mLeito = new T3.MeshStandardMaterial({ color: 0xcdb487, roughness: 1, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+    const mEstrada = new T3.MeshStandardMaterial({ color: 0xd2b98c, roughness: 1, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
+    const C = window.ARRIBACAO_CAMINHOS;
+    if (C) {
+      for (const r of C.rios || []) {
+        const w0 = r.largura || 0.26;
+        // o leito de areia, que afina rio acima; a água só onde o mapa diz que ela corre no verão
+        if (!r.soAgua) fita(r.pontos, (t) => w0 * (0.55 + 0.45 * t), mLeito, 0.02);
+        if (r.agua) fita(r.pontos, (t) => w0 * (r.soAgua ? 0.55 - 0.35 * t : 0.22 + 0.33 * t), mRio, 0.03);
+      }
+      for (const e of C.estradas || []) fita(e.pontos, e.largura || 0.085, mEstrada, 0.035, patamares);
+    }
+
     // ---------- os lugares: os mesmos pontos dos pinos do HTML ----------
     const pinos = [...document.querySelectorAll(".mapa-nav .pino")];
-    const lugares = pinos.map((li) => {
+    const marcos = pinos.map((li) => {
       const cs = getComputedStyle(li);
       const u = parseFloat(cs.getPropertyValue("--x")) / 100, v = parseFloat(cs.getPropertyValue("--y")) / 100;
       const p = noPapel(u, v); p.y = altura(p.x, p.z);
       return p;
     });
-    const centro = (i) => lugares[i] ? lugares[i].clone() : new T3.Vector3();
+    // onde cada povoação assenta (e para onde a câmera olha)
+    const sitios = marcos.map((p, i) => {
+      const L = LUGARES[i] || { sitio: [0, 0] }; const s = p.clone(); s.x += L.sitio[0]; s.z += L.sitio[1]; s.y = altura(s.x, s.z); return s;
+    });
+    const centro = (i) => sitios[i] ? sitios[i].clone() : new T3.Vector3();
+
+    // ---------- as vilas em miniatura, carregadas sob demanda ----------
+    // Cada vila tem um "crescer" (0 = rente ao papel, invisível; 1 = de pé). Ele depende de quão perto a câmera está.
+    const vilas = LUGARES.map((L) => ({ arquivo: L.vila, estado: L.vila ? "nada" : "sem", obra: null, g: 0, altura: 0 }));
+    let pKit = null;
+    // Com o mapa na tela, as vilas que faltam são montadas uma a uma nos intervalos livres do navegador, para a
+    // montagem não travar um voo depois. Cada vila sai em passos de poucos milésimos (um prédio, um pedaço de chão):
+    // inteira, ela custa uns 0,1 s no computador e até meio segundo num celular lento.
+    let ociosoPedido = false;
+    const ocioso = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 300 }) : (f) => setTimeout(f, 20);
+    function adiantarVilas() {
+      if (ociosoPedido || vilas.some((v) => v.estado === "carregando")) return;
+      const i = vilas.findIndex((v) => v.estado === "nada"); if (i < 0) return;
+      ociosoPedido = true;
+      (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => { ociosoPedido = false; pedirVila(i); }, { timeout: 2000 });
+    }
+    function pedirVila(i) {
+      const v = vilas[i]; if (!v || v.estado !== "nada") return;
+      v.estado = "carregando";
+      pKit ||= window.ARRIBACAO_KIT ? Promise.resolve() : carregarScript(base + "assets/js/vilas.js");
+      pKit.then(() => carregarScript(base + "assets/mundo/" + v.arquivo + ".js"))
+        .then(() => new Promise((pronta, falhou) => {
+          const def = (window.ARRIBACAO_VILAS || {})[LUGARES[i].id];
+          if (!def) throw new Error("vila sem dados");
+          const passos = window.ARRIBACAO_KIT(T3).montarPassos(def, { centro: sitios[i], altura, sombras: !celular, giro: LUGARES[i].az || 0 });
+          const passo = (prazo) => {
+            try {
+              const livre = prazo && !prazo.didTimeout ? prazo.timeRemaining() - 1 : 6, fim = performance.now() + lim(livre, 3, 10);
+              let r; do r = passos.next(); while (!r.done && performance.now() < fim);
+              if (r.done) pronta(r.value); else ocioso(passo);
+            } catch (e) { falhou(e); }
+          };
+          ocioso(passo);
+        }))
+        .then((obra) => {
+          v.obra = obra; v.altura = obra.altura;
+          cena.add(v.obra.grupo); v.estado = "pronta";
+          // os shaders da vila compilam agora, fora do caminho (senão o primeiro quadro em que ela aparece trava, no
+          // meio da chegada); depois, dois quadros com ela "visível" e rente ao chão aquecem a sombra e os buffers
+          const gr = v.obra.grupo; gr.visible = true;
+          const compilado = renderer.compileAsync ? renderer.compileAsync(cena, cam) : Promise.resolve(renderer.compile(cena, cam));
+          gr.visible = false;
+          compilado.catch(() => {}).then(() => { v.aquecer = 2; if (i === foco) recalcular(); acordar(); });
+          acordar();
+        })
+        .catch(() => { v.estado = "erro"; });
+    }
 
     // ---------- poses: para onde a câmera olha (alvo), de que distância, altura e lado ----------
+    // A câmera não tem caminho de rolagem: ela fica na pose de saída (os sete lugares enquadrados na parte livre do
+    // palco) até alguém escolher um lugar, e volta a ela quando o lugar é fechado. As poses dependem só do desenho do
+    // palco (onde ficam a folha do título, o pé e o card, com o palco alinhado no alto da tela), nunca da rolagem.
     const pose = (o) => ({ alvo: o.alvo, dist: o.dist, alt: o.alt, az: o.az || 0, luz: o.luz ?? 1, cinza: o.cinza ?? 0.3, nevoa: o.nevoa ?? 0.004, lamp: o.lamp ?? 1, raio: o.raio ?? 1, atrai: o.atrai || 0, dx: o.dx || 0, dy: o.dy || 0 });
-    const P = (i, o = {}) => pose({ alvo: centro(i), dist: 24, alt: 36, az: (i - 3) * 7, dy: 0.2, ...o });
-    const ABERTURA = () => pose({ alvo: new T3.Vector3(-3, 3, -31), dist: celular ? 40 : 30, alt: 13, az: -10, luz: 0.9, cinza: 0.55, nevoa: 0.016, dx: celular ? 0 : 0.17, dy: celular ? 0.16 : 0 });
-    const GERAL = () => pose({ alvo: new T3.Vector3(0, 0, celular ? -6 : -4), dist: celular ? 190 : 118, alt: celular ? 64 : 52, luz: 1, cinza: 0.15, nevoa: 0.0018, dx: cartaoLado() });
-    const SERTAO = () => pose({ alvo: noPapel(0.36, 0.42), dist: 58, alt: 42, az: 8, cinza: 0.45, dy: 0.2 });
-    const ALTO = () => pose({ alvo: new T3.Vector3(0, 0, -6), dist: 140, alt: 70, luz: 0.8, cinza: 0.2, nevoa: 0.002, lamp: 0.5, dy: 0.2 });
-    const FINAL = () => pose({ alvo: new T3.Vector3(0, 0, -2), dist: celular ? 230 : 150, alt: 58, az: 0, luz: 1, cinza: 0.1, nevoa: 0.0015, lamp: 0.45, dy: 0.24 });
+    const P = (i, o = {}) => pose({ alvo: centro(i).add(new T3.Vector3(0, 0.25, 0)), dist: 16, alt: 34, az: (LUGARES[i] && LUGARES[i].az != null) ? LUGARES[i].az : 0, ...o });
     const lado = matchMedia("(min-width: 1180px)");
-    function cartaoLado() { const c = document.querySelector(".mapa-card"); return lado.matches && c && !c.hidden ? -(c.offsetWidth + 22) / 2 / innerWidth : 0; }
-
-    // As paradas, na ordem da página. Cada uma tem um elemento, uma pose e, quando é um lugar do mapa, a placa.
-    const defs = [
-      { sel: ".capa", pose: ABERTURA, chega: 0 },
-      { sel: "#mapa .mapa-palco", pose: GERAL, chega: 0, mapa: true, vooDesde: 0.08 },
-      { sel: "#artigo", pose: () => P(0), placa: 0 },
-      { sel: "#mundo", pose: () => P(1, { cinza: 1, alt: 30 }), placa: 1 },
-      { sel: "#real", pose: () => P(2), placa: 2 },
-      { sel: "#encomendas", pose: SERTAO },
-      { sel: "#lendas", pose: () => P(3, { alt: 30 }), placa: 3 },
-      { sel: "#situacao", pose: ALTO },
-      { sel: "#noite", pose: () => P(4, { alt: 20, dist: 22, luz: 0.06, cinza: 0.9, atrai: 1, lamp: 0.55, raio: 0.45, nevoa: 0.014 }), placa: 4 },
-      { sel: "#livro", pose: () => P(5, { alt: 30 }), placa: 5 },
-      { sel: "#faq", pose: () => P(6), placa: 6 },
-      { sel: ".convite", pose: FINAL },
-    ];
-    let paradas = [];
-    function medirParadas() {
-      const vh = innerHeight;
-      paradas = defs.map((d) => ({ ...d, el: document.querySelector(d.sel) })).filter((d) => d.el);
-      paradas.forEach((d) => {
-        // um elemento grudado (sticky) muda de lugar com a rolagem; o pai dele, não
-        const r = (getComputedStyle(d.el).position === "sticky" ? d.el.parentElement : d.el).getBoundingClientRect();
-        d.topo = r.top + scrollY; d.fim = r.bottom + scrollY;
-        d.janela = parseFloat(getComputedStyle(d.el).marginTop) || 0; // o vão acima do elemento, por onde se vê a cena
-        d.A = d.chega === 0 ? Math.max(0, d.topo) : d.topo - 0.55 * vh; // chegada completa
-        if (d.sel === ".capa") d.A = 0;
-      });
-      for (let k = 0; k < paradas.length; k++) {
-        const d = paradas[k], prox = paradas[k + 1];
-        const voo = prox ? lim(prox.janela + 0.35 * vh, 0.45 * vh, 1.3 * vh) : 0;
-        d.D = !prox ? Infinity : prox.vooDesde != null ? Math.min(prox.A, d.A + prox.vooDesde * vh) : Math.max(d.A, prox.A - voo); // começa a partir
-      }
+    // uma câmera de rascunho, para saber onde cada ponto cai na tela numa pose antes de a câmera ir para lá
+    const cam2 = new T3.PerspectiveCamera(40, 1, 0.2, 600);
+    function colocar(c, p) {
+      const al = T3.MathUtils.degToRad(p.alt), az = T3.MathUtils.degToRad(p.az);
+      c.position.set(p.alvo.x + p.dist * Math.cos(al) * Math.sin(az), p.alvo.y + p.dist * Math.sin(al), p.alvo.z + p.dist * Math.cos(al) * Math.cos(az));
+      c.lookAt(p.alvo);
+      if (Math.abs(p.dx) > 1e-4 || Math.abs(p.dy) > 1e-4) c.setViewOffset(w, h, -p.dx * w, p.dy * h, w, h); else c.clearViewOffset();
+      c.updateMatrixWorld();
     }
-
-    // ---------- estado e interpolação ----------
-    const atual = { alvo: new T3.Vector3(), dist: 100, alt: 50, az: 0, luz: 1, cinza: 0, nevoa: 0.004, lamp: 1, raio: 1, atrai: 0, dx: 0, dy: 0 };
-    let foco = -1, focoT = 0, focoDir = 0, focoIni = 0, focoT0 = 0; // lugar escolhido no mapa: voa em 1,4 s, volta em 1,1 s
-    let paradaAtual = 0, tVoo = 0, placaK = -1;
-    function poseDaRolagem() {
-      const s = scrollY;
-      let k = 0;
-      while (k < paradas.length - 1 && s >= paradas[k].D) k++;
-      // k é a primeira parada cuja partida ainda não chegou; se s < A_k, estamos voando de k-1 para k
-      const d = paradas[k];
-      if (!d) return { p: ABERTURA(), k: 0, t: 1 };
-      if (k > 0 && s < d.A) {
-        const a = paradas[k - 1], t = liso(lim((s - a.D) / Math.max(1, d.A - a.D), 0, 1));
-        return { p: entre(a.pose(), d.pose(), t), k, t };
+    const naTela = (v, c, alvo) => { proj.copy(v).project(c); alvo.x = (proj.x * 0.5 + 0.5) * w; alvo.y = (-proj.y * 0.5 + 0.5) * h; return alvo; };
+    // a parte livre do palco, em px da tela com o palco alinhado no alto dela: sem o cabeçalho e a folha do título (no
+    // computador), o título do mapa (na tela estreita), o pé com o roteiro e, se pedido, o card
+    const elCab = document.querySelector(".site-header"), elTitulo = document.querySelector(".capa-texto");
+    const elCard = () => document.querySelector(".mapa-card");
+    function areaLivre(comCard) {
+      const Pr = palcoMapa.getBoundingClientRect();
+      const rel = (q) => ({ l: q.left - Pr.left, t: q.top - Pr.top, r: q.right - Pr.left, b: q.bottom - Pr.top });
+      const R = { x0: 0, y0: 0, x1: w, y1: Math.min(h, Pr.height) };
+      if (lado.matches) {
+        if (elCab) R.y0 = Math.max(R.y0, rel(elCab.getBoundingClientRect()).b);
+        if (elTitulo) R.x0 = Math.max(R.x0, rel(elTitulo.getBoundingClientRect()).r);
+        if (cabMapa) R.y1 = Math.min(R.y1, rel(cabMapa.getBoundingClientRect()).t);
+      } else if (cabMapa) {
+        for (const e of cabMapa.children) { faixa.selectNodeContents(e); R.y0 = Math.max(R.y0, rel(faixa.getBoundingClientRect()).b); }
       }
-      return { p: d.pose(), k, t: 1 };
+      if (navMapa) R.y1 = Math.min(R.y1, rel(navMapa.getBoundingClientRect()).t);
+      const k = comCard && elCard();
+      if (k && !k.hidden && k.getClientRects().length) { const q = rel(k.getBoundingClientRect()); if (lado.matches) R.x1 = Math.min(R.x1, q.l); else R.y1 = Math.min(R.y1, q.t); }
+      return R;
     }
-    function entre(a, b, t) {
-      const dAlvo = a.alvo.distanceTo(b.alvo);
-      let daz = b.az - a.az; if (daz > 180) daz -= 360; if (daz < -180) daz += 360;
-      return {
-        alvo: a.alvo.clone().lerp(b.alvo, t), dist: mix(a.dist, b.dist, t) + Math.sin(Math.PI * t) * dAlvo * 0.45,
-        alt: mix(a.alt, b.alt, t) + Math.sin(Math.PI * t) * Math.min(14, dAlvo * 0.3), az: a.az + daz * t,
-        luz: mix(a.luz, b.luz, t), cinza: mix(a.cinza, b.cinza, t), nevoa: mix(a.nevoa, b.nevoa, t), lamp: mix(a.lamp, b.lamp, t), raio: mix(a.raio, b.raio, t),
-        atrai: mix(a.atrai, b.atrai, t), dx: mix(a.dx, b.dx, t), dy: mix(a.dy, b.dy, t),
+    // a pose de saída: os sete lugares, com folga e com lugar para os nomes acima deles, no meio da parte livre
+    const pA = new T3.Vector3(), pB = new T3.Vector3(), q1 = { x: 0, y: 0 };
+    function INICIO() {
+      const R = areaLivre(false);
+      const xs = sitios.map((s) => s.x), zs = sitios.map((s) => s.z);
+      const p = pose({ alvo: new T3.Vector3((Math.min(...xs) + Math.max(...xs)) / 2, 0, (Math.min(...zs) + Math.max(...zs)) / 2), dist: 80, alt: celular ? 58 : 50, az: 0, luz: 1, cinza: 0.15, nevoa: 0.0018 });
+      const M = Math.max(celular ? 26 : 44, 0.06 * (R.x1 - R.x0)), NOME = celular ? 58 : 66;
+      const caixa = () => {
+        colocar(cam2, p); let a = Infinity, b = -Infinity, c = Infinity, d = -Infinity;
+        for (const s of sitios) { naTela(s, cam2, q1); a = Math.min(a, q1.x); b = Math.max(b, q1.x); c = Math.min(c, q1.y); d = Math.max(d, q1.y); }
+        return { a, b, c: c - NOME, d };
       };
+      for (let it = 0; it < 5; it++) {
+        const k = caixa(), fw = R.x1 - R.x0 - 2 * M, fh = R.y1 - R.y0 - 2 * M;
+        const s = Math.max((k.b - k.a) / Math.max(40, fw), (k.d - k.c) / Math.max(40, fh));
+        p.dist = lim(p.dist * s, 40, 320);
+      }
+      const k = caixa();
+      p.dx = ((R.x0 + R.x1) / 2 - (k.a + k.b) / 2) / w;
+      p.dy = -((R.y0 + R.y1) / 2 - (k.c + k.d) / 2) / h;
+      return p;
+    }
+    // um lugar aberto: perto, para ver a vila, no meio da parte livre ao lado do card (computador) ou acima dele
+    function FOCO(i) {
+      const comVila = !!LUGARES[i].vila;
+      const o = P(i, { dist: comVila ? (celular ? 13 : 7.4) : (celular ? 14 : 10.5), alt: comVila ? (celular ? 34 : 27) : (celular ? 38 : 31), luz: comVila ? 1.15 : 1, lamp: comVila ? 0.5 : 1 });
+      const R = areaLivre(true);
+      colocar(cam2, o); naTela(o.alvo, cam2, q1);
+      o.dx = ((R.x0 + R.x1) / 2 - q1.x) / w;
+      if (lado.matches) { o.dy = -((R.y0 + 0.62 * (R.y1 - R.y0)) - q1.y) / h; return o; }
+      return focoEstreito(i, o, R);
+    }
+    // Na tela estreita, o card é uma folha embaixo e o título do mapa fica em cima. A vila aberta vai para a faixa
+    // livre entre os dois, baixa o bastante para o alto da igreja e o nome pendurado nele caberem sob o título; numa
+    // faixa curta, a câmera recua um pouco, para tudo caber.
+    function focoEstreito(i, o, R) {
+      const v = vilas[i], topo = R.y0, base = R.y1, folga = 0.03 * h;
+      if (!v || !v.obra || h < 2) { o.dy = -((topo + 0.6 * (base - topo)) - h / 2) / h; return o; }
+      const nome = ((rotulos[i] && rotulos[i].h) || 28) + (celular ? 18 : 20) + 16;
+      const o0 = { ...o, dx: 0, dy: 0 }; colocar(cam2, o0);
+      pA.copy(v.obra.pontoAlto).project(cam2); pB.copy(o.alvo).project(cam2);
+      const acima = Math.max(0.06 * h, ((pA.y - pB.y) * h) / 2);
+      const k = lim(acima / Math.max(1, base - folga - topo - nome), 1, 1.6);
+      o.dist *= k;
+      o.dy = 0.5 - lim(topo + nome + acima / k, topo + nome, base - folga) / h;
+      return o;
     }
 
-    // ---------- a lamparina segue o cursor sobre o papel (computador) ----------
+    // ---------- estado e voo ----------
+    const atual = { alvo: new T3.Vector3(), dist: 100, alt: 50, az: 0, luz: 1, cinza: 0, nevoa: 0.004, lamp: 1, raio: 1, atrai: 0, dx: 0, dy: 0 };
+    const CAMPOS = ["dist", "alt", "luz", "cinza", "nevoa", "lamp", "raio", "atrai", "dx", "dy"];
+    const copiaAtual = () => ({ ...atual, alvo: atual.alvo.clone() });
+    const semVoo = matchMedia("(prefers-reduced-motion: reduce)");
+    let foco = -1; // lugar escolhido no mapa
+    let voo = null; // { de: pose de partida, ini, dur }: um voo direto, da câmera onde está até o destino
+    let destino = null; // a pose para onde a câmera vai (ou onde está): muda com um clique, nunca com a rolagem
+    function recalcular() { if (w > 1 && h > 1) destino = foco >= 0 ? FOCO(foco) : INICIO(); }
+    // O caminho entre duas poses é direto: o alvo anda em linha reta sobre o mapa, e distância e altura mudam aos poucos,
+    // sem recuar no meio. No voo entre dois lugares, a câmera vira um pouco para o lado para onde vai, e volta; num voo
+    // longo (de Jardim à Serra de Uruburetama são uns 240 km no mapa), ela sobe um pouco no meio do caminho, o
+    // bastante para o chão não passar correndo, e nunca a ponto de virar o mapa inteiro.
+    function entre(a, b, t) {
+      const dAlvo = Math.hypot(b.alvo.x - a.alvo.x, b.alvo.z - a.alvo.z);
+      let az = a.az + giro(b.az - a.az) * t, sobe = 0;
+      if (dAlvo > 6 && Math.abs(a.dist - b.dist) < 12) {
+        const rumo = (Math.atan2(-(b.alvo.x - a.alvo.x), -(b.alvo.z - a.alvo.z)) * 180) / Math.PI;
+        az += Math.sin(Math.PI * t) * lim(giro(rumo - az) * 0.3, -18, 18);
+        sobe = Math.sin(Math.PI * t) * 0.9 * suave(8, 44, dAlvo);
+      }
+      const r = { alvo: a.alvo.clone().lerp(b.alvo, t), az };
+      for (const c of CAMPOS) r[c] = mix(a[c], b[c], t);
+      r.dist *= 1 + sobe;
+      return r;
+    }
+    function voar() { voo = { de: copiaAtual(), ini: performance.now(), dur: 0 }; }
+    function durVoo(de, para) {
+      const d = Math.hypot(para.alvo.x - de.alvo.x, para.alvo.z - de.alvo.z), z = Math.abs(Math.log((para.dist + 1) / (de.dist + 1)));
+      return 1000 * lim(0.9 + d * 0.05 + z * 0.55, 1.2, 3.6);
+    }
+
+    // ---------- a lamparina segue o cursor sobre o mapa (computador) ----------
     const ray = new T3.Raycaster(), ptr = new T3.Vector2(), plano = new T3.Plane(new T3.Vector3(0, 1, 0), -1.2), hit = new T3.Vector3();
     const lampAlvo = new T3.Vector3(), lampPos = new T3.Vector3(0, 6, 0);
-    let ponteiro = null; // {x, y} em px quando o cursor está sobre uma janela da cena
+    let ponteiro = null; // {x, y} em px quando o cursor está sobre a página
     const fino = matchMedia("(pointer: fine)").matches;
     if (fino) {
       addEventListener("pointermove", (e) => { ponteiro = { x: e.clientX, y: e.clientY }; acordar(); }, { passive: true });
       document.addEventListener("pointerleave", () => { ponteiro = null; });
     }
 
-    // ---------- placa do lugar e crédito da cena ----------
-    const placa = document.createElement("div"); placa.className = "placa"; placa.setAttribute("aria-hidden", "true");
-    const credito = document.createElement("p"); credito.className = "cena-credito"; credito.setAttribute("aria-hidden", "true"); credito.textContent = T.creditoCena;
-    document.body.append(placa, credito);
-    function mostrarPlaca(i) {
-      if (i === placaK) return; placaK = i;
-      if (i < 0) { placa.classList.remove("viva"); return; }
-      const li = pinos[i];
-      placa.innerHTML = `<span class="placa-selo">${T.real}</span><span class="placa-nome">${li.dataset.lugar}</span><span class="placa-mapa">${T.noMapa} <i>${T.aq[0]}${li.dataset.noMapa}${T.aq[1]}</i></span>`;
-      placa.classList.add("viva");
-    }
+    // ---------- o crédito do relevo, junto do crédito do mapa ----------
+    const legMapa = document.querySelector("#mapa .legenda-mapa");
+    if (legMapa && T.relevo && !legMapa.querySelector(".legenda-relevo")) { const sp = document.createElement("span"); sp.className = "legenda-relevo"; sp.textContent = " " + T.relevo; legMapa.appendChild(sp); }
 
-    // ---------- os pinos do HTML, sobre a cena ----------
+    // ---------- os nomes sobre a cena ----------
+    // Cada lugar ganha um nome escrito sobre o mapa, preso ao chão por uma haste, como as bandeirolas de uma maquete.
+    // Os nomes são cópias decorativas: o link de verdade de cada lugar é o do roteiro (a lista do HTML), que o teclado
+    // e o leitor de tela usam. Um lugar fora da vista, ou atrás de uma folha, não aparece; ele continua no roteiro.
     const palcoMapa = document.querySelector("#mapa .mapa-palco");
+    const camada = document.createElement("div"); camada.className = "rotulos"; camada.setAttribute("aria-hidden", "true");
+    const fio = document.createElementNS("http://www.w3.org/2000/svg", "svg"); fio.setAttribute("class", "fio"); fio.innerHTML = '<path d=""/>';
+    camada.appendChild(fio);
+    const rotulos = pinos.map((li, i) => {
+      const el = document.createElement("span"); el.className = "rotulo";
+      el.innerHTML = `<i class="rotulo-haste"></i><i class="rotulo-marco"></i><span class="rotulo-texto"><span class="rotulo-nome">${li.querySelector(".pino-lugar")?.textContent || li.dataset.lugar}</span></span>`;
+      const a = li.querySelector("a");
+      el.querySelector(".rotulo-texto").addEventListener("click", (e) => { e.preventDefault(); a && a.click(); });
+      el.addEventListener("pointerenter", () => pedirVila(i));
+      camada.appendChild(el);
+      return { el, li, a, w: 0, h: 0, vis: false, x: 0, y: 0, tent: -1 };
+    });
+    palcoMapa && palcoMapa.appendChild(camada);
     const proj = new T3.Vector3();
-    // Os pinos seguem o lugar na tela. Quando o lugar sai da área livre (a câmera chegou perto de outro lugar),
-    // o pino fica na borda, do lado em que o lugar está: continua à vista e clicável, como na página sem 3D.
-    const cabMapa = document.querySelector("#mapa .mapa-cab"), legMapa = document.querySelector("#mapa .legenda-mapa");
-    function posicionarPinos() {
-      if (!palcoMapa) return;
-      const r = palcoMapa.getBoundingClientRect();
-      if (r.bottom < -50 || r.top > innerHeight + 50) return;
-      // (w e h são o tamanho do canvas, que no celular é a tela inteira, maior que innerHeight com a barra do navegador)
-      // a área livre, em px do palco: sem o que cobre o mapa (cabeçalho, legenda, card) e dentro da janela
-      let aEsq = 0, aTopo = Math.max(0, -r.top), aDir = r.width, aBase = Math.min(r.height, innerHeight - r.top);
-      const cobre = (el) => el && !el.hidden && el.getBoundingClientRect();
-      const c = cobre(cabMapa); if (c && c.bottom > r.top) aTopo = Math.max(aTopo, c.bottom - r.top);
-      const l = cobre(legMapa); if (l && l.top < r.bottom) aBase = Math.min(aBase, l.top - r.top);
-      const k = cobre(document.querySelector(".mapa-card"));
-      if (k && k.width) { if (lado.matches) aDir = Math.min(aDir, k.left - r.left); else if (k.top < r.bottom) aBase = Math.min(aBase, k.top - r.top); }
-      const mx = celular ? 26 : 84, my = celular ? 26 : 28;
-      const x0 = aEsq + mx, x1 = aDir - mx, y0 = aTopo + my, y1 = aBase - my, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-      const cabe = x1 > x0 && y1 > y0, borda = [];
-      pinos.forEach((li, i) => {
-        proj.copy(lugares[i]); proj.y += 0.15; proj.project(cam);
-        let x = (proj.x * 0.5 + 0.5) * w - r.left, y = (-proj.y * 0.5 + 0.5) * h - r.top;
-        const atras = proj.z > 1, dentro = !atras && x >= x0 && x <= x1 && y >= y0 && y <= y1;
-        if (cabe && !dentro) {
-          let vx = x - cx, vy = y - cy; if (atras) { vx = -vx; vy = -vy; }
-          const s = Math.min(vx ? (x1 - cx) / Math.abs(vx) : 1e9, vy ? (y1 - cy) / Math.abs(vy) : 1e9);
-          borda.push({ li, x: cx + vx * s, y: cy + vy * s });
-        } else { li.style.left = x.toFixed(1) + "px"; li.style.top = y.toFixed(1) + "px"; }
-        li.classList.toggle("pino-borda", cabe && !dentro);
-        li.classList.toggle("pino-fora", !cabe);
-      });
-      // na borda, um pino não cobre o outro: em ordem ao longo do contorno, cada um anda até caber
-      if (borda.length > 1) {
-        const W = x1 - x0, H = y1 - y0, P = 2 * (W + H), md = (t) => ((t % P) + P) % P;
-        const paraT = (x, y) => { const d = [Math.abs(y - y0), Math.abs(x - x1), Math.abs(y - y1), Math.abs(x - x0)], e = d.indexOf(Math.min(...d)); return [x - x0, W + y - y0, W + H + x1 - x, 2 * W + H + y1 - y][e]; };
-        const deT = (t) => { t = md(t); return t < W ? [x0 + t, y0] : t < W + H ? [x1, y0 + t - W] : t < 2 * W + H ? [x1 - (t - W - H), y1] : [x0, y1 - (t - 2 * W - H)]; };
-        const deitado = (t) => { t = md(t); return t < W || (t >= W + H && t < 2 * W + H); };
-        borda.forEach((b) => { b.t = paraT(b.x, b.y); const tam = tamanhoRotulo(b.li); b.lw = tam[0]; b.lh = tam[1]; });
-        borda.sort((p, q) => p.t - q.t);
-        // (numa quina, a distância pelo contorno engana: os dois lados somam, e os rótulos ainda se tocam; por isso
-        // o pino segue andando até as duas caixas ficarem separadas de verdade)
-        const soltos = (a, b) => { const [ax, ay] = deT(a.t), [bx, by] = deT(b.t); return Math.abs(bx - ax) >= (a.lw + b.lw) / 2 + 8 || Math.abs(by - ay) >= (a.lh + b.lh) / 2 + 8; };
-        for (let j = 1; j < borda.length; j++) {
-          const a = borda[j - 1], b = borda[j]; const g = (deitado(b.t) ? (a.lw + b.lw) / 2 : (a.lh + b.lh) / 2) + 8;
-          if (b.t < a.t + g) b.t = a.t + g;
-          for (let n = 0; n < 150 && !soltos(a, b); n++) b.t += 4;
-        }
-        borda.forEach((b) => { [b.x, b.y] = deT(b.t); });
-      }
-      borda.forEach((b) => { b.li.style.left = b.x.toFixed(1) + "px"; b.li.style.top = b.y.toFixed(1) + "px"; });
+    const cabMapa = document.querySelector("#mapa .mapa-cab"), navMapa = document.querySelector("#mapa .mapa-nav");
+    let caixasMedidas = false;
+    function medirRotulos() { for (const r of rotulos) { const t = r.el.querySelector(".rotulo-texto"); r.w = t.offsetWidth; r.h = t.offsetHeight; } caixasMedidas = rotulos.every((r) => r.w > 0); if (caixasMedidas && foco >= 0) recalcular(); }
+    function ancora(i, alvo) {
+      const v = vilas[i]; proj.copy(sitios[i]); proj.y += 0.12;
+      if (v && v.g > 0 && v.obra) { proj.lerp(v.obra.pontoAlto, v.g); proj.y += 0.06 * v.g; }
+      proj.project(cam); alvo.x = (proj.x * 0.5 + 0.5) * w; alvo.y = (-proj.y * 0.5 + 0.5) * h; alvo.atras = proj.z > 1; return alvo;
     }
-    let tamanhos = new WeakMap();
-    function tamanhoRotulo(li) { let t = tamanhos.get(li); if (!t) { const a = li.querySelector("a"); t = [a.offsetWidth || 44, a.offsetHeight || 44]; if (a.offsetWidth) tamanhos.set(li, t); } return t; }
+    const pt = { x: 0, y: 0, atras: false };
+    const faixa = document.createRange();
+    const visivel = (el) => (el && !el.hidden && el.getClientRects().length > 0 ? el.getBoundingClientRect() : null);
+    function posicionarRotulos() {
+      if (!palcoMapa) return;
+      if (!naMapa) { if (camada.classList.contains("viva")) camada.classList.remove("viva"); return; }
+      camada.classList.add("viva");
+      if (!caixasMedidas) medirRotulos();
+      const r = palcoMapa.getBoundingClientRect();
+      const m = celular ? 10 : 18;
+      // a parte do palco que está na tela, menos a margem
+      const x0 = m, y0 = Math.max(0, -r.top), x1 = r.width - m, y1 = Math.min(r.height, innerHeight - r.top) - 6;
+      // o que cobre a cena: o cabeçalho, a folha do título, as linhas do título do mapa, o roteiro, a legenda e o card
+      const obst = [];
+      const add = (q, pad = 0) => { if (q && q.width && q.height) obst.push([q.left - r.left - pad, q.top - r.top - pad, q.right - r.left + pad, q.bottom - r.top + pad]); };
+      add(visivel(elCab)); add(visivel(elTitulo), 8);
+      if (cabMapa) for (const e of cabMapa.children) { faixa.selectNodeContents(e); add(faixa.getBoundingClientRect(), 6); }
+      add(visivel(navMapa), 6); add(visivel(legMapa));
+      const k = visivel(elCard()); add(k, 12);
+      const sob = (x, y) => obst.some((o) => x > o[0] && x < o[2] && y > o[1] && y < o[3]);
+      const cruza = (b) => obst.some((o) => b[0] < o[2] && o[0] < b[0] + b[2] && b[1] < o[3] && o[1] < b[1] + b[3]);
+      // quem vai primeiro: o lugar aberto, depois os mais perto da câmera
+      const ordem = rotulos.map((ro, i) => { ancora(i, pt); ro.x = pt.x - r.left; ro.y = pt.y - r.top; ro.atras = pt.atras; ro.d = cam.position.distanceTo(sitios[i]); return i; })
+        .sort((a, b) => (b === foco) - (a === foco) || rotulos[a].d - rotulos[b].d);
+      const postos = [];
+      const HASTE = celular ? 26 : 34;
+      for (const i of ordem) {
+        const ro = rotulos[i];
+        // pendurado no alto da igreja de uma vila de pé, o nome fica mais perto dela (haste curta)
+        const h0 = vilas[i] && vilas[i].g > 0.4 ? (celular ? 18 : 20) : HASTE;
+        let ok = false, haste = h0, dx = 0;
+        if (!ro.atras && ro.x > x0 && ro.x < x1 && ro.y > y0 + 20 && ro.y < y1 && !sob(ro.x, ro.y)) {
+          // tenta a haste curta com o nome centrado, depois o nome de lado (à direita ou à esquerda da haste),
+          // e só então hastes mais altas: os nomes não se cobrem, não se empilham e não entram debaixo de uma folha
+          const lado = ro.w / 2 - 14;
+          // (a posição do quadro anterior vem primeiro, para o nome não pular de um lado para o outro)
+          const tents = ro.tent >= 0 ? [ro.tent, 0, 1, 2, 3, 4, 5, 6, 7, 8] : [0, 1, 2, 3, 4, 5, 6, 7, 8];
+          for (const tent of tents) {
+            if (ok) break;
+            haste = h0 + Math.floor(tent / 3) * (ro.h + 8); dx = [0, lado, -lado][tent % 3]; ro.tentAgora = tent;
+            const bx = [ro.x + dx - ro.w / 2, ro.y - haste - ro.h, ro.w, ro.h];
+            if (bx[1] < y0 || bx[0] < x0 - m || bx[0] + bx[2] > x1 + m) continue;
+            if (cruza(bx)) continue;
+            if (postos.some((p) => bx[0] < p[0] + p[2] + 10 && p[0] < bx[0] + bx[2] + 10 && bx[1] < p[1] + p[3] + 4 && p[1] < bx[1] + bx[3] + 4)) continue;
+            postos.push(bx); ok = true;
+          }
+        }
+        ro.tent = ok ? ro.tentAgora : -1;
+        const sv = !!(vilas[i] && vilas[i].g > 0.4); if (sv !== ro.sv) { ro.sv = sv; ro.el.classList.toggle("sobre-vila", sv); }
+        if (ok) { ro.el.style.transform = `translate3d(${ro.x.toFixed(1)}px,${ro.y.toFixed(1)}px,0)`; ro.el.style.setProperty("--haste", haste + "px"); ro.el.style.setProperty("--dx", dx.toFixed(0) + "px"); }
+        if (ok !== ro.vis) { ro.vis = ok; ro.el.classList.toggle("visivel", ok); }
+        ro.el.classList.toggle("aberto", i === foco);
+      }
+      // o fio pontilhado que liga o lugar aberto ao card (computador)
+      const ro = foco >= 0 && rotulos[foco];
+      let d = "";
+      if (ro && ro.vis && k && k.width && lado.matches) {
+        const ax = ro.x, ay = ro.y - 4, bx = k.left - r.left - 2, by = Math.max(k.top - r.top + 44, Math.min(k.bottom - r.top - 40, ay - 40));
+        const mx = (ax + bx) / 2;
+        d = `M${ax.toFixed(1)} ${ay.toFixed(1)} C${mx.toFixed(1)} ${(ay - 60).toFixed(1)} ${mx.toFixed(1)} ${by.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
+      }
+      fio.firstChild.setAttribute("d", d);
+    }
 
-    // ---------- medida e cobertura ----------
+    // ---------- medida, e se o palco está na tela ----------
     let w = 1, h = 1;
     function medir() {
       w = palco.clientWidth || innerWidth; h = palco.clientHeight || innerHeight;
       renderer.setSize(w, h, false);
-      cam.aspect = w / h; cam.fov = w < h ? 52 : 40; cam.updateProjectionMatrix();
-      medirParadas(); tamanhos = new WeakMap(); acordar();
+      cam.aspect = cam2.aspect = w / h; cam.fov = cam2.fov = w < h ? 52 : 40; cam.updateProjectionMatrix(); cam2.updateProjectionMatrix();
+      caixasMedidas = false; recalcular(); acordar();
     }
     new ResizeObserver(medir).observe(palco);
-    new ResizeObserver(() => { medirParadas(); acordar(); }).observe(document.body);
-    let coberto = false;
-    const VAZIO = "main, .capa, .mapa, .mapa-mesa, .mapa-palco, .papel, .noite, .leitura, div.wrap:not(.opaco)";
-    function checarCobertura() {
-      const pts = [[0.5, 0.12], [0.5, 0.5], [0.5, 0.88], [0.04, 0.5], [0.96, 0.5]];
-      coberto = pts.every(([fx, fy]) => { const el = document.elementFromPoint(fx * innerWidth, fy * innerHeight); return el && el.closest(".opaco"); });
-      // o crédito da cena só aparece onde não cobre nenhum texto: cada ponto da caixa dele tem de cair no vazio
-      let livre = !coberto && !!credito;
-      if (livre) {
-        const r = credito.getBoundingClientRect();
-        for (const [fx, fy] of [[0.02, 0.1], [0.5, 0.1], [0.98, 0.1], [0.02, 0.9], [0.5, 0.9], [0.98, 0.9]]) {
-          const el = document.elementFromPoint(r.left + fx * r.width, r.top + fy * r.height);
-          if (!el || !(el === document.body || el === raiz || el.matches(VAZIO))) { livre = false; break; }
-        }
-      }
-      raiz.classList.toggle("cena-canto", livre);
+    // o desenho do palco muda (a folha do título, o card que abre ou cresce, o pé): a pose acompanha, sem voo
+    const ro2 = new ResizeObserver(() => { recalcular(); acordar(); });
+    for (const el of [palcoMapa, elTitulo, navMapa, cabMapa]) if (el) ro2.observe(el);
+    new MutationObserver(() => { const k = elCard(); if (k && k !== cardObservado) { cardObservado = k; ro2.observe(k); } }).observe(document.getElementById("mapa") || document.body, { childList: true, subtree: true });
+    let cardObservado = null;
+    let naMapa = false;
+    function olharPalco() {
+      const r = palcoMapa ? palcoMapa.getBoundingClientRect() : null;
+      const agora = !!r && r.bottom > 40 && r.top < innerHeight - 40;
+      if (agora !== naMapa) { naMapa = agora; raiz.classList.toggle("no-mapa", naMapa); acordar(); }
     }
 
-    // ---------- o laço: só desenha quando a cena aparece ----------
-    let rodando = false, ultimo = 0, relogio = 0, primeiro = true, somaDt = 0, aquecido = false, desistiu = false, ultimaCobertura = 0;
+    // ---------- o laço: desenha enquanto o palco está na tela, ou enquanto a câmera ainda anda ----------
+    let rodando = false, ultimo = 0, relogio = 0, primeiro = true, somaDt = 0, aquecido = false, desistiu = false;
     const tempos = [];
-    const alvoTmp = new T3.Vector3();
+    const sc = lua.shadow.camera;
+    let raioSombra = 0;
     function quadro(agora) {
       if (!rodando) return;
+      if (document.hidden) { rodando = false; ultimo = 0; return; }
       const dtReal = Math.min(0.25, (agora - (ultimo || agora)) / 1000), dt = Math.min(0.05, dtReal); ultimo = agora; relogio += dt;
-      if (agora - ultimaCobertura > 200) { ultimaCobertura = agora; checarCobertura(); }
-      if ((coberto && !primeiro) || document.hidden) { rodando = false; ultimo = 0; return; }
-
-      const { p: alvoPose, k, t } = poseDaRolagem();
-      paradaAtual = k; tVoo = t;
-      let P0 = alvoPose;
-      const naMapa = paradas[k] && paradas[k].mapa && t > 0.98;
-      if (focoDir > 0) focoT = Math.min(1, focoT0 + (agora - focoIni) / 1400); else if (focoDir < 0) focoT = Math.max(0, focoT0 - (agora - focoIni) / 1100);
-      if (focoDir < 0 && focoT === 0) { focoDir = 0; foco = -1; }
-      if (!naMapa && foco >= 0 && focoDir > 0) { focoDir = -1; focoIni = agora; focoT0 = focoT; }
-      if (foco >= 0 && focoT > 0) P0 = entre(alvoPose, P(foco, { dx: cartaoLado(), dy: !lado.matches ? 0.2 : 0, cinza: 0.3 }), liso(focoT));
-      // suavização: a câmera persegue a pose com amortecimento
-      const a = primeiro ? 1 : 1 - Math.exp(-dtReal * 4.2);
+      if (!destino) recalcular();
+      let P0 = destino;
+      if (voo) {
+        if (!voo.dur) voo.dur = durVoo(voo.de, destino);
+        const tv = lim((agora - voo.ini) / voo.dur, 0, 1);
+        P0 = entre(voo.de, destino, liso(tv));
+        if (tv >= 1) voo = null;
+      }
+      // suavização: a câmera persegue a pose com amortecimento (num voo, o próprio caminho já é suave)
+      const a = primeiro ? 1 : 1 - Math.exp(-dtReal * (voo ? 9 : 4.2));
       atual.alvo.lerp(P0.alvo, a);
-      for (const c of ["dist", "alt", "luz", "cinza", "nevoa", "lamp", "raio", "atrai", "dx", "dy"]) atual[c] += (P0[c] - atual[c]) * a;
-      let daz = P0.az - atual.az; if (daz > 180) daz -= 360; if (daz < -180) daz += 360; atual.az += daz * a;
-      // um respiro lento na tela de abertura
-      const respiro = k === 0 ? Math.sin(relogio / 7) * 3 : 0;
-      const al = T3.MathUtils.degToRad(atual.alt), az = T3.MathUtils.degToRad(atual.az + respiro);
-      cam.position.set(atual.alvo.x + atual.dist * Math.cos(al) * Math.sin(az), atual.alvo.y + atual.dist * Math.sin(al), atual.alvo.z + atual.dist * Math.cos(al) * Math.cos(az));
-      cam.lookAt(atual.alvo);
-      if (Math.abs(atual.dx) > 1e-4 || Math.abs(atual.dy) > 1e-4) cam.setViewOffset(w, h, -atual.dx * w, atual.dy * h, w, h); else cam.clearViewOffset();
-      cam.updateMatrixWorld();
+      for (const c of CAMPOS) atual[c] += (P0[c] - atual[c]) * a;
+      atual.az += giro(P0.az - atual.az) * a;
+      const resto = atual.alvo.distanceTo(P0.alvo) + Math.abs(atual.dist - P0.dist) * 0.2 + Math.abs(atual.alt - P0.alt) * 0.05 + Math.abs(giro(P0.az - atual.az)) * 0.05 + (Math.abs(atual.dx - P0.dx) + Math.abs(atual.dy - P0.dy)) * 20;
+      colocar(cam, atual);
+      // rente ao relevo, nunca dentro dele: a câmera passa por cima de serra e chapada com folga
+      const chao = altura(cam.position.x, cam.position.z) + 1.2 + atual.dist * 0.03;
+      if (cam.position.y < chao + 1.5) { const dd = cam.position.y - chao; cam.position.y = chao + (dd + Math.sqrt(dd * dd + 1.2)) / 2; cam.lookAt(atual.alvo); cam.updateMatrixWorld(); }
 
-      // luzes
+      // luzes; a sombra da lua cobre só o que se vê, para as casas terem sombra nítida de perto
       lua.intensity = LUA * atual.luz; ceu.intensity = CEU * (0.3 + 0.7 * atual.luz);
-      lua.target.position.copy(atual.alvo); lua.position.copy(atual.alvo).add(alvoTmp.set(-55, 38, -42));
+      luaDir.copy(LUA_DIR).lerp(LUA_PERTO, 1 - suave(12, 30, atual.dist));
+      lua.target.position.copy(atual.alvo); lua.position.copy(atual.alvo).add(luaDir);
+      if (lua.castShadow) {
+        const rs = lim(atual.dist * 0.8, 7, 78);
+        if (Math.abs(rs - raioSombra) > raioSombra * 0.04) {
+          raioSombra = rs; sc.left = sc.bottom = -rs; sc.right = sc.top = rs; sc.updateProjectionMatrix();
+          lua.shadow.bias = -0.0006 * Math.min(1, rs / 40); lua.shadow.normalBias = 0.0005 * rs + 0.002;
+        }
+      }
       cena.fog.density = atual.nevoa;
-      // lamparina: no cursor, se ele estiver sobre a cena; senão, perto do alvo
+      // lamparina: no cursor, se ele estiver sobre o mapa; senão, perto do alvo
       let noCursor = false;
-      if (ponteiro && (k <= 1)) {
+      if (ponteiro && naMapa) {
         ptr.set((ponteiro.x / w) * 2 - 1, -(ponteiro.y / h) * 2 + 1); ray.setFromCamera(ptr, cam);
         if (ray.ray.intersectPlane(plano, hit) && Math.abs(hit.x) < LARG / 2 && Math.abs(hit.z) < PROF / 2) { lampAlvo.set(hit.x, altura(hit.x, hit.z) + 2.6 + atual.dist * 0.012, hit.z); noCursor = true; }
       }
-      if (!noCursor) lampAlvo.set(atual.alvo.x, atual.alvo.y + 2.8 + atual.dist * 0.012, atual.alvo.z + 1.5);
+      if (!noCursor) lampAlvo.set(atual.alvo.x, atual.alvo.y + 3.2 + atual.dist * 0.03, atual.alvo.z + 1.5);
       lampPos.lerp(lampAlvo, primeiro ? 1 : 1 - Math.exp(-dtReal * 6));
       lamp.position.copy(lampPos);
       lamp.distance = (22 + atual.dist * 0.18) * atual.raio;
       const chama = 1 + Math.sin(relogio * 5.9) * 0.05 + Math.sin(relogio * 18.7) * 0.03;
-      lamp.intensity = (26 + atual.dist * 0.55) * atual.lamp * chama;
+      lamp.intensity = (26 + atual.dist * 0.55) * atual.lamp * chama * (0.5 + 0.5 * suave(9, 30, atual.dist));
+
+      // rios e caminhos: aparecem quando a câmera desce (de longe, o próprio desenho do mapa basta)
+      const fitaOp = 1 - suave(34, 70, atual.dist);
+      mRio.opacity = 0.8 * fitaOp; mLeito.opacity = 0.5 * fitaOp; mEstrada.opacity = 0.8 * fitaOp;
+      for (const f of fitas) f.visible = fitaOp > 0.01;
+
+      // as vilas crescem quando a câmera chega perto e olha para elas; recolhem quando ela se afasta
+      const zoom = 1 - suave(20, 40, atual.dist);
+      let crescendo = false;
+      for (let i = 0; i < vilas.length; i++) {
+        const v = vilas[i]; if (v.estado === "sem" || !sitios[i]) continue;
+        const d = Math.hypot(atual.alvo.x - sitios[i].x, atual.alvo.z - sitios[i].z);
+        // pede a maquete antes de precisar dela: quando a câmera vem vindo, ou quando o lugar é o destino
+        if (v.estado === "nada" && ((d < 26 && atual.dist < 80) || foco === i)) pedirVila(i);
+        // o quanto a vila deveria estar de pé; ela chega lá em pouco mais de um segundo, para o crescer se ver
+        const gAlvo = zoom * (1 - suave(2.5, 9, d));
+        v.g = primeiro ? gAlvo : v.g + (gAlvo - v.g) * (1 - Math.exp(-dtReal * 1.8));
+        if (Math.abs(v.g - gAlvo) < 0.002) v.g = gAlvo; else crescendo = true;
+        if (v.obra) v.obra.crescer(v.g, relogio);
+        if (v.aquecer && v.obra) { v.obra.grupo.visible = true; v.aquecer--; crescendo = true; }
+      }
 
       // cinza: cai devagar, com vento; na noite, procura a lamparina (os Ofuscados)
       const esc = lim(atual.dist / 30, 0.6, 3.2);
       cinza.position.set(atual.alvo.x, atual.alvo.y - 1, atual.alvo.z); cinza.scale.setScalar(esc);
       mCinza.opacity = 0.62 * atual.cinza;
-      if (atual.cinza > 0.02) {
+      if (atual.cinza > 0.02 && naMapa) {
         const lx = (lampPos.x - cinza.position.x) / esc, ly = (lampPos.y - cinza.position.y) / esc, lz = (lampPos.z - cinza.position.z) / esc;
         for (let i = 0; i < N; i++) {
           const j = i * 3; let x = flocos[j], y = flocos[j + 1], z = flocos[j + 2];
@@ -361,52 +610,56 @@
         gCinza.attributes.position.needsUpdate = true;
       }
 
-      // placa do lugar: aparece no vão por onde se vê a cena
-      const d = paradas[k];
-      let pl = -1;
-      if (d && d.placa != null) {
-        const vaoFim = d.topo - scrollY, vaoIni = vaoFim - d.janela; // o vão, em px da tela
-        const visto = (Math.min(innerHeight, vaoFim) - Math.max(0, vaoIni)) / innerHeight;
-        if (visto > 0.28 && t > 0.45) { pl = d.placa; placa.style.top = lim(vaoFim - placa.offsetHeight - 22, 16, innerHeight - placa.offsetHeight - 30).toFixed(0) + "px"; }
-      }
-      mostrarPlaca(pl);
-      raiz.classList.toggle("no-mapa", !!(paradas[k] && paradas[k].mapa && t > 0.6));
-
       renderer.render(cena, cam);
-      posicionarPinos();
+      posicionarRotulos();
+      if (naMapa && !voo) adiantarVilas();
+
       if (primeiro) { primeiro = false; raiz.classList.add("mundo-pronto"); try { op.aoFicarPronto && op.aoFicarPronto(); } catch (e) {} } // um erro de fora não para a cena
-      // se o aparelho não dá conta, desenha com menos pixels: olha o quadro mediano a cada segundo e meio
-      // (a mediana ignora um tranco isolado; o primeiro intervalo, com as texturas subindo, não conta).
-      // Se nem com metade dos pixels passa de 15 quadros por segundo, desiste: a página volta a ser a versão sem 3D.
+      // se o aparelho não dá conta: olha o quadro mediano a cada segundo e meio (a mediana ignora um tranco isolado;
+      // o primeiro intervalo, com as texturas subindo, não conta). Primeiro tira o desfoque das folhas de tinta, que
+      // é o mais caro (elas ficam quase opacas); depois desenha com menos pixels. Se nem com metade dos pixels passa
+      // de 15 quadros por segundo, desiste: a página volta a ser a versão sem 3D.
       tempos.push(dtReal); somaDt += dtReal;
       if (somaDt > 1.5 && tempos.length >= 6) {
         tempos.sort((p, q) => p - q);
         const mediano = tempos[tempos.length >> 1];
         tempos.length = 0; somaDt = 0;
-        if (aquecido && mediano > 1 / 26 && dpr > 0.55) { dpr = mediano > 1 / 12 ? 0.5 : Math.max(0.5, dpr * 0.75); renderer.setPixelRatio(dpr); medir(); }
+        if (aquecido && mediano > 1 / 26 && !semDesfoque) { semDesfoque = true; raiz.classList.add("sem-desfoque"); }
+        else if (aquecido && mediano > 1 / 26 && dpr > 0.55) { dpr = mediano > 1 / 12 ? 0.5 : Math.max(0.5, dpr * 0.75); renderer.setPixelRatio(dpr); medir(); }
         else if (aquecido && mediano > 1 / 15) { desistiu = true; rodando = false; renderer.dispose(); aoFalhar && aoFalhar(new Error("lento demais")); return; }
         aquecido = true;
       }
+      // fora do palco, a cena fica parada atrás das folhas: o laço só continua enquanto a câmera ainda assenta
+      if (!naMapa && !voo && !crescendo && resto < 0.004) { rodando = false; ultimo = 0; tempos.length = 0; somaDt = 0; return; }
       requestAnimationFrame(quadro);
     }
     function acordar() { if (!rodando && !desistiu && !document.hidden) { rodando = true; requestAnimationFrame(quadro); } }
     function parar() { rodando = false; }
-    addEventListener("scroll", () => { checarCobertura(); acordar(); }, { passive: true });
+    addEventListener("scroll", olharPalco, { passive: true });
+    addEventListener("resize", olharPalco);
     document.addEventListener("visibilitychange", acordar);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { caixasMedidas = false; recalcular(); acordar(); });
+    lado.addEventListener("change", () => { recalcular(); acordar(); });
 
-    medir();
+    medir(); olharPalco();
     // compila os shaders antes do primeiro quadro visível
     try { renderer.compile(cena, cam); } catch (e) {}
     acordar();
 
     const api = {
+      // escolher um lugar no mapa: a câmera voa direto, de onde está, até ele (i < 0: volta aos sete lugares)
       focar(i) {
-        const agora = performance.now();
-        if (i >= 0) { if (foco !== i) focoT = 0; foco = i; focoDir = 1; } else if (foco >= 0) focoDir = -1;
-        focoIni = agora; focoT0 = focoT; acordar();
+        if (i === foco) return;
+        foco = i >= 0 ? i : -1;
+        if (foco >= 0) pedirVila(foco);
+        recalcular();
+        if (!semVoo.matches) voar(); else voo = null;
+        acordar();
       },
-      remedir() { medirParadas(); acordar(); },
-      estado: () => ({ parada: paradas[paradaAtual] && paradas[paradaAtual].sel, t: +tVoo.toFixed(3), dpr, rodando, coberto, foco, cam: cam.position.toArray().map((v) => +v.toFixed(1)), alvo: atual.alvo.toArray().map((v) => +v.toFixed(1)), dist: +atual.dist.toFixed(1), luz: +atual.luz.toFixed(2), paradas: paradas.map((d) => [d.sel, Math.round(d.A), Math.round(d.D)]) }),
+      prever(i) { if (i >= 0) pedirVila(i); },
+      remedir() { caixasMedidas = false; recalcular(); acordar(); },
+      estado: () => ({ naMapa, rodando, dpr, desfoque: !semDesfoque, foco, voando: !!voo, cam: cam.position.toArray().map((v) => +v.toFixed(2)), alvo: atual.alvo.toArray().map((v) => +v.toFixed(2)), dist: +atual.dist.toFixed(2), alt: +atual.alt.toFixed(1), az: +atual.az.toFixed(1), luz: +atual.luz.toFixed(2), vilas: vilas.map((v) => v.estado + ":" + v.g.toFixed(2)), rotulos: rotulos.map((r) => r.vis), ancoras: rotulos.map((r) => [Math.round(r.x), Math.round(r.y), Math.round(r.w || 0), Math.round(r.h || 0), r.atras ? 1 : 0]) }),
+      chao: (x, z) => altura(x, z),
     };
     window.ARRIBACAO_MUNDO.ativo = api; // para os testes automáticos
     return api;

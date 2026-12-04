@@ -1,36 +1,34 @@
 // Arribação · a página. Funciona sem este arquivo: sem ele, tudo vira lista e links comuns.
-// 1) a lamparina (capa, mapa, noite); 2) o mundo em 3D: o mapa de 1800 sobre o relevo real, com a câmera que
-// viaja de lugar em lugar (assets/js/mundo.js, three.js MIT, local, carregados sob demanda); 3) a esteira de
-// folhetos em 3D; 4) o roadmap como trilha; 5) os quatro caminhos para a protagonista; 6) os cards do mapa.
+// 1) a lamparina (capa, mapa, noite); 2) o mundo em 3D: o mapa de 1800 sobre o relevo real, com a câmera que só
+// viaja quando se escolhe um lugar (assets/js/mundo.js, three.js MIT, local, carregados sob demanda); 3) a esteira de
+// folhetos em 3D; 4) o roadmap como trilha; 5) os quatro caminhos para a protagonista; 6) os cards do mapa, com a
+// história curta de cada lugar (escrita no HTML, em .lugares).
 // Com movimento reduzido, sem WebGL ou com o 3D desligado, nada de 3D: a página mostra tudo como lista e foto.
 const BASE = new URL(".", document.currentScript ? document.currentScript.src : location.href).href;
 const LINGUA = (document.documentElement.lang || "pt").slice(0, 2);
 const T = {
-  pt: { escolhaLugar: "Escolha um nome no mapa para ler aqui o lugar real e a parte da página que ele abre.", nestaParte: "Nesta parte da página", aq: ["“", "”"], dicaCapaF: "Mova o cursor: a lamparina vai junto. Foto: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.", dicaCapaT: "Toque ou role a tela: a lamparina vai junto. Foto: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.",
+  pt: { escolhaLugar: "Escolha um nome no mapa para ler aqui a história do lugar.", aq: ["“", "”"], dicaCapaF: "Mova o cursor: a lamparina vai junto. Foto: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.", dicaCapaT: "Toque ou role a tela: a lamparina vai junto. Foto: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.",
         esteiraF: "A esteira do folheteiro, à noite. Mova a lamparina com o cursor; clique num folheto para ler.", esteiraT: "A esteira do folheteiro, à noite. Toque num folheto para ler.",
         painel: "Folheto aberto", fecharFolheto: "Fechar o folheto", fases: "Fases do roadmap", caminhos: "Os quatro caminhos para a protagonista", aDefinir: "a definir",
-        real: "Lugar real", noMapa: "No mapa:", irPara: "Ir para", fecharCard: "Fechar", capa: "Arribação · folheto n.º ",
-        dica3dF: "Role a página: a câmera viaja pelo mapa de 1800, sobre o relevo real. Mova o cursor: a lamparina vai junto.", dica3dT: "Role a página: a câmera viaja pelo mapa de 1800, sobre o relevo real.",
-        creditoCena: "Mapa de Mariano Gregório do Amaral, 1800 (domínio público), sobre o relevo do Copernicus GLO-90, com a altura exagerada 20 vezes", sem3d: "Ver sem 3D", com3d: "Ver em 3D" },
-  en: { escolhaLugar: "Choose a name on the map to read here about the real place and the part of the page it opens.", nestaParte: "In this part of the page", aq: ["“", "”"], dicaCapaF: "Move the cursor: the oil lamp goes with it. Photo: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.", dicaCapaT: "Touch or scroll: the oil lamp goes with you. Photo: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.",
+        noMapa: "No mapa", irPara: "Ir para", fecharCard: "Fechar", capa: "Arribação · folheto n.º ",
+        dica3dF: "Clique num nome do mapa e a câmera viaja até ele; role a página para ler. Mova o cursor: a lamparina vai junto.", dica3dT: "Toque num nome do mapa e a câmera viaja até ele; role a página para ler.",
+        relevo: "Relevo: Copernicus GLO-90, com a altura exagerada 20 vezes.", sem3d: "Ver sem 3D", com3d: "Ver em 3D",
+        outros: "Outros lugares", antes: "Voltar a", depois: "Seguir para" },
+  en: { escolhaLugar: "Choose a name on the map to read the story of the place here.", aq: ["“", "”"], dicaCapaF: "Move the cursor: the oil lamp goes with it. Photo: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.", dicaCapaT: "Touch or scroll: the oil lamp goes with you. Photo: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.",
         esteiraF: "The pamphlet seller’s mat, at night. Move the lamp with the cursor; click a folheto to read it.", esteiraT: "The pamphlet seller’s mat, at night. Tap a folheto to read it.",
         painel: "Open folheto", fecharFolheto: "Close the folheto", fases: "Roadmap phases", caminhos: "The four paths for the protagonist", aDefinir: "to be decided",
-        real: "Real place", noMapa: "On the map:", irPara: "Go to", fecharCard: "Close", capa: "Arribação · folheto no. ",
-        dica3dF: "Scroll down: the camera travels across the 1800 map, over the real terrain. Move the cursor: the oil lamp goes with it.", dica3dT: "Scroll down: the camera travels across the 1800 map, over the real terrain.",
-        creditoCena: "Map by Mariano Gregório do Amaral, 1800 (public domain), over Copernicus GLO-90 terrain, with height exaggerated 20 times", sem3d: "View without 3D", com3d: "View in 3D" },
-  es: { escolhaLugar: "Elige un nombre en el mapa para leer aquí el lugar real y la parte de la página que abre.", nestaParte: "En esta parte de la página", aq: ["«", "»"], dicaCapaF: "Mueve el cursor: el candil va contigo. Foto: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.", dicaCapaT: "Toca o desplázate: el candil va contigo. Foto: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.",
+        noMapa: "On the map", irPara: "Go to", fecharCard: "Close", capa: "Arribação · folheto no. ",
+        dica3dF: "Click a name on the map and the camera travels there; scroll to read. Move the cursor: the oil lamp goes with it.", dica3dT: "Tap a name on the map and the camera travels there; scroll to read.",
+        relevo: "Terrain: Copernicus GLO-90, with height exaggerated 20 times.", sem3d: "View without 3D", com3d: "View in 3D",
+        outros: "Other places", antes: "Back to", depois: "On to" },
+  es: { escolhaLugar: "Elige un nombre en el mapa para leer aquí la historia del lugar.", aq: ["«", "»"], dicaCapaF: "Mueve el cursor: el candil va contigo. Foto: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.", dicaCapaT: "Toca o desplázate: el candil va contigo. Foto: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.",
         esteiraF: "La estera del vendedor de folhetos, de noche. Mueve el candil con el cursor; haz clic en un folheto para leerlo.", esteiraT: "La estera del vendedor de folhetos, de noche. Toca un folheto para leerlo.",
         painel: "Folheto abierto", fecharFolheto: "Cerrar el folheto", fases: "Fases de la hoja de ruta", caminhos: "Los cuatro caminos para el protagonista", aDefinir: "por definir",
-        real: "Lugar real", noMapa: "En el mapa:", irPara: "Ir a", fecharCard: "Cerrar", capa: "Arribação · folheto n.º ",
-        dica3dF: "Desplázate: la cámara viaja por el mapa de 1800, sobre el relieve real. Mueve el cursor: el candil va contigo.", dica3dT: "Desplázate: la cámara viaja por el mapa de 1800, sobre el relieve real.",
-        creditoCena: "Mapa de Mariano Gregório do Amaral, 1800 (dominio público), sobre el relieve del Copernicus GLO-90, con la altura exagerada 20 veces", sem3d: "Ver sin 3D", com3d: "Ver en 3D" },
+        noMapa: "En el mapa", irPara: "Ir a", fecharCard: "Cerrar", capa: "Arribação · folheto n.º ",
+        dica3dF: "Haz clic en un nombre del mapa y la cámara viaja hasta allí; desplázate para leer. Mueve el candil con el cursor.", dica3dT: "Toca un nombre del mapa y la cámara viaja hasta allí; desplázate para leer.",
+        relevo: "Relieve: Copernicus GLO-90, con la altura exagerada 20 veces.", sem3d: "Ver sin 3D", com3d: "Ver en 3D",
+        outros: "Otros lugares", antes: "Volver a", depois: "Seguir a" },
 }[LINGUA] || null;
-// O texto de cada parte ligada a um pino do mapa, guardado antes que os módulos abaixo transformem a página.
-const PARTES = {};
-for (const a of document.querySelectorAll(".mapa-nav .pino a")) {
-  const id = (a.getAttribute("href") || "").slice(1), el = id && document.getElementById(id);
-  if (el && !PARTES[id]) PARTES[id] = el.cloneNode(true);
-}
 const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fino = matchMedia("(pointer: fine)").matches;
 document.documentElement.classList.add("js");
@@ -296,25 +294,23 @@ if (ficha) {
 }
 
 
-// 6) O mapa de 1800: cada pino abre ali mesmo um card com o lugar real e todo o texto da parte, com rolagem própria.
-//    Trocar de pino troca o card sem sair do mapa. Sem script, o pino é um link comum para a parte.
-function textoDaParte(id) {
-  const orig = PARTES[id]; if (!orig) return "";
-  const out = [];
-  for (const el of orig.querySelectorAll("h2, h3, h4, p, li")) {
-    if (el.closest("figure, .mapa-nav, .legenda, .ciclo, .sr")) continue;
-    if (el.tagName === "LI" && el.querySelector("p, h3, h4")) continue;
-    const t = el.innerHTML.replace(/\sid="[^"]*"/g, "").replace(/\sdata-contagem/g, "").trim(); if (!t) continue;
-    if (/^H[234]$/.test(el.tagName)) out.push(`<p class="mapa-card-sub mapa-card-${el.tagName.toLowerCase()}">${t}</p>`);
-    else if (el.classList.contains("selo") || el.classList.contains("estado")) out.push(`<p class="mapa-card-selo2">${el.textContent.trim()}</p>`);
-    else out.push(`<p>${t}</p>`);
-  }
-  return out.join("");
-}
+// 6) O mapa de 1800: cada nome abre ali mesmo um card com a história curta do lugar (o artigo dele em .lugares).
+//    Trocar de nome troca o card sem sair do mapa. Sem script, o nome é um link comum para a história.
 const navMapa = document.querySelector(".mapa-nav");
+const abertura = document.querySelector(".abertura"), secaoMapa = document.getElementById("mapa");
+// Em 3D, o mapa é um palco do tamanho da tela; escolher um lugar põe o palco inteiro na tela antes do voo
+// (a câmera não segue a rolagem: é o clique que leva até o lugar).
+function alinharPalco(instantaneo) {
+  if (!raiz.classList.contains("tem-3d") || !secaoMapa) return;
+  const t = secaoMapa.getBoundingClientRect().top;
+  if (Math.abs(t) > 2) scrollTo({ top: scrollY + t, behavior: instantaneo || reduzir ? "instant" : "smooth" });
+}
 if (navMapa && T) {
-  // No computador, o card é um painel ao lado do mapa; no celular, uma folha que sobe do pé da tela.
-  // Nos dois casos os pinos continuam livres para clicar, e a página não rola sozinha.
+  // O card do lugar: no computador, uma folha ao lado do mapa; no celular, uma folha que sobe do pé do mapa.
+  // Nos dois casos os nomes continuam livres para clicar. Em 3D, a lista dos lugares vira o roteiro, no pé do mapa,
+  // e o card só aparece com um lugar aberto.
+  const historias = document.querySelector(".lugares");
+  if (historias) historias.hidden = true;
   const palcoM = navMapa.closest(".mapa-palco");
   const mesa = document.createElement("div"); mesa.className = "mapa-mesa wrap";
   palcoM.classList.remove("wrap"); palcoM.before(mesa); mesa.appendChild(palcoM);
@@ -322,39 +318,79 @@ if (navMapa && T) {
   card.setAttribute("role", "region"); card.setAttribute("aria-live", "polite");
   mesa.appendChild(card);
   const lado = matchMedia("(min-width: 1180px)");
-  const vazio = () => { card.removeAttribute("aria-labelledby"); card.setAttribute("aria-label", T.noMapa.replace(":", ""));
-    card.innerHTML = `<div class="mapa-card-rolo"><p class="mapa-card-selo">${T.real}</p><p class="mapa-card-vazio">${T.escolhaLugar}</p></div>`; card.hidden = !lado.matches; };
+  const em3d = () => raiz.classList.contains("tem-3d");
+  const vazio = () => { card.removeAttribute("aria-labelledby"); card.setAttribute("aria-label", T.noMapa);
+    card.innerHTML = `<div class="mapa-card-rolo"><p class="mapa-card-vazio">${T.escolhaLugar}</p></div>`; card.hidden = em3d() || !lado.matches; };
   let pinoAberto = null;
   const fechar = (devolver) => { if (pinoAberto) { pinoAberto.setAttribute("aria-expanded", "false"); if (devolver) pinoAberto.focus({ preventScroll: true }); } pinoAberto = null; vazio(); if (mundo) mundo.focar(-1); };
+  window.ARRIBACAO_CARD_VAZIO = () => { if (!pinoAberto) vazio(); };
   vazio();
   lado.addEventListener("change", () => { if (!pinoAberto) vazio(); });
-  [...navMapa.querySelectorAll(".pino")].forEach((li, indice) => {
-    const a = li.querySelector("a"); if (!li.dataset.fato) return;
+  const itens = [...navMapa.querySelectorAll(".pino")];
+  const ol = navMapa.querySelector("ol");
+  // no roteiro do celular, o lugar aberto fica à vista (a lista rola de lado, a página não)
+  const mostrarNoRoteiro = (li) => { if (!ol || ol.scrollWidth <= ol.clientWidth + 2) return; const x = li.offsetLeft + li.offsetWidth / 2 - ol.clientWidth / 2; ol.scrollTo({ left: x, behavior: reduzir ? "auto" : "smooth" }); };
+  itens.forEach((li, indice) => {
+    const a = li.querySelector("a");
+    const historia = document.getElementById((a.getAttribute("href") || "").slice(1));
+    if (!historia) return;
     a.setAttribute("aria-expanded", "false"); a.setAttribute("aria-controls", "mapa-card");
+    const prever = () => { if (mundo) mundo.prever(indice); };
+    a.addEventListener("pointerenter", prever); a.addEventListener("focus", prever);
     a.addEventListener("click", (e) => {
       e.preventDefault();
       if (pinoAberto === a) { fechar(true); return; }
+      const focoNoCard = card.contains(document.activeElement);
       if (pinoAberto) pinoAberto.setAttribute("aria-expanded", "false");
-      const parte = li.querySelector(".pino-parte")?.textContent || "";
-      const id = a.getAttribute("href").slice(1);
+      const ant = itens[indice - 1], prox = itens[indice + 1];
+      const passo = (o, k, rot) => o ? `<button type="button" class="mapa-card-passo mapa-card-${k}" data-ir="${itens.indexOf(o)}"><span class="mapa-card-passo-rot">${rot}</span> <span class="mapa-card-passo-nome">${o.dataset.lugar}</span></button>` : "";
+      const noMapa = historia.querySelector(".lugar-mapa");
+      const texto = [...historia.querySelectorAll("p:not(.lugar-mapa)")].map((p) => `<p>${p.innerHTML}</p>`).join("");
       card.removeAttribute("aria-label"); card.setAttribute("aria-labelledby", "mapa-card-t");
-      card.innerHTML = `<button type="button" class="mapa-card-fechar" aria-label="${T.fecharCard}">×</button>`
+      card.innerHTML = `<button type="button" class="mapa-card-fechar" aria-label="${T.fecharCard}"><span aria-hidden="true">×</span></button>`
         + `<div class="mapa-card-rolo" tabindex="0" aria-labelledby="mapa-card-t">`
-        + `<p class="mapa-card-selo">${T.real}</p><h3 id="mapa-card-t">${li.dataset.lugar}</h3>`
-        + `<p class="mapa-card-mapa">${T.noMapa} <i>${T.aq[0]}${li.dataset.noMapa}${T.aq[1]}</i></p><p>${li.dataset.fato}</p>`
-        + `<div class="mapa-card-parte"><p class="mapa-card-rotulo">${T.nestaParte} · ${parte}</p>${textoDaParte(id)}</div></div>`;
+        + `<div class="mapa-card-cab"><h3 id="mapa-card-t">${li.dataset.lugar}</h3>${noMapa ? `<p class="mapa-card-mapa">${noMapa.innerHTML}</p>` : ""}</div>`
+        + `<div class="mapa-card-historia">${texto}</div></div>`
+        + (ant || prox ? `<nav class="mapa-card-passos" aria-label="${T.outros}">${passo(ant, "antes", T.antes)}${passo(prox, "depois", T.depois)}</nav>` : "");
       card.hidden = false;
       card.querySelector(".mapa-card-rolo").scrollTop = 0;
       a.setAttribute("aria-expanded", "true"); pinoAberto = a;
       card.querySelector(".mapa-card-fechar").addEventListener("click", () => fechar(true));
-      if (mundo) mundo.focar(indice); // em 3D, a câmera voa até o lugar
+      card.querySelectorAll("[data-ir]").forEach((b) => b.addEventListener("click", () => {
+        const alvo = itens[+b.dataset.ir].querySelector("a"); alvo.click();
+        // quem seguiu pelo card continua no card: o foco vai para o mesmo botão do card novo, ou para o texto
+        (card.querySelector(".mapa-card-" + (b.classList.contains("mapa-card-antes") ? "antes" : "depois")) || card.querySelector(".mapa-card-rolo")).focus({ preventScroll: true });
+      }));
+      if (focoNoCard && !card.contains(document.activeElement)) card.querySelector(".mapa-card-rolo").focus({ preventScroll: true });
+      mostrarNoRoteiro(li);
+      alinharPalco();
+      if (mundo) mundo.focar(indice); // em 3D, a câmera voa direto até o lugar
     });
   });
   card.id = "mapa-card";
   addEventListener("keydown", (e) => { if (e.key === "Escape" && pinoAberto) fechar(true); });
-  // em 3D, a câmera deixa o lugar quando se rola para fora do mapa; o card vai junto (salvo se o foco estiver nele)
-  if (tem3d) new IntersectionObserver(([v]) => { if (!v.isIntersecting && pinoAberto && !card.contains(document.activeElement)) fechar(false); })
+  // sem 3D, na tela estreita, o card é uma folha presa ao pé da tela: ela fecha quando o mapa sai da tela
+  // (em 3D, o card mora no palco e sai junto com ele; o lugar continua aberto)
+  new IntersectionObserver(([v]) => { if (!v.isIntersecting && pinoAberto && !em3d() && !card.contains(document.activeElement)) fechar(false); })
     .observe(document.getElementById("mapa"));
+  // as medidas do palco, para o CSS: a altura do cabeçalho, do pé (título do mapa, roteiro e legenda) e do card
+  if (abertura && secaoMapa) {
+    const cabecalho = document.querySelector(".site-header"), leg = secaoMapa.querySelector(".legenda-mapa"), cabM = secaoMapa.querySelector(".mapa-cab");
+    const medirPalco = () => {
+      if (!em3d()) return;
+      abertura.style.setProperty("--cab-h", (cabecalho ? cabecalho.offsetHeight : 0) + "px");
+      abertura.style.setProperty("--legenda-h", (leg ? leg.offsetHeight : 0) + "px");
+      abertura.style.setProperty("--nav-h", navMapa.offsetHeight + "px");
+      const rm = secaoMapa.getBoundingClientRect();
+      let topo = navMapa.getBoundingClientRect().top;
+      if (lado.matches && cabM) topo = Math.min(topo, cabM.getBoundingClientRect().top);
+      abertura.style.setProperty("--banda-h", Math.max(0, Math.round(rm.bottom - topo)) + "px");
+      abertura.style.setProperty("--folha-h", (!card.hidden && !lado.matches ? card.offsetHeight : 0) + "px");
+    };
+    const ro = new ResizeObserver(() => requestAnimationFrame(medirPalco));
+    for (const el of [cabecalho, leg, cabM, navMapa, card, secaoMapa]) if (el) ro.observe(el);
+    medirPalco();
+  }
 }
 
 
@@ -369,12 +405,13 @@ function semMundo() {
     ancora = document.elementFromPoint(innerWidth / 2, y)?.closest("h2, h3, p, li, figure, dt, dd, blockquote");
     if (ancora) { antes = ancora.getBoundingClientRect().top; break; }
   }
-  raiz.classList.remove("tem-3d", "mundo-pronto", "no-mapa", "cena-canto");
+  raiz.classList.remove("tem-3d", "mundo-pronto", "no-mapa", "cena-canto", "sem-desfoque");
   raiz.setAttribute("data-3d", "nao");
-  document.querySelectorAll(".mundo, .placa, .cena-credito, .botao-3d").forEach((el) => el.remove());
+  document.querySelectorAll(".mundo, .legenda-relevo, .botao-3d, .rotulos").forEach((el) => el.remove());
   document.querySelectorAll(".mapa-nav .pino").forEach((li) => { li.style.left = li.style.top = ""; li.classList.remove("pino-fora"); });
   document.querySelectorAll(".opaco").forEach((el) => el.classList.remove("opaco"));
   mundo = null;
+  if (window.ARRIBACAO_CARD_VAZIO) window.ARRIBACAO_CARD_VAZIO();
   const dica = document.querySelector(".dica-lamparina");
   if (dica && T) dica.textContent = fino ? T.dicaCapaF : T.dicaCapaT;
   if (ancora && ancora.isConnected) scrollTo({ top: scrollY + ancora.getBoundingClientRect().top - antes, behavior: "instant" });
@@ -393,8 +430,6 @@ function aoFicarPronto() {
   if ("requestIdleCallback" in window) requestIdleCallback(pedirEsteira, { timeout: 2000 }); else setTimeout(pedirEsteira, 1000);
 }
 if (tem3d && T) {
-  // o que cobre a cena por inteiro: atrás disso a cena não precisa desenhar
-  document.querySelectorAll(".papel > section, .papel > .artigo-meta, .noite-palco, .inacia, .pilares, .livro, .roadmap, .regra, .faq, .convite, .rodape, .situacao").forEach((el) => el.classList.add("opaco"));
   const ir = () => { carregarMundo(); };
   if (!celular) {
     const cedo = () => ("requestIdleCallback" in window ? requestIdleCallback(ir, { timeout: 1200 }) : setTimeout(ir, 300));
@@ -404,11 +439,8 @@ if (tem3d && T) {
     addEventListener("scroll", rolou, { passive: true });
     document.querySelectorAll('a[href="#mapa"], .mapa-nav a').forEach((a) => { a.addEventListener("click", ir); a.addEventListener("focus", ir); });
   }
-  // pelo teclado: ao chegar aos pinos antes do mapa, a página vai até o mapa, e a câmera mostra o mapa inteiro
-  const navPinos = document.querySelector(".mapa-nav"), mesaMapa = document.querySelector(".mapa-mesa");
-  navPinos?.addEventListener("focusin", () => {
-    if (mesaMapa && raiz.classList.contains("mundo-pronto") && !raiz.classList.contains("no-mapa")) scrollTo({ top: mesaMapa.getBoundingClientRect().top + scrollY, behavior: "instant" });
-  });
+  // pelo teclado: ao chegar ao roteiro, a página põe o palco inteiro na tela
+  navMapa?.addEventListener("focusin", () => { if (raiz.classList.contains("mundo-pronto")) alinharPalco(true); });
 }
 // Ligar e desligar o 3D (fica guardado neste navegador). Só aparece onde o 3D é possível.
 const estado3d = raiz.getAttribute("data-3d");

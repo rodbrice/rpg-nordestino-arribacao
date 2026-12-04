@@ -15,6 +15,19 @@ aberta direto do disco (file://), onde o navegador bloqueia imagens locais no We
 - mapa-1800.js: o mesmo JPEG de assets/img/mapa-ceara-1800.jpg, byte a byte.
 - mapa-1024.js (celular): o mesmo mapa reduzido para 1024 px de largura.
 
+Os mesmos dados também ficam como arquivos binários (relevo-512.png, relevo-256.png, mapa-1024.jpg e
+assets/img/mapa-ceara-1800.jpg): quando a página é servida por http(s), ela busca estes, que pesam um
+terço a menos que o base64; aberta do disco, usa os .js.
+
+Outros arquivos desta pasta:
+- caminhos.js: os rios desenhados sobre o mapa (o Salgado com água até três léguas abaixo do Icó, o
+  Jaguaribe de leito seco, como diz a cartela do mapa de 1800: "os rios se cortão em tempo de verão,
+  excepto o Salgado"), traçados à mão sobre a tinta do próprio mapa.
+- vila-*.js: as vilas em miniatura, uma por arquivo, carregadas só quando a câmera chega perto. Cada
+  prédio foi posto à mão, com medidas e cores tiradas de fotos reais (créditos no rodapé da página e em
+  referencias/fontes.md); as peças (paredes, telhados, frontões, torres) ficam em assets/js/vilas.js.
+  Não há modelo 3D de terceiros nem imagem gerada.
+
 Fonte: Copernicus DEM GLO-90 (versão 2021), ladrilhos do bucket público copernicus-dem-90m,
 reduzidos de 90 m para cerca de 1 km.
 
