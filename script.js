@@ -33,33 +33,60 @@ const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fino = matchMedia("(pointer: fine)").matches;
 document.documentElement.classList.add("js");
 
-function lamparina(alvo, camada, varX = "--lx", varY = "--ly", ini = [62, 70]) {
-  if (!alvo || !camada) return;
-  let raf = 0, x = ini[0], y = ini[1];
-  const aplicar = () => { raf = 0; camada.style.setProperty(varX, `${x.toFixed(1)}%`); camada.style.setProperty(varY, `${y.toFixed(1)}%`); };
-  const pedir = () => { if (!raf) raf = requestAnimationFrame(aplicar); };
-  aplicar();
+// A lamparina segue o ponteiro por cima de tudo o que estiver sobre a foto ou o mapa (texto, folhas, cards): o movimento
+// é ouvido na janela, e conta quando cai dentro da área. As caixas das áreas ficam guardadas em coordenadas da página e
+// só são medidas de novo quando algo muda de tamanho; a cada quadro, só mudam variáveis do CSS, sem recalcular o layout.
+// No celular, a luz segue o dedo e a rolagem.
+const lamparinas = [];
+let ponteiroX = null, ponteiroY = null, toque = false, rafLuz = 0;
+const pedirLuz = () => { if (!rafLuz) rafLuz = requestAnimationFrame(() => { rafLuz = 0; for (const l of lamparinas) l.acender(); }); };
+const caixaNaPagina = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width || 1, h: r.height || 1 }; };
+function lamparina(area, camada, varX = "--lx", varY = "--ly", ini = [62, 70], aoAcender = null) {
+  if (!area || !camada) return;
+  let x = ini[0], y = ini[1], cA = null, cC = null;
+  const l = {
+    medir() { cA = caixaNaPagina(area); cC = caixaNaPagina(camada); if (aoAcender) aoAcender.medir(); },
+    acender() {
+      if (!cC) l.medir();
+      let px = null, py = null; // o ponto da luz, na tela
+      if (ponteiroX !== null && (toque || !fino || (ponteiroX + scrollX >= cA.x && ponteiroX + scrollX <= cA.x + cA.w && ponteiroY + scrollY >= cA.y && ponteiroY + scrollY <= cA.y + cA.h))) {
+        px = ponteiroX; py = ponteiroY;
+      } else if (!fino && !toque) {
+        // no celular, rolando: a luz anda pela foto; com o texto, ela fica no meio da tela, onde se está lendo
+        const top = cC.y - scrollY, p = Math.min(1, Math.max(0, (innerHeight - top) / (innerHeight + cC.h)));
+        const lx = ini[0] - 30 + p * 60;
+        px = cC.x - scrollX + (lx / 100) * cC.w;
+        py = aoAcender ? innerHeight / 2 : top + ((ini[1] - Math.sin(p * Math.PI) * 25) / 100) * cC.h;
+      }
+      if (px === null) { if (aoAcender && aoAcender.fora) aoAcender.fora(true); return; }
+      if (aoAcender && aoAcender.fora) aoAcender.fora(false);
+      x = ((px + scrollX - cC.x) / cC.w) * 100; y = ((py + scrollY - cC.y) / cC.h) * 100;
+      if (fino) { x = Math.min(100, Math.max(0, x)); y = Math.min(100, Math.max(0, y)); }
+      camada.style.setProperty(varX, `${x.toFixed(1)}%`); camada.style.setProperty(varY, `${y.toFixed(1)}%`);
+      if (aoAcender) aoAcender.acender(px, py);
+    },
+  };
+  camada.style.setProperty(varX, `${x}%`); camada.style.setProperty(varY, `${y}%`);
   if (reduzir) return;
-  if (fino) {
-    alvo.addEventListener("pointermove", (e) => {
-      const r = camada.getBoundingClientRect();
-      x = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
-      y = Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100));
-      pedir();
-    });
-  } else {
-    alvo.addEventListener("pointermove", (e) => {
-      const r = camada.getBoundingClientRect();
-      x = ((e.clientX - r.left) / r.width) * 100; y = ((e.clientY - r.top) / r.height) * 100; pedir();
-    });
-    const rolar = () => {
-      const r = camada.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
-      x = ini[0] - 30 + p * 60; y = ini[1] - Math.sin(p * Math.PI) * 25; pedir();
-    };
-    addEventListener("scroll", rolar, { passive: true }); rolar();
-  }
+  lamparinas.push(l);
+  new ResizeObserver(() => { l.medir(); pedirLuz(); }).observe(area);
+  pedirLuz();
 }
+if (!reduzir) {
+  addEventListener("pointermove", (e) => { ponteiroX = e.clientX; ponteiroY = e.clientY; toque = e.pointerType === "touch"; pedirLuz(); }, { passive: true });
+  // o dedo saiu da tela: no celular, a luz volta a seguir a rolagem
+  addEventListener("pointerup", (e) => { if (e.pointerType === "touch") { ponteiroX = null; toque = false; } }, { passive: true });
+  addEventListener("pointercancel", (e) => { if (e.pointerType === "touch") { ponteiroX = null; toque = false; } }, { passive: true });
+  // rolar com o cursor parado muda o ponto da página que está sob ele
+  addEventListener("scroll", pedirLuz, { passive: true });
+  // o que muda a altura da página (fontes, imagens, o 3D) mexe nas áreas de baixo sem mudar o tamanho delas
+  const remedir = () => { for (const l of lamparinas) l.medir(); pedirLuz(); };
+  new ResizeObserver(remedir).observe(document.body);
+  addEventListener("resize", remedir);
+}
+// Teclado: quem navega pelo teclado lê o texto da noite aceso (a classe sai quando o mouse volta a se mexer).
+addEventListener("keydown", (e) => { if (/^(Tab|Arrow|Page|Home|End| $)/.test(e.key) && !document.documentElement.classList.contains("teclado")) document.documentElement.classList.add("teclado"); });
+addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" && (e.movementX || e.movementY) && document.documentElement.classList.contains("teclado")) document.documentElement.classList.remove("teclado"); }, { passive: true });
 
 // a capa à noite
 const capa = document.querySelector(".capa");
@@ -75,7 +102,23 @@ if (capa && capaNoite) {
   document.querySelector(".capa-acoes")?.after(dica);
 }
 // a cena da noite
-for (const palco of document.querySelectorAll("[data-lamparina]")) lamparina(palco, palco.querySelector(".noite-luz"), "--lx", "--ly", [74, 78]);
+// A noite: a luz vale na seção inteira, também sobre o texto. O texto fica na penumbra e acende onde a luz toca
+// (styles.css, «O texto da noite»): aqui só se diz ao CSS onde está a luz, em px da folha do texto, e onde fica cada
+// bloco dentro dela (medido só quando algo muda de tamanho).
+for (const palco of document.querySelectorAll("[data-lamparina]")) {
+  const secao = palco.closest("section") || palco, folha = secao.querySelector(".noite-cab");
+  const texto = folha && {
+    medir() { for (const el of folha.children) { el.style.setProperty("--ox", el.offsetLeft + "px"); el.style.setProperty("--oy", el.offsetTop + "px"); } texto.c = caixaNaPagina(folha); },
+    fora(sim) { secao.classList.toggle("luz-fora", sim); },
+    acender(px, py) { folha.style.setProperty("--tx", (px + scrollX - texto.c.x).toFixed(0) + "px"); folha.style.setProperty("--ty", (py + scrollY - texto.c.y).toFixed(0) + "px"); },
+  };
+  if (texto && fino) secao.classList.add("luz-fora"); // até o mouse entrar na seção, a luz está apagada
+  if (texto) new ResizeObserver(() => { texto.medir(); pedirLuz(); }).observe(folha);
+  // o botão «Acender a lamparina»: acende o texto todo, e apaga de novo
+  const botao = folha && folha.querySelector(".acender");
+  if (botao) botao.addEventListener("click", () => { secao.classList.toggle("acesa"); [botao.textContent, botao.dataset.outro] = [botao.dataset.outro, botao.textContent]; });
+  lamparina(secao, palco.querySelector(".noite-luz"), "--lx", "--ly", [74, 78], texto);
+}
 // o mapa à luz da lamparina
 const palcoMapa = document.querySelector(".mapa-palco");
 if (palcoMapa) {
@@ -202,7 +245,7 @@ async function montarEsteira() {
     sob(e);
     if (!reduzir && ray.ray.intersectPlane(chao, ponto)) { luz.position.x = ponto.x; luz.position.z = ponto.z + 0.6; }
     const hit = ray.intersectObjects(folhetos)[0]; quente = hit ? hit.object.userData.i : -1;
-    renderer.domElement.style.cursor = hit ? "pointer" : "default"; animar();
+    renderer.domElement.classList.toggle("sobre-folheto", !!hit); animar(); // o cursor de clique vem do CSS
   });
   renderer.domElement.addEventListener("click", (e) => { sob(e); const hit = ray.intersectObjects(folhetos)[0]; if (hit) escolher(hit.object.userData.i); });
 

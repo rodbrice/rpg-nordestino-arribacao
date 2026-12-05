@@ -559,11 +559,11 @@
         }
       }
       cena.fog.density = atual.nevoa;
-      // lamparina: no cursor, se ele estiver sobre o mapa; senão, perto do alvo
+      // lamparina: no cursor, também sobre a folha do título e o card; fora do papel, na beira do papel mais perto dele
       let noCursor = false;
       if (ponteiro && naMapa) {
         ptr.set((ponteiro.x / w) * 2 - 1, -(ponteiro.y / h) * 2 + 1); ray.setFromCamera(ptr, cam);
-        if (ray.ray.intersectPlane(plano, hit) && Math.abs(hit.x) < LARG / 2 && Math.abs(hit.z) < PROF / 2) { lampAlvo.set(hit.x, altura(hit.x, hit.z) + 2.6 + atual.dist * 0.012, hit.z); noCursor = true; }
+        if (ray.ray.intersectPlane(plano, hit)) { hit.x = lim(hit.x, -LARG / 2 + 1, LARG / 2 - 1); hit.z = lim(hit.z, -PROF / 2 + 1, PROF / 2 - 1); lampAlvo.set(hit.x, altura(hit.x, hit.z) + 2.6 + atual.dist * 0.012, hit.z); noCursor = true; }
       }
       if (!noCursor) lampAlvo.set(atual.alvo.x, atual.alvo.y + 3.2 + atual.dist * 0.03, atual.alvo.z + 1.5);
       lampPos.lerp(lampAlvo, primeiro ? 1 : 1 - Math.exp(-dtReal * 6));
