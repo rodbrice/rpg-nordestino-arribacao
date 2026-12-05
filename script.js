@@ -1,7 +1,7 @@
 // Arribação · a página. Funciona sem este arquivo: sem ele, tudo vira lista e links comuns.
 // 1) a lamparina (capa, mapa, noite); 2) o mundo em 3D: o mapa de 1800 sobre o relevo real, com a câmera que só
 // viaja quando se escolhe um lugar (assets/js/mundo.js, three.js MIT, local, carregados sob demanda); 3) a esteira de
-// folhetos em 3D; 4) o roadmap como trilha; 5) os quatro caminhos para a protagonista; 6) os cards do mapa, com a
+// folhetos em 3D; 4) o roadmap como trilha; 5) os quatro caminhos, como ferros de marcar; 6) os cards do mapa, com a
 // história curta de cada lugar (escrita no HTML, em .lugares).
 // Com movimento reduzido, sem WebGL ou com o 3D desligado, nada de 3D: a página mostra tudo como lista e foto.
 const BASE = new URL(".", document.currentScript ? document.currentScript.src : location.href).href;
@@ -13,6 +13,7 @@ const T = {
         noMapa: "No mapa", irPara: "Ir para", fecharCard: "Fechar", capa: "Arribação · folheto n.º ",
         dica3dF: "Clique num nome do mapa e a câmera viaja até ele; role a página para ler. Mova o cursor: a lamparina vai junto.", dica3dT: "Toque num nome do mapa e a câmera viaja até ele; role a página para ler.",
         relevo: "Relevo: Copernicus GLO-90, com a altura exagerada 20 vezes.", sem3d: "Ver sem 3D", com3d: "Ver em 3D",
+        dicaFerrosF: "Passe a lamparina pelos ferros e escolha um para ler o caminho.", dicaFerrosT: "Toque num ferro para ler o caminho.", notaFerros: "Ferros desenhados para esta página na forma das marcas de ferrar gado do sertão; não são marcas de famílias reais.", caminho: "Caminho", de: "de",
         outros: "Outros lugares", antes: "Voltar a", depois: "Seguir para" },
   en: { escolhaLugar: "Choose a name on the map to read the story of the place here.", aq: ["“", "”"], dicaCapaF: "Move the cursor: the oil lamp goes with it. Photo: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.", dicaCapaT: "Touch or scroll: the oil lamp goes with you. Photo: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.",
         esteiraF: "The pamphlet seller’s mat, at night. Move the lamp with the cursor; click a folheto to read it.", esteiraT: "The pamphlet seller’s mat, at night. Tap a folheto to read it.",
@@ -20,6 +21,7 @@ const T = {
         noMapa: "On the map", irPara: "Go to", fecharCard: "Close", capa: "Arribação · folheto no. ",
         dica3dF: "Click a name on the map and the camera travels there; scroll to read. Move the cursor: the oil lamp goes with it.", dica3dT: "Tap a name on the map and the camera travels there; scroll to read.",
         relevo: "Terrain: Copernicus GLO-90, with height exaggerated 20 times.", sem3d: "View without 3D", com3d: "View in 3D",
+        dicaFerrosF: "Pass the lamp over the irons and choose one to read the path.", dicaFerrosT: "Tap an iron to read the path.", notaFerros: "Irons drawn for this page in the shape of the cattle brands of the backlands; they are not real family brands.", caminho: "Path", de: "of",
         outros: "Other places", antes: "Back to", depois: "On to" },
   es: { escolhaLugar: "Elige un nombre en el mapa para leer aquí la historia del lugar.", aq: ["«", "»"], dicaCapaF: "Mueve el cursor: el candil va contigo. Foto: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.", dicaCapaT: "Toca o desplázate: el candil va contigo. Foto: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.",
         esteiraF: "La estera del vendedor de folhetos, de noche. Mueve el candil con el cursor; haz clic en un folheto para leerlo.", esteiraT: "La estera del vendedor de folhetos, de noche. Toca un folheto para leerlo.",
@@ -27,6 +29,7 @@ const T = {
         noMapa: "En el mapa", irPara: "Ir a", fecharCard: "Cerrar", capa: "Arribação · folheto n.º ",
         dica3dF: "Haz clic en un nombre del mapa y la cámara viaja hasta allí; desplázate para leer. Mueve el candil con el cursor.", dica3dT: "Toca un nombre del mapa y la cámara viaja hasta allí; desplázate para leer.",
         relevo: "Relieve: Copernicus GLO-90, con la altura exagerada 20 veces.", sem3d: "Ver sin 3D", com3d: "Ver en 3D",
+        dicaFerrosF: "Pasa el candil por los hierros y elige uno para leer el camino.", dicaFerrosT: "Toca un hierro para leer el camino.", notaFerros: "Hierros dibujados para esta página con la forma de las marcas de herrar ganado del sertón; no son marcas de familias reales.", caminho: "Camino", de: "de",
         outros: "Otros lugares", antes: "Volver a", depois: "Seguir a" },
 }[LINGUA] || null;
 const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -316,24 +319,128 @@ if (fasesOl) {
   addEventListener("resize", () => escolher(botoes.findIndex((b) => b.getAttribute("aria-selected") === "true")));
 }
 
-// 4) Quem joga: os quatro caminhos viram cartas; escolher uma mostra o caminho em destaque.
+// 4) Quem aceita a encomenda: os quatro caminhos são quatro ferros de marcar gado, pendurados na parede, na forma das
+//    marcas de ferrar do sertão (a «heráldica sertaneja»: letras, cruz, meia-lua, argola). São desenhos feitos para
+//    esta página, não marcas de famílias reais. A lamparina do cursor acende o ferro por onde passa e joga a sombra dele
+//    na parede. Escolher um ferro (clique, toque, ou as setas do teclado: é uma lista de abas) põe a cabeça dele em brasa
+//    e queima o sinal na ficha ao lado, que mostra o caminho. O texto vem da lista do HTML (.ficha), que sem script
+//    continua como está. Com movimento reduzido, a marca aparece já fria, sem balanço nem fumaça.
 const ficha = document.querySelector("#protagonista .ficha");
-if (ficha) {
+if (ficha && T) {
+  const secao = ficha.closest("section"), grade = secao.querySelector(".inacia-grade");
+  // os sinais, numa caixa de 100 × 100; o primeiro ponto é onde a haste do ferro encontra a cabeça
+  const SINAIS = [
+    // I · rastejador: o rastro do boi, as duas metades do casco e as duas unhas de trás
+    { d: "M46 10C30 15 16 38 18 64C19 78 28 87 38 85C44 84 47 77 47 69L47 14ZM54 10C70 15 84 38 82 64C81 78 72 87 62 85C56 84 53 77 53 69L53 14ZM46 10H54M27 97H35M65 97H73", y: 10 },
+    // II · rezador errante: a cruz de pontas cortadas sobre o monte, como o cruzeiro das vilas
+    { d: "M50 4V76M22 30H78M22 22V38M78 22V38M42 4H58M8 94C26 70 74 70 92 94", y: 4 },
+    // III · vaqueiro: a cabeça do boi, de chifres abertos
+    { d: "M36 30C36 52 43 70 50 82C57 70 64 52 64 30ZM36 34C22 34 10 26 8 8M64 34C79 34 90 26 92 8M8 8C8 4 12 2 15 4M92 8C92 4 88 2 85 4", y: 30 },
+    // IV · criado por quem joga: a argola sem sinal dentro, à espera da marca de quem joga
+    { d: "M50 8A42 42 0 1 1 49.9 8Z", y: 8 },
+  ];
+  const ROM = ["I", "II", "III", "IV"];
   const itens = [...ficha.querySelectorAll(":scope > div")];
-  const mesa = document.createElement("div"); mesa.className = "cartas"; mesa.setAttribute("role", "group"); mesa.setAttribute("aria-label", T.caminhos);
-  const leitura = document.createElement("div"); leitura.className = "carta-leitura"; leitura.setAttribute("aria-live", "polite");
-  const cartas = itens.map((d, i) => {
-    const t = d.querySelector("dt").textContent, txt = d.querySelector("dd").innerHTML;
-    const b = document.createElement("button"); b.type = "button"; b.className = "carta"; b.setAttribute("aria-pressed", "false");
-    b.innerHTML = `<span class="carta-num" aria-hidden="true">${["I","II","III","IV"][i] || i + 1}</span><span class="carta-titulo">${t}</span><span class="carta-ainda">${T.aDefinir}</span>`;
-    b.addEventListener("click", () => {
-      cartas.forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
-      leitura.innerHTML = `<p class="carta-leitura-t">${t}</p><p>${txt}</p>`;
-    });
-    mesa.appendChild(b); return b;
+  // Cada ferro tem três camadas: a sombra na parede, o ferro (com a cabeça em brasa quando escolhido) e o brilho da
+  // lamparina, uma cópia clara recortada por uma máscara redonda em volta da luz. A luz e a sombra andam só por variáveis
+  // do CSS (--mx, --my, --sx, --sy): a cada quadro, nada de layout, só pintura.
+  const corpoD = (i) => `M60 70C44 62 40 34 48 18C52 10 68 10 72 18C80 34 76 62 60 70M60 70C58 120 62 175 60 ${236 + (SINAIS[i] || SINAIS[3]).y}M53 228H67M55 96L65 101M55 106L65 111M55 116L65 121M55 126L65 131`;
+  const usar = (i) => `<use href="#ferro-corpo-${i}"/><use href="#ferro-sinal-${i}"/>`;
+  const molde = (i) => `<path id="ferro-corpo-${i}" d="${corpoD(i)}"/><path id="ferro-sinal-${i}" d="${(SINAIS[i] || SINAIS[3]).d}" transform="translate(10 236)"/>`;
+  const ferroSVG = (i) => `<span class="ferro-arte" aria-hidden="true">
+      <svg class="ferro-sombra" viewBox="0 0 120 340" focusable="false"><g filter="url(#ferro-borra)">${usar(i)}</g></svg>
+      <svg class="ferro-svg" viewBox="0 0 120 340" focusable="false"><circle class="ferro-prego" cx="60" cy="16" r="5"/><g class="ferro-ferro">${usar(i)}</g>
+        <g class="ferro-brasa"><use class="ferro-brasa-halo" href="#ferro-sinal-${i}" filter="url(#ferro-borra)"/><use href="#ferro-sinal-${i}" stroke="url(#ferro-brasa)"/></g></svg>
+      <svg class="ferro-lume" viewBox="0 0 120 340" focusable="false"><g transform="translate(-1.2 -1.4)">${usar(i)}</g></svg>
+    </span>`;
+  const marcaSVG = (i, d = (SINAIS[i] || SINAIS[3]).d) => `<svg class="marca-svg" viewBox="-8 -8 116 116" aria-hidden="true" focusable="false">
+      <path class="marca-chamusco" d="${d}"/><path class="marca-fria" d="${d}"/><path class="marca-viva" d="${d}" pathLength="1"/>
+    </svg><span class="fumaca" aria-hidden="true"><i></i><i></i><i></i></span>`;
+
+  const bloco = document.createElement("div"); bloco.className = "ferros";
+  bloco.innerHTML = `<p class="ferros-dica">${fino ? T.dicaFerrosF : T.dicaFerrosT}</p>
+    <div class="ferros-parede"><div class="ferros-brilho" aria-hidden="true"></div><svg class="ferros-moldes" aria-hidden="true" focusable="false"><defs>${SINAIS.map((_, i) => molde(i)).join("")}
+      <linearGradient id="ferro-brasa" x1="0" y1="232" x2="0" y2="336" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff5a1f"/><stop offset=".55" stop-color="#ffab3d"/><stop offset="1" stop-color="#ffe7a6"/></linearGradient>
+      <filter id="ferro-borra" x="-40%" y="-20%" width="180%" height="140%"><feGaussianBlur stdDeviation="4"/></filter></defs></svg><div class="ferros-trave" aria-hidden="true"></div><div class="ferros-abas" role="tablist" aria-label="${T.caminhos}"></div></div><p class="ferros-nota">${T.notaFerros}</p>`;
+  const card = document.createElement("div"); card.className = "ferros-ficha";
+  const parede = bloco.querySelector(".ferros-parede"), brilho = bloco.querySelector(".ferros-brilho"), lista = bloco.querySelector(".ferros-abas");
+  const abas = [], paineis = [];
+  itens.forEach((d, i) => {
+    const dt = d.querySelector("dt"), dd = d.querySelector("dd");
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "ferro"; b.id = "ferro-" + i; b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "caminho-" + i);
+    b.innerHTML = `${ferroSVG(i)}<span class="ferro-nome">${dt.innerHTML}</span>`;
+    lista.appendChild(b); abas.push(b);
+    const p = document.createElement("div");
+    p.className = "caminho"; p.id = "caminho-" + i; p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", b.id); p.tabIndex = 0; p.hidden = true;
+    const texto = document.createElement("p"); texto.className = "caminho-texto";
+    texto.append(...dd.childNodes); // o texto do HTML muda de lugar, sem cópia
+    p.innerHTML = `<div class="caminho-marca">${marcaSVG(i)}</div><p class="caminho-num">${T.caminho} ${ROM[i] || i + 1} ${T.de} ${ROM[itens.length - 1] || itens.length} · ${T.aDefinir}</p><h3 class="caminho-titulo">${dt.innerHTML}</h3>`;
+    p.appendChild(texto);
+    card.appendChild(p); paineis.push(p);
   });
-  ficha.after(mesa, leitura); ficha.classList.add("sr");
-  cartas[0].click();
+  ficha.replaceWith(bloco);
+  (grade.querySelector(".inacia-figuras") || grade).prepend(card);
+  secao.classList.add("com-ferros");
+
+  let atual = -1;
+  function escolher(i, foco, queimar) {
+    if (i === atual) { if (foco) abas[i].focus(); return; }
+    atual = i;
+    abas.forEach((b, k) => { b.setAttribute("aria-selected", String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+    paineis.forEach((p, k) => { p.hidden = k !== i; });
+    const p = paineis[i];
+    p.classList.remove("queimando");
+    if (queimar && !reduzir) { void p.offsetWidth; p.classList.add("queimando"); }
+    if (foco) abas[i].focus();
+    pousar();
+  }
+  abas.forEach((b, i) => {
+    b.addEventListener("click", () => escolher(i, false, true));
+    b.addEventListener("keydown", (e) => {
+      const n = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (n) { e.preventDefault(); escolher((i + n + abas.length) % abas.length, true, true); }
+      if (e.key === "Home") { e.preventDefault(); escolher(0, true, true); }
+      if (e.key === "End") { e.preventDefault(); escolher(abas.length - 1, true, true); }
+    });
+  });
+
+  // A luz: com mouse, segue o cursor dentro da seção; fora dela, ou no toque, pousa sobre o ferro escolhido.
+  // Cada ferro guarda a caixa em coordenadas da página (medida só quando algo muda de tamanho); a cada quadro, só mudam o
+  // centro do degradê da luz, o deslocamento da sombra e o lugar do brilho na parede.
+  const svgs = abas.map((b) => b.querySelector(".ferro-arte"));
+  let caixas = null, cParede = null, cSecao = null, cx = null, cy = null, raf = 0;
+  const medir = () => { caixas = svgs.map((s) => { const c = caixaNaPagina(s); return { ...c, k: 120 / c.w }; }); cParede = caixaNaPagina(parede); cSecao = caixaNaPagina(secao); };
+  const desenhar = () => {
+    raf = 0; if (!caixas) medir();
+    let x = null, y = null;
+    if (cx !== null) {
+      const px = cx + scrollX, py = cy + scrollY;
+      if (px >= cSecao.x && px <= cSecao.x + cSecao.w && py >= cSecao.y && py <= cSecao.y + cSecao.h) { x = px; y = py; }
+    }
+    if (x === null) { const c = caixas[Math.max(0, atual)]; x = c.x + c.w * 0.72; y = c.y + c.h * 0.56; }
+    caixas.forEach((c, i) => {
+      const vx = (x - c.x) * c.k, vy = (y - c.y) * c.k;
+      // o brilho no metal só muda nos ferros perto da luz (longe dela, a máscara já está no fio mínimo)
+      const perto = Math.hypot(Math.max(0, Math.abs(x - (c.x + c.w / 2)) - c.w / 2), Math.max(0, Math.abs(y - (c.y + c.h / 2)) - c.h / 2)) < 200;
+      const st = abas[i].style;
+      if (perto || c.perto) { st.setProperty("--mx", (x - c.x).toFixed(0) + "px"); st.setProperty("--my", (y - c.y).toFixed(0) + "px"); }
+      c.perto = perto;
+      // a sombra cai do lado oposto da luz, mais longe quanto mais perto ela está
+      const dx = Math.max(-16, Math.min(16, (60 - vx) * 0.06)), dy = Math.max(-4, Math.min(18, (190 - vy) * 0.05 + 6));
+      st.setProperty("--sx", (dx / c.k).toFixed(1) + "px"); st.setProperty("--sy", (dy / c.k).toFixed(1) + "px");
+    });
+    brilho.style.setProperty("--px", (x - cParede.x + 14).toFixed(0) + "px"); brilho.style.setProperty("--py", (y - cParede.y + 8).toFixed(0) + "px");
+  };
+  const pedir = () => { if (!raf) raf = requestAnimationFrame(desenhar); };
+  function pousar() { pedir(); }
+  if (fino && !reduzir) {
+    addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" || e.pointerType === "pen") { cx = e.clientX; cy = e.clientY; pedir(); } }, { passive: true });
+    addEventListener("scroll", () => { if (cx !== null) pedir(); }, { passive: true });
+  }
+  new ResizeObserver(() => { medir(); pedir(); }).observe(secao);
+  new ResizeObserver(() => { medir(); pedir(); }).observe(document.body);
+  escolher(0, false, false);
 }
 
 

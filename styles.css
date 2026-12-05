@@ -430,20 +430,104 @@ h1{margin:0 0 22px}
 @media (prefers-reduced-motion:reduce){.trilha-lume,.pouso{transition:none}}
 @media (max-width:1000px){.trilha-pousos{grid-template-columns:repeat(7,minmax(150px,1fr))}}
 
-/* Rodada 2 · quem joga: quatro cartas */
-.cartas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
-.carta{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:10px;min-height:210px;padding:18px 16px;text-align:left;background:#16130f;color:var(--pergaminho);border:1px solid var(--linha);cursor:var(--cursor-clique);font:inherit;transition:transform .35s var(--sai),border-color .25s,background .25s}
-.carta:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--ocre)}
-.carta[aria-pressed="true"]{background:var(--pergaminho);color:var(--tinta);border-color:var(--pergaminho);transform:translateY(-10px) rotate(-2deg)}
-.carta-num{font:400 46px/1 var(--madeira);color:var(--ocre)}
-.carta[aria-pressed="true"] .carta-num{color:var(--terra)}
-.carta-titulo{font:400 24px/1.1 var(--madeira)}
-.carta-ainda{font:600 12px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
-.carta-leitura{margin-top:22px;padding:18px 20px;border-left:3px solid var(--ocre);background:#16130f;min-height:96px}
-.carta-leitura p{margin:0 0 6px}
-.carta-leitura-t{font:400 26px/1.1 var(--madeira);color:var(--ocre)}
-@media (prefers-reduced-motion:reduce){.carta{transition:none}.carta:hover,.carta[aria-pressed="true"]{transform:none}}
-@media (max-width:760px){.cartas{grid-template-columns:repeat(2,minmax(0,1fr))}.carta{min-height:150px}}
+/* Quem aceita a encomenda: os quatro caminhos como ferros de marcar gado pendurados na parede (script.js, item 4).
+   A parede é a própria folha de tinta: a lamparina do cursor acende um círculo quente nela (--px, --py), dá o brilho
+   de metal ao ferro por onde passa e joga a sombra dele do lado oposto. O ferro escolhido fica com a cabeça em brasa,
+   e o sinal dele aparece queimado na ficha, que tem o filete duplo do card do mapa. */
+@media (min-width:1001px){.com-ferros .inacia-grade{gap:44px}}
+.com-ferros .inacia-figuras{align-items:start}
+.ferros{margin-top:22px}
+.ferros-dica{margin:0 0 4px;font:500 14px/1.4 var(--ui);color:var(--cinza)}
+.ferros-parede{position:relative;--px:50%;--py:42%;isolation:isolate}
+/* o brilho da lamparina na parede: um círculo quente numa camada própria, que só se desloca (transform), sem repintar */
+.ferros-brilho{position:absolute;inset:-8px -14px 0;z-index:-1;overflow:hidden;pointer-events:none;
+  -webkit-mask-image:radial-gradient(farthest-side,#000 72%,transparent);mask-image:radial-gradient(farthest-side,#000 72%,transparent)}
+.ferros-brilho::before{content:"";position:absolute;left:-300px;top:-300px;width:600px;height:600px;will-change:transform;
+  transform:translate(var(--px,50%),var(--py,42%));
+  background:radial-gradient(closest-side,rgba(255,170,80,.16),rgba(255,150,60,.06) 50%,rgba(255,150,60,0))}
+/* a trave de ferro batido, com as pontas enroladas, onde os ferros ficam pendurados */
+.ferros-trave{position:absolute;left:2%;right:2%;top:18px;height:9px;border-radius:5px;z-index:0;
+  background:linear-gradient(#5a4a3c,#2a221c 55%,#15110d);box-shadow:0 1px 0 rgba(255,220,170,.12) inset,0 8px 14px -4px rgba(0,0,0,.7)}
+.ferros-trave::before,.ferros-trave::after{content:"";position:absolute;top:-13px;width:26px;height:26px;border:5px solid #3a3029;border-radius:50%;border-bottom-color:transparent}
+.ferros-trave::before{left:-22px;border-right-color:transparent;transform:rotate(-30deg)}
+.ferros-trave::after{right:-22px;border-left-color:transparent;transform:rotate(30deg)}
+.ferros-abas{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.ferro{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 0 10px;background:none;border:0;border-radius:3px;color:var(--pergaminho);font:inherit;cursor:var(--cursor-clique);text-align:center}
+.ferros-moldes{position:absolute;width:0;height:0;overflow:hidden}
+.ferro-arte{position:relative;display:block;width:min(118px,100%);aspect-ratio:120/340;transform-origin:50% 4.7%}
+.ferro-arte svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ferro-arte svg *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ferro-sombra{stroke:#000;stroke-width:8;opacity:.55;will-change:transform;transform:translate(var(--sx,0px),var(--sy,6px))}
+.ferro-prego{fill:#1a1511!important;stroke:#6b5a48;stroke-width:2}
+.ferro-ferro{stroke:#3d322a;stroke-width:7.5}
+/* o brilho da lamparina no metal: uma cópia clara do ferro, recortada em volta da luz; longe dela, só um fio */
+.ferro-lume{stroke:#ffd38e;stroke-width:2.6;
+  -webkit-mask-image:radial-gradient(circle 190px at var(--mx,70%) var(--my,62%),#000 0,rgba(0,0,0,.62) 34%,rgba(0,0,0,.26) 70%,rgba(0,0,0,.16) 100%);
+          mask-image:radial-gradient(circle 190px at var(--mx,70%) var(--my,62%),#000 0,rgba(0,0,0,.62) 34%,rgba(0,0,0,.26) 70%,rgba(0,0,0,.16) 100%)}
+.ferro-brasa{opacity:0;transition:opacity .6s}
+.ferro-brasa use{stroke-width:6.5}
+.ferro-brasa .ferro-brasa-halo{stroke:#ff6a1f;stroke-width:14;opacity:.75}
+.ferro-nome{font:400 21px/1.08 var(--madeira);color:#ddd1b6;max-width:12ch;min-height:2.2em;padding:4px 6px 3px;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.ferro:hover .ferro-nome{color:#ffe2b0}
+.ferro[aria-selected="true"] .ferro-nome{color:#ffe2b0;border-bottom-color:var(--ocre)}
+.ferro[aria-selected="true"] .ferro-brasa{opacity:1}
+.ferro[aria-selected="true"] .ferro-ferro{stroke:#2a211b}
+.ferro:focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
+.ferros-nota{margin:0;padding-top:4px;font:12.5px/1.45 var(--ui);color:var(--cinza)}
+@media (prefers-reduced-motion:no-preference){
+  .ferro:hover .ferro-arte{animation:balanca 1.6s ease-out}
+  .ferro[aria-selected="true"] .ferro-brasa{animation:brasa 2.4s ease-in-out .6s infinite}
+}
+@keyframes balanca{0%{transform:rotate(0)}18%{transform:rotate(3.5deg)}40%{transform:rotate(-2.6deg)}62%{transform:rotate(1.4deg)}82%{transform:rotate(-.6deg)}100%{transform:rotate(0)}}
+@keyframes brasa{0%,100%{opacity:1}30%{opacity:.82}55%{opacity:.95}78%{opacity:.86}}
+
+/* a ficha: a folha de tinta com o filete duplo do card do mapa; no alto, o sinal queimado */
+.ferros-ficha{grid-column:1/-1;position:relative;margin-bottom:12px;padding:12px;border-radius:3px;background:rgba(10,8,6,.5);box-shadow:0 1px 0 rgba(255,236,200,.1) inset,0 24px 50px -20px rgba(0,0,0,.65)}
+.ferros-ficha::before,.ferros-ficha::after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(236,222,190,.32)}
+.ferros-ficha::before{inset:6px}
+.ferros-ficha::after{inset:10px;border-width:2px;border-color:rgba(236,222,190,.58)}
+.caminho{position:relative;padding:20px 26px 14px;text-align:center}
+.caminho:focus-visible{outline:3px solid #f4e8cc;outline-offset:-3px}
+.caminho-marca{position:relative;width:110px;height:110px;margin:0 auto 4px}
+.marca-svg{display:block;width:100%;height:100%;overflow:visible}
+.marca-svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.marca-chamusco{stroke:#3b1d0e;stroke-width:17;opacity:.85;filter:blur(3px)}
+.marca-fria{stroke:#b8652e;stroke-width:7}
+.marca-viva{stroke:#ffd27a;stroke-width:4;opacity:0}
+.caminho-num{margin:0 0 6px;font:600 12px/1.3 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:#ecca90}
+.caminho-titulo{font:400 clamp(30px,2.6vw,38px)/1.02 var(--madeira);margin:0 0 12px;color:#f4e8cc}
+.caminho-texto{margin:0;text-align:left;font-size:18px;line-height:1.62;color:#efe4c9}
+.fumaca{position:absolute;left:50%;top:10%;width:0;height:0;pointer-events:none}
+.fumaca i{position:absolute;left:-18px;top:0;width:36px;height:36px;border-radius:50%;background:radial-gradient(closest-side,rgba(214,200,176,.34),rgba(214,200,176,0));opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .queimando .marca-viva{animation:marca-desenha .9s cubic-bezier(.4,0,.2,1) both,marca-esfria 1.6s ease-in .9s both;stroke-dasharray:1;stroke-dashoffset:1}
+  .queimando .marca-fria{animation:marca-aparece .6s ease-out .5s both}
+  .queimando .marca-chamusco{animation:marca-aparece 1.2s ease-out .2s both}
+  .queimando .fumaca i{animation:fumaca 2.2s ease-out .5s both}
+  .queimando .fumaca i:nth-child(2){left:-34px;animation-delay:.75s;animation-duration:2.6s}
+  .queimando .fumaca i:nth-child(3){left:2px;animation-delay:1s;animation-duration:2.4s}
+  .queimando .caminho-num,.queimando .caminho-titulo,.queimando .caminho-texto{animation:card-abre .45s var(--sai) .25s both}
+}
+@keyframes marca-desenha{0%{opacity:1;stroke-dashoffset:1}100%{opacity:1;stroke-dashoffset:0}}
+@keyframes marca-esfria{0%{opacity:1;stroke:#ffd27a}100%{opacity:0;stroke:#ff6a1f}}
+@keyframes marca-aparece{from{opacity:0}}
+@keyframes fumaca{0%{opacity:0;transform:translateY(10px) scale(.6)}20%{opacity:.9}100%{opacity:0;transform:translateY(-70px) scale(2.2)}}
+@media (forced-colors:active){
+  .ferro .ferro-ferro,.ferro[aria-selected="true"] .ferro-ferro,.marca-fria{stroke:CanvasText}
+  .ferro-sombra,.ferro-lume,.ferro-brasa,.marca-chamusco,.marca-viva,.fumaca,.ferros-brilho,.ferros-trave::before,.ferros-trave::after{display:none}
+  .ferro-nome{border-bottom-color:Canvas}
+  .ferro[aria-selected="true"] .ferro-nome{border-bottom-color:Highlight}
+  .queimando .marca-fria{animation:none}
+}
+@media (max-width:760px){
+  .ferros-parede{margin-inline:-10px}
+  .ferros-abas{gap:0}
+  .ferro-nome{font-size:13.5px;max-width:none;padding-inline:1px;letter-spacing:-.01em}
+  .ferros-trave{top:14px}
+  .caminho{padding:16px 16px 10px}
+  .caminho-marca{width:88px;height:88px}
+  .caminho-texto{font-size:17px}
+}
 
 
 /* O mapa com o card dos lugares: ao lado no computador, folha que sobe no celular. O card é a folha de tinta, com o
