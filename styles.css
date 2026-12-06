@@ -579,9 +579,9 @@ h1{margin:0 0 22px}
 @media (prefers-reduced-motion:no-preference){.mapa-card .mapa-card-rolo{animation:card-abre .3s var(--sai)}}
 @keyframes card-abre{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-/* Rodapé: autor e como a página foi feita (E-E-A-T, decisão do dono de 3/12/2026) */
+/* Rodapé: autor (E-E-A-T, decisão do dono de 3/12/2026) */
 .rodape-sub{font:700 15px/1.3 var(--ui);color:var(--pergaminho);margin:20px 0 6px}
-.autoria,.como-feita{font-size:14px;line-height:1.6;color:var(--cinza)}
+.autoria{font-size:14px;line-height:1.6;color:var(--cinza)}
 .autoria [data-autor]{color:var(--pergaminho);font-weight:600}
 
 /* ===== O mundo em 3D: o mapa de 1800 sobre o relevo real (assets/js/mundo.js) =====
