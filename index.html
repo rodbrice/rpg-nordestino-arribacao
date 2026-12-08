@@ -6,13 +6,19 @@
   <title>Arribação: RPG nordestino de missões e dark fantasy</title>
   <meta name="description" content="Conheça Arribação, conceito de RPG nordestino de dark fantasy e missões no Sertão de Cinzas: viaje pelo mapa de 1800 e veja o que já existe e o que falta.">
   <meta name="theme-color" content="#11100E">
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="assets/cursores/lampiao.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icone-180.png">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Arribação: um RPG nordestino de missões no Sertão de Cinzas">
   <meta property="og:description" content="Conceito acadêmico de RPG de videogame: num ano sem chuva, os mortos voltam com contas a acertar, e quem joga aceita encomendas para acertá-las. Sem estúdio, data, plataforma ou preço.">
   <link rel="canonical" href="https://rodbrice.github.io/rpg-nordestino-arribacao/">
   <meta property="og:url" content="https://rodbrice.github.io/rpg-nordestino-arribacao/">
+  <meta property="og:image" content="https://rodbrice.github.io/rpg-nordestino-arribacao/assets/img/compartilhar-pt.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Arribação, um RPG nordestino de missões no Sertão de Cinzas, escrito sobre o mapa da Capitania do Ceará de 1800.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" hreflang="pt-BR" href="https://rodbrice.github.io/rpg-nordestino-arribacao/">
   <link rel="alternate" hreflang="en" href="https://rodbrice.github.io/rpg-nordestino-arribacao/en/">
   <link rel="alternate" hreflang="es" href="https://rodbrice.github.io/rpg-nordestino-arribacao/es/">
@@ -143,9 +149,9 @@
 
   <header class="site-header">
     <div class="masthead wrap">
-      <a class="brand" href="#topo" aria-label="Arribação, início da página">
+      <a class="brand" href="#topo">
         <span class="brand-name">Arribação</span>
-        <span class="brand-line">RPG de fantasia sombria · Sertão de Cinzas</span>
+        <span class="brand-line">RPG de fantasia sombria · Sertão de Cinzas</span><span class="sr">, início da página</span>
       </a>
       <nav class="main-nav" aria-label="Navegação principal">
         <a href="#mapa">O mapa</a>
@@ -187,7 +193,7 @@
           <p>Os sete nomes do mapa de 1800, na grafia de hoje. Escolha um para ler a história do lugar.</p>
         </div>
         <div class="mapa-palco wrap">
-          <img src="assets/img/mapa-ceara-1800.jpg" width="1800" height="1810" loading="lazy" alt="Mapa manuscrito de 1800 da Capitania do Ceará: serras desenhadas uma a uma, rios que descem para o litoral, vilas marcadas com pequenas igrejas, uma rosa dos ventos e uma cartela com o título no alto, à direita.">
+          <picture><source type="image/avif" srcset="assets/img/leve/mapa-ceara-1800-640.avif 640w, assets/img/leve/mapa-ceara-1800-1000.avif 1000w, assets/img/leve/mapa-ceara-1800-1400.avif 1400w" sizes="(max-width: 1000px) 100vw, 1000px"><source type="image/webp" srcset="assets/img/leve/mapa-ceara-1800-640.webp 640w, assets/img/leve/mapa-ceara-1800-1000.webp 1000w, assets/img/leve/mapa-ceara-1800-1400.webp 1400w" sizes="(max-width: 1000px) 100vw, 1000px"><img src="assets/img/mapa-ceara-1800.jpg" width="1800" height="1810" loading="lazy" alt="Mapa manuscrito de 1800 da Capitania do Ceará: serras desenhadas uma a uma, rios que descem para o litoral, vilas marcadas com pequenas igrejas, uma rosa dos ventos e uma cartela com o título no alto, à direita."></picture>
           <nav class="mapa-nav" aria-label="Os lugares do mapa de 1800"><ol>
             <li class="pino pino-1" data-lugar="Jardim" data-no-mapa="Jardim"><a href="#lugar-jardim"><span class="pino-lugar">Jardim</span></a></li>
             <li class="pino pino-2" data-lugar="Crato" data-no-mapa="V. do Crato"><a href="#lugar-crato"><span class="pino-lugar">Crato</span></a></li>
@@ -257,44 +263,58 @@
 
           <section id="jogo" aria-labelledby="t-jogo">
             <h2 id="t-jogo" data-contagem>Existe um RPG nordestino de missões?</h2>
-            <p data-contagem>Num RPG eletrônico de missões, a história avança por encargos: alguém pede ajuda, o jogador investiga, escolhe e convive com o resultado. The Witcher 3 popularizou esse modelo, sem tarefas repetitivas e com consequências que aparecem depois. Nas buscas, não achamos um RPG nordestino assim. Arribação propõe um RPG nordestino de dark fantasy: no lugar do castelo, a feira; no lugar do bruxo, quem lê rastro. A viagem começa no Cariri cearense, ao pé da Chapada do Araripe, e desce até o rio São Francisco.</p>
             <figure class="prancha">
-              <img src="assets/img/chapada-araripe.jpg" width="1400" height="933" loading="lazy" alt="A Chapada do Araripe como uma muralha comprida e plana no horizonte, coberta de mata; no vale verde, abaixo, uma igreja branca de torre alta entre casas de telhado.">
-              <figcaption>Chapada do Araripe · Paulohenrique.fotografias, 2018 · CC BY-SA 4.0</figcaption>
+              <picture><source type="image/avif" srcset="assets/img/leve/chapada-araripe-640.avif 640w, assets/img/leve/chapada-araripe-960.avif 960w, assets/img/leve/chapada-araripe-1400.avif 1400w" sizes="(max-width: 760px) calc(100vw - 70px), (max-width: 1000px) calc(100vw - 160px), 860px"><source type="image/webp" srcset="assets/img/leve/chapada-araripe-640.webp 640w, assets/img/leve/chapada-araripe-960.webp 960w, assets/img/leve/chapada-araripe-1400.webp 1400w" sizes="(max-width: 760px) calc(100vw - 70px), (max-width: 1000px) calc(100vw - 160px), 860px"><img src="assets/img/chapada-araripe.jpg" width="1400" height="933" loading="lazy" alt="A Chapada do Araripe como uma muralha comprida e plana no horizonte, coberta de mata; no vale verde, abaixo, uma igreja branca de torre alta entre casas de telhado."></picture>
+              <figcaption><span class="estampa">Estampa I</span> · Chapada do Araripe · Paulohenrique.fotografias, 2018 · CC BY-SA 4.0</figcaption>
             </figure>
+            <p data-contagem>Num RPG eletrônico de missões, a história avança por encargos: alguém pede ajuda, o jogador investiga, escolhe e convive com o resultado. The Witcher 3 popularizou esse modelo, sem tarefas repetitivas e com consequências que aparecem depois. Nas buscas, não achamos um RPG nordestino assim. <span class="glosado" data-glosa="glosa-arribacao">Arribação</span><span class="glosa" id="glosa-arribacao" role="note"><span class="sr"> (</span><b>arribação</b> a migração das aves; também a pomba avoante. «Aves de arribação» são os forasteiros que não se demoram.<span class="sr">)</span></span> propõe um RPG nordestino de dark fantasy: no lugar do castelo, a feira; no lugar do bruxo, quem lê rastro. A viagem começa no Cariri cearense, ao pé da Chapada do Araripe, e desce até o rio São Francisco.</p>
           </section>
 
           <section id="mundo" aria-labelledby="t-mundo">
             <h2 id="t-mundo" data-contagem>O Ano Sem Inverno</h2>
-            <p data-contagem>No Nordeste, “inverno” é a estação das chuvas, e, pela tradição, chover no Dia de São José, 19 de março, anuncia um bom ano. Em Arribação, não chove. Na semana seguinte, cai do céu limpo uma cinza fina, e onde ela assenta voltam os mortos com contas por acertar: uns para pagar uma promessa, outros para cobrar justiça. A Caatinga, único bioma exclusivamente brasileiro, perde as folhas na seca e reverdece em poucos dias quando chove; naquele ano, ela espera cinzenta.</p>
             <div class="par-estacoes">
               <figure>
-                <img src="assets/img/caatinga-seca.jpg" width="1400" height="871" loading="lazy" alt="Caatinga na seca: um emaranhado de galhos finos e cinzentos, quase sem folhas, sobre chão arenoso, sob céu claro.">
-                <figcaption>Na seca · Trigueiro Martins, Queimadas (PB), 2016 · CC BY-SA 4.0</figcaption>
+                <picture><source type="image/avif" srcset="assets/img/leve/caatinga-seca-480.avif 480w, assets/img/leve/caatinga-seca-800.avif 800w" sizes="(max-width: 560px) calc(100vw - 70px), (max-width: 1000px) calc(50vw - 80px), 430px"><source type="image/webp" srcset="assets/img/leve/caatinga-seca-480.webp 480w, assets/img/leve/caatinga-seca-800.webp 800w" sizes="(max-width: 560px) calc(100vw - 70px), (max-width: 1000px) calc(50vw - 80px), 430px"><img src="assets/img/caatinga-seca.jpg" width="1400" height="871" loading="lazy" alt="Caatinga na seca: um emaranhado de galhos finos e cinzentos, quase sem folhas, sobre chão arenoso, sob céu claro."></picture>
+                <figcaption><span class="estampa">Estampa II</span> · Na seca · Trigueiro Martins, Queimadas (PB), 2016 · CC BY-SA 4.0</figcaption>
               </figure>
               <figure>
-                <img src="assets/img/caatinga-chuva.jpg" width="1400" height="746" loading="lazy" alt="Caatinga em tempo de chuva: morros cobertos de mato verde e terra avermelhada, com luz baixa de amanhecer e nuvens rosadas.">
-                <figcaption>No inverno · A. Duarte, sertão da Bahia, 2011 · CC BY-SA 2.0</figcaption>
+                <picture><source type="image/avif" srcset="assets/img/leve/caatinga-chuva-480.avif 480w, assets/img/leve/caatinga-chuva-800.avif 800w" sizes="(max-width: 560px) calc(100vw - 70px), (max-width: 1000px) calc(50vw - 80px), 430px"><source type="image/webp" srcset="assets/img/leve/caatinga-chuva-480.webp 480w, assets/img/leve/caatinga-chuva-800.webp 800w" sizes="(max-width: 560px) calc(100vw - 70px), (max-width: 1000px) calc(50vw - 80px), 430px"><img src="assets/img/caatinga-chuva.jpg" width="1400" height="746" loading="lazy" alt="Caatinga em tempo de chuva: morros cobertos de mato verde e terra avermelhada, com luz baixa de amanhecer e nuvens rosadas."></picture>
+                <figcaption><span class="estampa">Estampa III</span> · No inverno · A. Duarte, sertão da Bahia, 2011 · CC BY-SA 2.0</figcaption>
               </figure>
             </div>
+            <p data-contagem>No Nordeste, “<span class="glosado" data-glosa="glosa-inverno">inverno</span><span class="glosa" id="glosa-inverno" role="note"><span class="sr"> (</span><b>inverno</b> no Nordeste, a estação das chuvas.<span class="sr">)</span></span>” é a estação das chuvas, e, pela tradição, chover no Dia de São José, 19 de março, anuncia um bom ano. Em Arribação, não chove. Na semana seguinte, cai do céu limpo uma cinza fina, e onde ela assenta voltam os mortos com contas por acertar: uns para pagar uma promessa, outros para cobrar justiça. A <span class="glosado" data-glosa="glosa-caatinga">Caatinga</span><span class="glosa" id="glosa-caatinga" role="note"><span class="sr"> (</span><b>Caatinga</b> a mata espinhosa do Semiárido; em tupi, «mata branca».<span class="sr">)</span></span>, único bioma exclusivamente brasileiro, perde as folhas na seca e reverdece em poucos dias quando chove; naquele ano, ela espera cinzenta.</p>
           </section>
 
           <section id="encomendas" aria-labelledby="t-encomendas">
             <h2 id="t-encomendas" data-contagem>As encomendas</h2>
-            <p data-contagem>Encomenda é o serviço pago e também encomendar a alma de um morto. Cada uma passa por pedido, rastro, conversa, preparo e escolha, quase sempre com uma saída sem luta; o combate é raro e caro. No fim, uma cordelista conta o caso num folheto, na versão que ouviu.</p>
             <figure class="prancha prancha-folheto">
-              <img src="assets/img/folheto-riachao-1908.jpg" width="900" height="1290" loading="lazy" alt="Capa de folheto de cordel em papel rosado e gasto: em letras de forma, “Folk-lore nordestino · Peleja de Manoel Riachão com o diabo”; no meio, uma gravura de dois cantadores de viola sentados diante de uma plateia.">
-              <figcaption>Leandro Gomes de Barros, <cite>Peleja de Manoel Riachão com o diabo</cite>, capa de folheto, 1908 · domínio público</figcaption>
+              <picture><source type="image/avif" srcset="assets/img/leve/folheto-riachao-1908-400.avif 400w, assets/img/leve/folheto-riachao-1908-640.avif 640w" sizes="(max-width: 760px) 260px, 320px"><source type="image/webp" srcset="assets/img/leve/folheto-riachao-1908-400.webp 400w, assets/img/leve/folheto-riachao-1908-640.webp 640w" sizes="(max-width: 760px) 260px, 320px"><img src="assets/img/folheto-riachao-1908.jpg" width="900" height="1290" loading="lazy" alt="Capa de folheto de cordel em papel rosado e gasto: em letras de forma, “Folk-lore nordestino · Peleja de Manoel Riachão com o diabo”; no meio, uma gravura de dois cantadores de viola sentados diante de uma plateia."></picture>
+              <figcaption><span class="estampa">Estampa IV</span> · Leandro Gomes de Barros, <cite>Peleja de Manoel Riachão com o diabo</cite>, capa de folheto, 1908 · domínio público</figcaption>
+            </figure>
+            <p data-contagem><span class="glosado" data-glosa="glosa-encomenda">Encomenda</span><span class="glosa" id="glosa-encomenda" role="note"><span class="sr"> (</span><b>encomenda</b> pedido de um serviço; e encomendar a alma é rezar pela salvação de um morto.<span class="sr">)</span></span> é o serviço pago e também encomendar a alma de um morto. Cada uma passa por pedido, rastro, conversa, preparo e escolha, quase sempre com uma saída sem luta; o combate é raro e caro. No fim, uma cordelista conta o caso num <span class="glosado" data-glosa="glosa-folheto">folheto</span><span class="glosa" id="glosa-folheto" role="note"><span class="sr"> (</span><b>folheto</b> livreto de cordel, em versos, vendido em feiras, festas e praças.<span class="sr">)</span></span>, na versão que ouviu.</p>
+            <figure class="caderno" data-caderno>
+              <div class="caderno-pagina">
+                <p class="caderno-tit" lang="pt-BR">O bicho da moenda</p>
+                <p class="caderno-sub">folheto de um poeta de outra feira</p>
+                <span class="caderno-florao" aria-hidden="true"></span>
+                <p class="caderno-imp">Na casa de farinha mora um <span class="risca">bicho</span> que come mandioca crua, e <span class="risca">só fogo acaba com ele</span>.</p>
+                <div class="caderno-notas"><span class="sr">No caderno, a lápis: </span>
+                  <p class="mao n1">não é bicho, é alma</p>
+                  <p class="mao n2">fogo não resolve</p>
+                  <p class="mao n3">Na goma: pé descalço, vai e volta, para na porta. Vem pagar, não cobrar.</p>
+                </div>
+              </div>
+              <figcaption>O folheto erra e o caderno corrige: as notas de quem lê rastro, à margem de <cite>O bicho da moenda</cite>.</figcaption>
             </figure>
           </section>
 
           <section id="lendas" aria-labelledby="t-lendas">
             <h2 id="t-lendas" data-contagem>As lendas do sertão que inspiram o jogo</h2>
-            <p data-contagem>As criaturas são inventadas, mas partem do folclore do sertão, contado aqui como lenda. Na tradição das botijas, a alma de quem enterrou dinheiro pede que o desenterrem, e quem não é o dono só acha carvão. A suindara, a rasga-mortalha, seria agouro de morte, crença que ainda leva gente a matar essa coruja, que come ratos.</p>
             <figure class="prancha">
-              <img src="assets/img/suindara.jpg" width="1200" height="800" loading="lazy" alt="Uma suindara, coruja de rosto branco em forma de coração, pousada num galho seco à noite, olhando para o lado.">
-              <figcaption>Suindara (<i>Tyto furcata</i>), fotografada em São Paulo · Leosanchezbr, 2014 · CC BY-SA 4.0</figcaption>
+              <picture><source type="image/avif" srcset="assets/img/leve/suindara-640.avif 640w, assets/img/leve/suindara-960.avif 960w" sizes="(max-width: 760px) calc(100vw - 70px), (max-width: 1000px) calc(100vw - 160px), 860px"><source type="image/webp" srcset="assets/img/leve/suindara-640.webp 640w, assets/img/leve/suindara-960.webp 960w" sizes="(max-width: 760px) calc(100vw - 70px), (max-width: 1000px) calc(100vw - 160px), 860px"><img src="assets/img/suindara.jpg" width="1200" height="800" loading="lazy" alt="Uma suindara, coruja de rosto branco em forma de coração, pousada num galho seco à noite, olhando para o lado."></picture>
+              <figcaption><span class="estampa">Estampa V</span> · Suindara (<i>Tyto furcata</i>), fotografada em São Paulo · Leosanchezbr, 2014 · CC BY-SA 4.0</figcaption>
             </figure>
+            <p data-contagem>As criaturas são inventadas, mas partem do folclore do <span class="glosado" data-glosa="glosa-sertao">sertão</span><span class="glosa" id="glosa-sertao" role="note"><span class="sr"> (</span><b>sertão</b> o interior árido do Brasil, sobretudo o da caatinga nordestina.<span class="sr">)</span></span>, contado aqui como lenda. Na tradição das <span class="glosado" data-glosa="glosa-botija">botijas</span><span class="glosa" id="glosa-botija" role="note"><span class="sr"> (</span><b>botija</b> pote de barro com dinheiro enterrado; a alma do dono pede, em sonho, que o desenterrem.<span class="sr">)</span></span>, a alma de quem enterrou dinheiro pede que o desenterrem, e quem não é o dono só acha carvão. A suindara, a rasga-mortalha, seria agouro de morte, crença que ainda leva gente a matar essa coruja, que come ratos.</p>
           </section>
 
           <section id="situacao" aria-labelledby="t-situacao">
@@ -313,8 +333,8 @@
         <button type="button" class="acender" data-outro="Apagar a lamparina">Acender a lamparina</button>
       </div>
       <figure class="noite-palco" data-lamparina>
-        <img class="noite-escuro" src="assets/img/noite-do-sertao.jpg" width="1800" height="1200" loading="lazy" alt="">
-        <img class="noite-luz" src="assets/img/noite-do-sertao.jpg" width="1800" height="1200" loading="lazy" alt="Noite no sertão: lua entre nuvens sobre um terreiro de chão batido, uma cerca de varas, árvores da Caatinga e uma casa branca baixa à direita.">
+        <picture><source type="image/avif" srcset="assets/img/leve/noite-do-sertao-640.avif 640w, assets/img/leve/noite-do-sertao-1000.avif 1000w, assets/img/leve/noite-do-sertao-1600.avif 1600w" sizes="100vw"><source type="image/webp" srcset="assets/img/leve/noite-do-sertao-640.webp 640w, assets/img/leve/noite-do-sertao-1000.webp 1000w, assets/img/leve/noite-do-sertao-1600.webp 1600w" sizes="100vw"><img class="noite-escuro" src="assets/img/noite-do-sertao.jpg" width="1800" height="1200" loading="lazy" alt=""></picture>
+        <picture><source type="image/avif" srcset="assets/img/leve/noite-do-sertao-640.avif 640w, assets/img/leve/noite-do-sertao-1000.avif 1000w, assets/img/leve/noite-do-sertao-1600.avif 1600w" sizes="100vw"><source type="image/webp" srcset="assets/img/leve/noite-do-sertao-640.webp 640w, assets/img/leve/noite-do-sertao-1000.webp 1000w, assets/img/leve/noite-do-sertao-1600.webp 1600w" sizes="100vw"><img class="noite-luz" src="assets/img/noite-do-sertao.jpg" width="1800" height="1200" loading="lazy" alt="Noite no sertão: lua entre nuvens sobre um terreiro de chão batido, uma cerca de varas, árvores da Caatinga e uma casa branca baixa à direita."></picture>
         <figcaption class="wrap">Fabio Tavora, <cite>Noite do Sertão</cite>, Irauçuba (CE), 2016 · CC BY-SA 4.0 · exibida escurecida; a luz segue o cursor, ou a rolagem no celular</figcaption>
       </figure>
     </section>
@@ -334,11 +354,11 @@
         </div>
         <div class="inacia-figuras">
         <figure class="inacia-vaqueiro">
-          <img src="assets/img/vaqueiro-1825.jpg" width="900" height="1633" loading="lazy" alt="Aquarela de cerca de 1825: um vaqueiro do sertão de Pernambuco, de pé, com chapéu, gibão e perneiras de couro cor de ferrugem, segura uma vara mais alta do que ele; atrás, uma planície seca e uma serra azulada.">
+          <picture><source type="image/avif" srcset="assets/img/leve/vaqueiro-1825-320.avif 320w, assets/img/leve/vaqueiro-1825-560.avif 560w" sizes="(max-width: 1000px) 40vw, 200px"><source type="image/webp" srcset="assets/img/leve/vaqueiro-1825-320.webp 320w, assets/img/leve/vaqueiro-1825-560.webp 560w" sizes="(max-width: 1000px) 40vw, 200px"><img src="assets/img/vaqueiro-1825.jpg" width="900" height="1633" loading="lazy" alt="Aquarela de cerca de 1825: um vaqueiro do sertão de Pernambuco, de pé, com chapéu, gibão e perneiras de couro cor de ferrugem, segura uma vara mais alta do que ele; atrás, uma planície seca e uma serra azulada."></picture>
           <figcaption>Vaqueiro do sertão de Pernambuco, aquarela de c. 1825, autoria incerta · domínio público</figcaption>
         </figure>
         <figure class="inacia-couro">
-          <img src="assets/img/arreios-de-couro.jpg" width="1200" height="790" loading="lazy" alt="Arreios e roupas de couro de vaqueiro pendurados numa parede caiada: gibão, guarda-peito, chapéu, perneiras, peitoral e cordas, em tons de marrom e ferrugem.">
+          <picture><source type="image/avif" srcset="assets/img/leve/arreios-de-couro-480.avif 480w, assets/img/leve/arreios-de-couro-800.avif 800w" sizes="(max-width: 1000px) 60vw, 300px"><source type="image/webp" srcset="assets/img/leve/arreios-de-couro-480.webp 480w, assets/img/leve/arreios-de-couro-800.webp 800w" sizes="(max-width: 1000px) 60vw, 300px"><img src="assets/img/arreios-de-couro.jpg" width="1200" height="790" loading="lazy" alt="Arreios e roupas de couro de vaqueiro pendurados numa parede caiada: gibão, guarda-peito, chapéu, perneiras, peitoral e cordas, em tons de marrom e ferrugem."></picture>
           <figcaption>Couro de vaqueiro · Wilfredor, 2020 · CC0. Referências de figurino, não retratos de personagem.</figcaption>
         </figure>
         </div>
@@ -349,13 +369,16 @@
       <div class="wrap">
         <p class="rubrica">Universo conceitual · tudo aqui é proposta</p>
         <h2 id="t-pilares">Os cinco pilares do Sertão de Cinzas</h2>
-        <ol class="pilares-lista">
-          <li><h3>Exploração</h3><p>A Caatinga que seca e reverdece, o pé da Chapada do Araripe e o São Francisco ao sul; vilas, fazendas, uma feira, casas de farinha, o açude e a obra. Cada encomenda acontece num lugar de trabalho.</p></li>
-          <li><h3>Narrativa</h3><p>Encomendas, histórias com escolha e um arco em três atos. Nenhuma missão de enchimento; o que se escolhe volta num folheto ou no último ato.</p></li>
-          <li><h3>Fantasia sombria</h3><p>Mortos com contas abertas e poucas criaturas, todas inventadas e com causa humana. O folheto diz que é bicho; quase sempre é gente, viva ou morta.</p></li>
-          <li><h3>Cultura sertaneja</h3><p>Cordel, repente, aboio, incelências, pífanos, rabeca e couro, com a fala do sertão sem sotaque de novela e revisão de escritores nordestinos.</p></li>
-          <li><h3>RPG e combate</h3><p>Combate raro e caro: facão e espingarda de pouca munição, água, sombra e comida contadas, o gibão como armadura. Quase toda encomenda tem saída sem luta.</p></li>
-        </ol>
+        <div class="contracapa">
+          <p class="contracapa-tit">Neste folheto se conta</p>
+          <ol class="pilares-lista">
+            <li><h3>Exploração</h3> <p>A Caatinga que seca e reverdece, do pé do Araripe ao São Francisco.</p></li>
+            <li><h3>Narrativa</h3> <p>Encomendas com escolha; o que se escolhe volta num folheto.</p></li>
+            <li><h3>Fantasia sombria</h3> <p>O folheto diz que é bicho; quase sempre é gente, viva ou morta.</p></li>
+            <li><h3>Cultura sertaneja</h3> <p>Cordel, aboio, <span class="glosado" data-glosa="glosa-incelencia">incelência</span><span class="glosa" id="glosa-incelencia" role="note"><span class="sr"> (</span><b>incelência</b> canto de velório, em uníssono e sem instrumento.<span class="sr">)</span></span>, rabeca e couro, com revisão de escritores nordestinos.</p></li>
+            <li><h3>RPG e combate</h3> <p>Combate raro e caro, com água, sombra e comida contadas; quase toda encomenda tem saída sem luta.</p></li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -372,44 +395,108 @@
         </ol>
         <div class="encomendas">
           <article class="encomenda">
-            <p class="selo">Proposta · Ato I</p>
-            <h3>A moenda que mói sozinha</h3>
-            <p>Toda noite alguém mói mandioca na casa de farinha parada de Firmino. O folheto diz que é bicho e se mata com fogo. Na goma, o rastro de pé descalço vai e volta e para na porta: vem pagar, não cobrar. Pagar a promessa dele, cavar a botija do jeito certo ou queimar a casa: cada saída muda o sustento da viúva.</p>
+            <div class="folha-capa" aria-hidden="true"><span class="fc-florao"></span><p class="fc-tit">A moenda que mói sozinha</p><span class="fc-vago">espaço para arte do xilogravurista</span><span class="fc-florao"></span><p class="fc-pe">Arribação · folheto n.º 1</p></div>
+            <div class="ficha-enc">
+              <p class="selo">Proposta · Ato I</p>
+              <h3>A moenda que mói sozinha</h3>
+              <blockquote class="recado"><p>Precisa-se de quem dê jeito na casa de farinha de Firmino. Paga-se em farinha.</p><footer>Dona Cândida</footer></blockquote>
+              <dl class="partes">
+                <div><dt>O folheto diz</dt><dd>Que é bicho, e que se mata com fogo.</dd></div>
+                <div><dt>O rastro diz</dt><dd>Pé descalço na goma, que vai e volta e para na porta: vem pagar, não cobrar.</dd></div>
+                <div><dt>As saídas</dt><dd>Pagar a promessa dele, cavar a botija do jeito certo ou queimar a casa. Cada uma muda o sustento da viúva.</dd></div>
+              </dl>
+            </div>
           </article>
           <article class="encomenda">
-            <p class="selo">Proposta · Ato I</p>
-            <h3>O vaqueiro sem rastro</h3>
-            <p>O pouco gado de uma fazendeira sai do curral de noite atrás de uma boiada que ninguém vê. O folheto diz que o vaqueiro não deixa rastro, e erra: o rastro anda em roda numa grota. Pagar a quarta que devem ao morto, aboiar até ele parar ou atirar, o que só gasta munição.</p>
+            <div class="folha-capa" aria-hidden="true"><span class="fc-florao"></span><p class="fc-tit">O vaqueiro sem rastro</p><span class="fc-vago">espaço para arte do xilogravurista</span><span class="fc-florao"></span><p class="fc-pe">Arribação · folheto n.º 2</p></div>
+            <div class="ficha-enc">
+              <p class="selo">Proposta · Ato I</p>
+              <h3>O vaqueiro sem rastro</h3>
+              <blockquote class="recado"><p>O gado sai do curral de noite atrás de uma boiada que ninguém vê. Pago em bezerro a quem trouxer de volta.</p><footer>a dona da fazenda</footer></blockquote>
+              <dl class="partes">
+                <div><dt>O folheto diz</dt><dd>Que o vaqueiro não deixa rastro.</dd></div>
+                <div><dt>O rastro diz</dt><dd>Anda em roda numa grota: o folheto erra.</dd></div>
+                <div><dt>As saídas</dt><dd>Pagar a quarta que devem ao morto, aboiar até ele parar ou atirar, o que só gasta munição.</dd></div>
+              </dl>
+            </div>
           </article>
           <article class="encomenda">
-            <p class="selo">Proposta · Atos I e II</p>
-            <h3>O ferro trocado</h3>
-            <p>Bezerros de uma viúva aparecem com um ferro novo por cima do dela. Não é coisa de alma: são ladrões de gado, e de noite o marido morto dela está matando os cavalos deles. Levar os ladrões à feira, deixar o morto cobrar ou negociar com quem os protege, e ficar devendo um favor.</p>
+            <div class="folha-capa" aria-hidden="true"><span class="fc-florao"></span><p class="fc-tit">O ferro trocado</p><span class="fc-vago">espaço para arte do xilogravurista</span><span class="fc-florao"></span><p class="fc-pe">Arribação · folheto n.º 3</p></div>
+            <div class="ficha-enc">
+              <p class="selo">Proposta · Atos I e II</p>
+              <h3>O ferro trocado</h3>
+              <blockquote class="recado"><p>Meus bezerros amanhecem com um ferro por cima do meu. Paga-se um garrote a quem achar o ladrão.</p><footer>uma viúva da estrada da feira</footer></blockquote>
+              <dl class="partes">
+                <div><dt>O folheto diz</dt><dd>Que é coisa de alma.</dd></div>
+                <div><dt>O rastro diz</dt><dd>Não é: são ladrões de gado, e de noite o marido morto dela está matando os cavalos deles.</dd></div>
+                <div><dt>As saídas</dt><dd>Levar os ladrões à feira, deixar o morto cobrar ou negociar com quem os protege, e ficar devendo um favor.</dd></div>
+              </dl>
+            </div>
           </article>
           <article class="encomenda">
-            <p class="selo">Proposta · Ato II</p>
-            <h3>A rasga-mortalha da Mudança</h3>
-            <p>Uma família paga pouco para matarem a coruja que grita sobre o telhado. Quem vai acha a suindara comendo os ratos do paiol da semente e um menino com febre da água do barreiro. Matar a ave paga a encomenda; ferver a água salva o menino e a semente.</p>
+            <div class="folha-capa" aria-hidden="true"><span class="fc-florao"></span><p class="fc-tit">A rasga-mortalha da Mudança</p><span class="fc-vago">espaço para arte do xilogravurista</span><span class="fc-florao"></span><p class="fc-pe">Arribação · folheto n.º 4</p></div>
+            <div class="ficha-enc">
+              <p class="selo">Proposta · Ato II</p>
+              <h3>A rasga-mortalha da Mudança</h3>
+              <blockquote class="recado"><p>Precisa-se de quem mate a coruja que grita no nosso telhado. Pagamos o pouco que temos.</p><footer>uma família da Mudança</footer></blockquote>
+              <dl class="partes">
+                <div><dt>O folheto diz</dt><dd>Que a coruja anuncia morte.</dd></div>
+                <div><dt>O rastro diz</dt><dd>A suindara come os ratos do paiol da semente, e um menino da casa tem febre da água do barreiro.</dd></div>
+                <div><dt>As saídas</dt><dd>Matar a ave paga a encomenda; ferver a água salva o menino e a semente.</dd></div>
+              </dl>
+            </div>
           </article>
           <article class="encomenda">
-            <p class="selo">Proposta · Ato II</p>
-            <h3>A botija dos três sonhos</h3>
-            <p>Uma retirante sonhou três vezes com o avô apontando um juazeiro dentro de uma fazenda. O folheto ensina a cavar; não ensina que tem de ser o dono. Cavar com ela, de noite e em silêncio, contar ao coronel ou ficar com o dinheiro: quem não é dono só acha carvão.</p>
+            <div class="folha-capa" aria-hidden="true"><span class="fc-florao"></span><p class="fc-tit">A botija dos três sonhos</p><span class="fc-vago">espaço para arte do xilogravurista</span><span class="fc-florao"></span><p class="fc-pe">Arribação · folheto n.º 5</p></div>
+            <div class="ficha-enc">
+              <p class="selo">Proposta · Ato II</p>
+              <h3>A botija dos três sonhos</h3>
+              <blockquote class="recado"><p>Sonhei três vezes com o mesmo juazeiro. Preciso de quem cave comigo, de noite.</p><footer>uma retirante do Barracão</footer></blockquote>
+              <dl class="partes">
+                <div><dt>O folheto diz</dt><dd>Ensina a cavar; não ensina que tem de ser o dono.</dd></div>
+                <div><dt>O rastro diz</dt><dd>O avô dela aponta, em sonho, um juazeiro dentro de uma fazenda.</dd></div>
+                <div><dt>As saídas</dt><dd>Cavar com ela, de noite e em silêncio, contar ao coronel ou ficar com o dinheiro: quem não é dono só acha carvão.</dd></div>
+              </dl>
+            </div>
           </article>
           <article class="encomenda">
-            <p class="selo">Proposta · Ato II</p>
-            <h3>A carranca que olha pra trás</h3>
-            <p>Um barqueiro do São Francisco diz que a carranca virou o rosto para trás e a barca não sobe mais o rio. Na beira, o rastro de um morto anda para onde a carranca olha: um velho que morreu a bordo. Enterrá-lo com a confissão do barqueiro, em segredo, ou vender a história. O morto sabe de algo que a vila afogada guarda.</p>
+            <div class="folha-capa" aria-hidden="true"><span class="fc-florao"></span><p class="fc-tit">A carranca que olha pra trás</p><span class="fc-vago">espaço para arte do xilogravurista</span><span class="fc-florao"></span><p class="fc-pe">Arribação · folheto n.º 6</p></div>
+            <div class="ficha-enc">
+              <p class="selo">Proposta · Ato II</p>
+              <h3>A carranca que olha pra trás</h3>
+              <blockquote class="recado"><p>A carranca da minha barca virou o rosto pra trás, e a barca não sobe o rio. Pago a passagem e mais.</p><footer>um barqueiro do São Francisco</footer></blockquote>
+              <dl class="partes">
+                <div><dt>O folheto diz</dt><dd>Que é o rio cobrando um afogado.</dd></div>
+                <div><dt>O rastro diz</dt><dd>Na beira, o rastro de um morto anda para onde a carranca olha: um velho que morreu a bordo.</dd></div>
+                <div><dt>As saídas</dt><dd>Enterrá-lo com a confissão do barqueiro, em segredo, ou vender a história. O morto sabe de algo que a vila afogada guarda.</dd></div>
+              </dl>
+            </div>
           </article>
           <article class="encomenda">
-            <p class="selo">Proposta · Atos II e III</p>
-            <h3>O bebedor do barreiro</h3>
-            <p>O barreiro amanhece seco, com rastro de quatro pés na lama. O rastro leva à casa do bodegueiro que, na seca passada, vendia água por cuia e negou a quem tinha sede. Expor, curar ou matar: só uma saída faz ele carregar água na noite final.</p>
+            <div class="folha-capa" aria-hidden="true"><span class="fc-florao"></span><p class="fc-tit">O bebedor do barreiro</p><span class="fc-vago">espaço para arte do xilogravurista</span><span class="fc-florao"></span><p class="fc-pe">Arribação · folheto n.º 7</p></div>
+            <div class="ficha-enc">
+              <p class="selo">Proposta · Atos II e III</p>
+              <h3>O bebedor do barreiro</h3>
+              <blockquote class="recado"><p>O barreiro amanhece seco, com rastro na lama. A Mudança paga junto a quem der jeito.</p><footer>os moradores da Mudança</footer></blockquote>
+              <dl class="partes">
+                <div><dt>O folheto diz</dt><dd>Que é bicho do mato.</dd></div>
+                <div><dt>O rastro diz</dt><dd>Quatro pés na lama, que levam à casa do bodegueiro que, na seca passada, vendia água por cuia e negou a quem tinha sede.</dd></div>
+                <div><dt>As saídas</dt><dd>Expor, curar ou matar: só uma saída faz ele carregar água na noite final.</dd></div>
+              </dl>
+            </div>
           </article>
           <article class="encomenda">
-            <p class="selo">Proposta · Atos II e III</p>
-            <h3>O enterro sem defunto</h3>
-            <p>Uma mãe faz sentinela toda noite por um filho que foi para a borracha e não voltou, e aparece rastro de morto no terreiro. O filho está vivo, na obra, com o nome de um companheiro morto. Contar à mãe, fazer o filho devolver o nome ou deixar enterrar um caixão vazio.</p>
+            <div class="folha-capa" aria-hidden="true"><span class="fc-florao"></span><p class="fc-tit">O enterro sem defunto</p><span class="fc-vago">espaço para arte do xilogravurista</span><span class="fc-florao"></span><p class="fc-pe">Arribação · folheto n.º 8</p></div>
+            <div class="ficha-enc">
+              <p class="selo">Proposta · Atos II e III</p>
+              <h3>O enterro sem defunto</h3>
+              <blockquote class="recado"><p>Aparece rastro de morto no meu terreiro, e meu filho não voltou da borracha. Preciso saber se é ele.</p><footer>uma mãe da Mudança</footer></blockquote>
+              <dl class="partes">
+                <div><dt>O folheto diz</dt><dd>Que é a alma do filho pedindo cova.</dd></div>
+                <div><dt>O rastro diz</dt><dd>É de morto, mas não do filho: ele está vivo, na obra, com o nome de um companheiro morto.</dd></div>
+                <div><dt>As saídas</dt><dd>Contar à mãe, fazer o filho devolver o nome ou deixar enterrar um caixão vazio.</dd></div>
+              </dl>
+            </div>
           </article>
         </div>
         <div class="atos">
@@ -425,6 +512,20 @@
           <p>Vou contar, se me permitem,<br>o causo da tal moenda<br>que moía sem ninguém<br>no galpão de uma fazenda,<br>e de quem chegou de longe<br>pra dar conta da encomenda.</p>
           <footer>Sextilha escrita para o projeto: seis versos de sete sílabas, rima no segundo, no quarto e no sexto.</footer>
         </blockquote>
+        <div class="desfecho">
+          <p class="desfecho-perg" id="desfecho-perg">Como terminou a moenda que mói sozinha?</p>
+          <div class="desfecho-folhetos" aria-live="polite">
+            <figure class="desfecho-folheto">
+              <figcaption class="desfecho-escolha">Pagou-se a promessa dele</figcaption>
+              <blockquote class="estrofe"><p>Quem passa na casa velha<br>não ouve mais a moenda:<br>houve quem pagou por ele<br>a promessa da encomenda,<br>e a viúva tem farinha<br>pra mais um ano de renda.</p></blockquote>
+            </figure>
+            <figure class="desfecho-folheto">
+              <figcaption class="desfecho-escolha">Queimou-se a casa, como o folheto mandava</figcaption>
+              <blockquote class="estrofe"><p>Ardeu a casa de farinha<br>e a alma foi descansar,<br>mas a viúva, coitada,<br>não tem mais onde ralar;<br>e o folheto, que não mente,<br>diz que o fogo há de cobrar.</p></blockquote>
+            </figure>
+          </div>
+          <p class="desfecho-nota">O folheto que a cordelista vende na feira muda com a escolha.</p>
+        </div>
       </div>
     </section>
 
@@ -433,32 +534,18 @@
         <div class="acompanhe-cab">
           <p class="rubrica">Nenhuma loja, campanha ou data ainda</p>
           <h2 id="t-acompanhe">Acompanhe Arribação</h2>
-          <p>Quando um jogo se aproxima do lançamento, o site dele abre três portas: a lista de desejos, o financiamento e as notícias. Aqui estão as três, cada uma com o que tem hoje.</p>
+          <p>Quando um jogo se aproxima do lançamento, o site dele abre três portas: a lista de desejos, o financiamento e as notícias. Por enquanto, só as notícias estão abertas.</p>
         </div>
-        <div class="portas">
-          <article class="porta" aria-labelledby="t-steam">
-            <p class="porta-estado">Quando a página existir</p>
-            <h3 id="t-steam">Lista de desejos na Steam</h3>
-            <p>Na Steam, quem põe um jogo na lista de desejos recebe um aviso quando ele é lançado. Arribação ainda não tem página na Steam; quando tiver, o link vai aparecer aqui.</p>
-            <p class="porta-vazia">Página na Steam: ainda não existe</p>
-          </article>
-          <article class="porta" aria-labelledby="t-kickstarter">
-            <p class="porta-estado">Quando a campanha existir</p>
-            <h3 id="t-kickstarter">Campanha no Kickstarter</h3>
-            <p>Um financiamento coletivo pode pagar o que o roadmap pede: consultores nordestinos, um xilogravurista e música gravada. Ainda não há campanha, meta, recompensa nem data, e ela só faria sentido depois de um protótipo jogável.</p>
-            <p class="porta-vazia">Campanha no Kickstarter: ainda não existe</p>
-          </article>
-          <article class="porta porta-diario" aria-labelledby="t-diario">
-            <p class="porta-estado">Hoje</p>
-            <h3 id="t-diario">Diário do projeto</h3>
-            <ol class="diario">
-              <li><time datetime="2026-12-01">1.º de dezembro de 2026</time> O conceito e esta página, em português, inglês e espanhol.</li>
-              <li><time datetime="2026-12-02">2 de dezembro de 2026</time> A direção visual «Noite», as oito encomendas e o roadmap.</li>
-              <li><time datetime="2026-12-03">3 de dezembro de 2026</time> O mapa de 1800 em 3D, sobre o relevo real, e Icó em maquete.</li>
-              <li><time datetime="2026-12-04">4 de dezembro de 2026</time> Os sete lugares do mapa em maquete, cada um com sua história, e esta página como site do jogo.</li>
-            </ol>
-            <p>Esta página não coleta e-mails: para acompanhar, volte aqui.</p>
-          </article>
+        <div class="diario-bloco">
+          <h3 id="t-diario">Diário do projeto</h3>
+          <ol class="diario">
+            <li><time datetime="2026-12-01">1.º de dezembro de 2026</time> O conceito e esta página, em português, inglês e espanhol.</li>
+            <li><time datetime="2026-12-02">2 de dezembro de 2026</time> A direção visual «Noite», as oito encomendas e o roadmap.</li>
+            <li><time datetime="2026-12-03">3 de dezembro de 2026</time> O mapa de 1800 em 3D, sobre o relevo real, e Icó em maquete.</li>
+            <li><time datetime="2026-12-04">4 de dezembro de 2026</time> Os sete lugares do mapa em maquete, cada um com sua história, e esta página como site do jogo.</li>
+            <li><time datetime="2026-12-05">5 de dezembro de 2026</time> A noite do sertão fica no escuro até a lamparina acender. Os quatro caminhos viram ferros de marcar gado.</li>
+          </ol>
+          <p class="porta-linha">A página na Steam, para a lista de desejos, e a campanha no Kickstarter ainda não existem; quando existirem, o link aparece aqui. Esta página não coleta e-mails: para acompanhar, volte aqui.</p>
         </div>
         <div class="ficha-jogo">
           <h3 id="t-ficha">Ficha do jogo</h3>
@@ -500,7 +587,7 @@
             <div class="fase-cab"><span class="fase-num" aria-hidden="true">II</span><div><h3>Pré-produção</h3><p class="estado st-proposta"><span class="marca" aria-hidden="true"></span>Ainda não começou</p></div></div>
             <p class="fase-intro">Decidir antes de construir qualquer coisa.</p>
             <ul class="passos">
-              <li class="passo"><h4>A protagonista ou o protagonista</h4><p>Escolher entre rastejador, rezador errante, vaqueiro ou personagem criado por quem joga.</p></li>
+              <li class="passo"><h4>A protagonista ou o protagonista</h4><p>Escolher entre <span class="glosado" data-glosa="glosa-rastejador">rastejador</span><span class="glosa" id="glosa-rastejador" role="note"><span class="sr"> (</span><b>rastejador</b> quem anda no rastro de alguém ou de alguma coisa.<span class="sr">)</span></span>, rezador errante, vaqueiro ou personagem criado por quem joga.</p></li>
               <li class="passo"><h4>Consultores nordestinos</h4><p>Escritores, cantadeiras, cordelistas e historiadores, pagos e creditados, revendo o mundo antes de qualquer uso público.</p></li>
               <li class="passo"><h4>Canudos e a história real</h4><p>Definir com historiadores como os fatos entram como inspiração: o que muda, o que se cita e o que nunca vira espetáculo.</p></li>
               <li class="passo"><h4>Escopo e equipe</h4><p>Tamanho do jogo, ferramentas e equipe. Nada disso está definido.</p></li>
@@ -622,8 +709,9 @@
           <p class="autoria">Autor: <span data-autor>Roduit Brice · Instituto Infnet, ECDD, SEX/2026.2</span></p>
         </div>
         <div>
-          <h2>Fontes dos fatos</h2>
-          <ul class="referencias">
+          <details class="dobra" open>
+            <summary><h2>Fontes dos fatos</h2> <span class="dobra-n">(16)</span></summary>
+            <ul class="referencias">
             <li><a href="https://www.gov.br/insa/pt-br/semiarido-brasileiro">INSA: o Semiárido e a Caatinga</a></li>
             <li><a href="https://rigeo.sgb.gov.br/bitstream/doc/20641/1/xii_sinageo_2018-geodiversidade_araripe.pdf">SGB/CPRM: geodiversidade do Araripe</a></li>
             <li><a href="https://www.opovo.com.br/noticias/ceara/quixada/2026/01/10/profetas-da-chuva-esperam-inverno-intermediario-no-ceara-em-2026.html">O POVO: profetas da chuva e o Dia de São José</a></li>
@@ -641,21 +729,25 @@
             <li><a href="https://www.gov.br/iphan/pt-br/assuntos/noticias/CartilhaConjuntoArquitetnicoeUrbansticodeIcVersoDigital02.pdf">Iphan: o conjunto tombado de Icó e as estradas que se cruzavam ali</a></li>
             <li><a href="https://periodicos.ufrn.br/porto/article/download/10921/7678/31149">Revista Porto (UFRN): a Estrada Geral do Jaguaribe, do Aracati ao Crato</a></li>
           </ul>
+          </details>
         </div>
         <div>
-          <h2>Imagens e tipografia</h2>
-          <ul class="referencias">
+          <details class="dobra" open>
+            <summary><h2>Imagens, som e tipografia</h2> <span class="dobra-n">(24)</span></summary>
+            <ul class="referencias">
             <li><a href="https://commons.wikimedia.org/wiki/File:Certanjero_or_Cattle_Driver_from_the_certao_of_Pernambuco,_da_Cole%C3%A7%C3%A3o_Brasiliana_Iconogr%C3%A1fica.jpg">Vaqueiro, aquarela de c. 1825 · domínio público</a></li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Mapa_Ceara_1800_Gregorio_Amaral.JPG">Mariano Gregório do Amaral, 1800 · domínio público</a></li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Caatinga_-_S%C3%ADtio_Gravat%C3%A1_dos_Velez,_Queimadas_-_PB_.2.jpg">Trigueiro Martins, 2016 · CC BY-SA 4.0</a></li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Caatinga_in_times_of_rain_Caatinga_em_tempos_de_chuva_(26242767640).jpg">A. Duarte, 2011 · CC BY-SA 2.0</a></li>
             <li><a href="https://commons.wikimedia.org/wiki/File:%C3%81rea_de_Prote%C3%A7%C3%A3o_Ambiental_Chapada_do_Araripe_por_Paulohenrique.fotografias_(04).jpg">Paulohenrique.fotografias, 2018 · CC BY-SA 4.0</a></li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Leandro_Gomes_de_Barros_-_Peleja_de_Manoel_Riach%C3%A3o_com_o_diabo_(1908).pdf">Leandro Gomes de Barros, 1908 · domínio público</a></li>
+            <li>Florões do artigo e das aberturas de seção, recortados da capa de <a href="https://commons.wikimedia.org/wiki/File:Leandro_Gomes_de_Barros_-_O_cachorro_dos_mortos;_Recorda%C3%A7%C3%B5es_(1919).pdf"><cite>O cachorro dos mortos; Recordações</cite>, Leandro Gomes de Barros, 1919</a> · domínio público (Repositório Rui Barbosa de Informações Culturais)</li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Coruja_da_Igreja.jpg">Leosanchezbr, 2014 · CC BY-SA 4.0</a></li>
+            <li>O grito da suindara, que toca na noite só para quem liga o som: <a href="https://commons.wikimedia.org/wiki/File:American_Barn_Owl_Screech.flac"><cite>American Barn Owl Screech</cite>, Daniel Polin, 2023</a> · CC BY 4.0 · comprimido para a página</li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Noite_do_Sert%C3%A3o.jpg">Fabio Tavora, 2016 · CC BY-SA 4.0 (escurecida e filtrada)</a></li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Tools_used_by_Brazil%27s_Nordest_Cowboys_and_Vaquejada.jpg">Wilfredor, 2020 · CC0</a></li>
             <li>Relevo do mapa em 3D, <a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM">Copernicus DEM GLO-90</a>: <span lang="en">produced using Copernicus WorldDEM™-90 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved</span>. As organizações responsáveis pelo programa Copernicus, por lei ou por delegação, não respondem por nenhum uso do Copernicus WorldDEM™-90. Ajustado ao desenho de 1800 a partir de 28 vilas escritas no mapa, com a altura exagerada 20 vezes.</li>
-            <li>Fotos reduzidas para a página. Fontes IM Fell English SC, Alegreya e Gabarito, licença SIL Open Font License 1.1, e three.js, licença MIT, na pasta da página.</li>
+            <li>Fotos reduzidas para a página. Fontes IM Fell English SC, Alegreya e Cedarville Cursive (Kimberly Geswein, feita a partir de uma letra de mão, nas notas do caderno), licença SIL Open Font License 1.1, e three.js, licença MIT, na pasta da página.</li>
             <li>Maquete de Icó no mapa em 3D, modelada em código a partir de fotos de GLandovsky, 2025 · CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Igreja_de_Nossa_Senhora_da_Expecta%C3%A7%C3%A3o_-_Ic%C3%B3_02.jpg">Matriz</a>, <a href="https://commons.wikimedia.org/wiki/File:Igreja_de_Nossa_Senhora_da_Expecta%C3%A7%C3%A3o_-_Ic%C3%B3_06.jpg">largo</a>, <a href="https://commons.wikimedia.org/wiki/File:Cruzeiro_da_Igreja_de_Nossa_Senhora_da_Expecta%C3%A7%C3%A3o_-_Ic%C3%B3.jpg">cruzeiro</a>, <a href="https://commons.wikimedia.org/wiki/File:Igreja_do_Senhor_do_Bonfim_-_Ic%C3%B3_04.jpg">Bonfim</a>, <a href="https://commons.wikimedia.org/wiki/File:Casa_de_C%C3%A2mara_e_Cadeia_de_Ic%C3%B3_01.jpg">Casa de Câmara e Cadeia</a>, <a href="https://commons.wikimedia.org/wiki/File:Casa_do_Bar%C3%A3o_do_Crato_01.jpg">Sobrado do Barão do Crato</a> e <a href="https://commons.wikimedia.org/wiki/File:Teatro_da_Ribeira_dos_Ic%C3%B3s_01.jpg">Teatro</a>), de uma <a href="https://commons.wikimedia.org/wiki/File:Teatro_da_Ribeira_dos_Ic%C3%B3s-1900.jpeg">foto do Teatro da Ribeira dos Icós de c. 1900 · domínio público</a> e da cartilha do Iphan.</li>
             <li>Maquete do Crato, a partir de fotos de Aristides Tavares de Figueiredo · CC BY 3.0 (<a href="https://commons.wikimedia.org/wiki/File:Secatedralcrato.JPG">Sé</a>), Ygor Coelho Soares, 2007 · domínio público (<a href="https://commons.wikimedia.org/wiki/File:Igrejadasecrato.jpg">Sé e praça</a>), Dihelson Mendonça, 2014 · CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Crato_-_Seminario_Sao_Jose_-_Dihelson_Mendonca.jpg">Seminário São José</a>) e Josampaio, 2012 · CC BY-SA 3.0 (<a href="https://commons.wikimedia.org/wiki/File:Engenho_de_rapadura.JPG">engenho de rapadura em Barbalha</a>), e de uma foto da Sé de 1935 publicada por Leandro Neto, Rodrigues e Silva (<a href="https://publicacoes.amigosdanatureza.org.br/index.php/anap_brasil/article/download/2216/2058/4508">ANAP Brasil, 2019</a>).</li>
             <li>Maquete de Jardim, a partir de fotos de Fabiobarros, 2015 · CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Igreja_matriz_de_jardim_-_ceara.jpg">Matriz</a>) e Graça Barros · domínio público (<a href="https://commons.wikimedia.org/wiki/File:Munic%C3%ADpio_de_Jardim_(Cear%C3%A1)_panorama.jpg">vista da cidade</a>).</li>
@@ -668,6 +760,7 @@
             <li>O cursor da página, um lampião de querosene desenhado em código a partir de fotos de lampiões de Douglas Iuri Medeiros Cabral, 2013 · CC BY-SA 2.0 (<a href="https://commons.wikimedia.org/wiki/File:Lamparina_(9851953916).jpg">lampião enferrujado</a>), Bige1977 · domínio público (<a href="https://commons.wikimedia.org/wiki/File:Kerosene_lantern.jpg">lampião Dietz</a>) e বাক্যবাগীশ, 2020 · CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Kerosene_lamp_(_Hurricane_lamp)_20200521183115.jpg">lampião aceso</a>); a cruz de ferro do topo, a partir de foto de Catleya.Jb, 2024 · CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Cemit%C3%A9rio_velho,_localizado_em_Tijua%C3%A7u,_distrito_de_senhor_do_Bonfim.jpg">cemitério velho de Tijuaçu, Senhor do Bonfim, BA</a>).</li>
             <li>Os ferros de «Quem aceita a encomenda», desenhados em código na forma das marcas de ferrar gado do sertão, a partir de fotos de marcas nordestinas publicadas por Daniella Lira Nogueira Paes (Iphan, 2012) e por Rafael Arnoni e Susana Barreto (2017), em domínio público segundo o Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:Marcas_de_gado_nordestinas2.jpg">marcas da Paraíba</a>, <a href="https://commons.wikimedia.org/wiki/File:Marcas_de_gado_nordestinas.jpg">marcas do sertão</a>), e de foto de um ferro de marcar de Andreas Praefcke, 2008 · CC BY 3.0 (<a href="https://commons.wikimedia.org/wiki/File:Branding_iron_from_Texas.jpg">ferro do Texas</a>). Os sinais são desenhos novos, não marcas de famílias reais.</li>
           </ul>
+          </details>
         </div>
       </div>
       <div class="rodape-fim">

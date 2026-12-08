@@ -14,7 +14,8 @@ const T = {
         dica3dF: "Clique num nome do mapa e a câmera viaja até ele; role a página para ler. Mova o cursor: a lamparina vai junto.", dica3dT: "Toque num nome do mapa e a câmera viaja até ele; role a página para ler.",
         relevo: "Relevo: Copernicus GLO-90, com a altura exagerada 20 vezes.", sem3d: "Ver sem 3D", com3d: "Ver em 3D",
         dicaFerrosF: "Passe a lamparina pelos ferros e escolha um para ler o caminho.", dicaFerrosT: "Toque num ferro para ler o caminho.", notaFerros: "Ferros desenhados para esta página na forma das marcas de ferrar gado do sertão; não são marcas de famílias reais.", caminho: "Caminho", de: "de",
-        outros: "Outros lugares", antes: "Voltar a", depois: "Seguir para" },
+        outros: "Outros lugares", antes: "Voltar a", depois: "Seguir para", indice: "Índice",
+        som: "Som", acender: "Acender a lamparina", apagar: "Apagar a lamparina" },
   en: { escolhaLugar: "Choose a name on the map to read the story of the place here.", aq: ["“", "”"], dicaCapaF: "Move the cursor: the oil lamp goes with it. Photo: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.", dicaCapaT: "Touch or scroll: the oil lamp goes with you. Photo: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.",
         esteiraF: "The pamphlet seller’s mat, at night. Move the lamp with the cursor; click a folheto to read it.", esteiraT: "The pamphlet seller’s mat, at night. Tap a folheto to read it.",
         painel: "Open folheto", fecharFolheto: "Close the folheto", fases: "Roadmap phases", caminhos: "The four paths for the protagonist", aDefinir: "to be decided",
@@ -22,7 +23,8 @@ const T = {
         dica3dF: "Click a name on the map and the camera travels there; scroll to read. Move the cursor: the oil lamp goes with it.", dica3dT: "Tap a name on the map and the camera travels there; scroll to read.",
         relevo: "Terrain: Copernicus GLO-90, with height exaggerated 20 times.", sem3d: "View without 3D", com3d: "View in 3D",
         dicaFerrosF: "Pass the lamp over the irons and choose one to read the path.", dicaFerrosT: "Tap an iron to read the path.", notaFerros: "Irons drawn for this page in the shape of the cattle brands of the backlands; they are not real family brands.", caminho: "Path", de: "of",
-        outros: "Other places", antes: "Back to", depois: "On to" },
+        outros: "Other places", antes: "Back to", depois: "On to", indice: "Contents",
+        som: "Sound", acender: "Light the lamp", apagar: "Put out the lamp" },
   es: { escolhaLugar: "Elige un nombre en el mapa para leer aquí la historia del lugar.", aq: ["«", "»"], dicaCapaF: "Mueve el cursor: el candil va contigo. Foto: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.", dicaCapaT: "Toca o desplázate: el candil va contigo. Foto: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.",
         esteiraF: "La estera del vendedor de folhetos, de noche. Mueve el candil con el cursor; haz clic en un folheto para leerlo.", esteiraT: "La estera del vendedor de folhetos, de noche. Toca un folheto para leerlo.",
         painel: "Folheto abierto", fecharFolheto: "Cerrar el folheto", fases: "Fases de la hoja de ruta", caminhos: "Los cuatro caminos para el protagonista", aDefinir: "por definir",
@@ -30,7 +32,8 @@ const T = {
         dica3dF: "Haz clic en un nombre del mapa y la cámara viaja hasta allí; desplázate para leer. Mueve el candil con el cursor.", dica3dT: "Toca un nombre del mapa y la cámara viaja hasta allí; desplázate para leer.",
         relevo: "Relieve: Copernicus GLO-90, con la altura exagerada 20 veces.", sem3d: "Ver sin 3D", com3d: "Ver en 3D",
         dicaFerrosF: "Pasa el candil por los hierros y elige uno para leer el camino.", dicaFerrosT: "Toca un hierro para leer el camino.", notaFerros: "Hierros dibujados para esta página con la forma de las marcas de herrar ganado del sertón; no son marcas de familias reales.", caminho: "Camino", de: "de",
-        outros: "Otros lugares", antes: "Volver a", depois: "Seguir a" },
+        outros: "Otros lugares", antes: "Volver a", depois: "Seguir a", indice: "Índice",
+        som: "Sonido", acender: "Encender el candil", apagar: "Apagar el candil" },
 }[LINGUA] || null;
 const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fino = matchMedia("(pointer: fine)").matches;
@@ -97,7 +100,8 @@ const capaNoite = (getComputedStyle(document.documentElement).getPropertyValue("
 if (capa && capaNoite) {
   const noite = document.createElement("div");
   noite.className = "capa-noite"; noite.setAttribute("aria-hidden", "true");
-  noite.innerHTML = `<img class="escuro" src="${BASE}assets/img/noite-do-sertao.jpg" alt="" width="1800" height="1200"><img class="lume" src="${BASE}assets/img/noite-do-sertao.jpg" alt="" width="1800" height="1200">`;
+  const fontes = ["avif", "webp"].map((f) => `<source type="image/${f}" srcset="${[640, 1000, 1600].map((w) => `${BASE}assets/img/leve/noite-do-sertao-${w}.${f} ${w}w`).join(", ")}" sizes="100vw">`).join("");
+  noite.innerHTML = ["escuro", "lume"].map((c) => `<picture>${fontes}<img class="${c}" src="${BASE}assets/img/noite-do-sertao.jpg" alt="" width="1800" height="1200"></picture>`).join("");
   capa.prepend(noite);
   lamparina(capa, noite.querySelector(".lume"), "--lx", "--ly", [70, 78]);
   const dica = document.createElement("p"); dica.className = "dica-lamparina";
@@ -125,9 +129,10 @@ for (const palco of document.querySelectorAll("[data-lamparina]")) {
 // o mapa à luz da lamparina
 const palcoMapa = document.querySelector(".mapa-palco");
 if (palcoMapa) {
-  const img = palcoMapa.querySelector("img");
-  const lume = img.cloneNode(); lume.alt = ""; lume.className = "mapa-lume"; lume.setAttribute("aria-hidden", "true"); lume.removeAttribute("loading");
-  img.after(lume);
+  const img = palcoMapa.querySelector("img"), moldura = img.closest("picture") || img;
+  const copia = moldura.cloneNode(true), lume = copia.tagName === "IMG" ? copia : copia.querySelector("img");
+  lume.alt = ""; lume.className = "mapa-lume"; copia.setAttribute("aria-hidden", "true"); lume.removeAttribute("loading");
+  moldura.after(copia);
   lamparina(palcoMapa, lume, "--mx", "--my", [42, 28]);
 }
 // a luz fraca que acompanha o ponteiro pela página
@@ -165,7 +170,9 @@ async function montarEsteira() {
   const FONTE = css('--fonte-capa', '"Holtwood One SC", Georgia, serif');
   const COR = { fundo: css('--cena-fundo', '#0b0a09'), esteira: css('--cena-esteira', '#4a3021'), luz: css('--cena-luz', '#ffb060'), amb: css('--cena-ambiente', '#6b4a2a'), papel: css('--cena-papel', '#E5D3AE'), tinta: css('--cena-tinta', '#16130F'), destaque: css('--cena-destaque', '#A3422B') };
   const FORCA = Number(css('--cena-forca', '26')), AMB = Number(css('--cena-amb-forca', '0.35'));
-  const encs = [...lista.querySelectorAll(".encomenda")].map((el) => ({ el, selo: el.querySelector(".selo").textContent, titulo: el.querySelector("h3").textContent, texto: el.querySelector("p:not(.selo)").textContent }));
+  // a ficha (melhoria A3): o recado e as três partes vão para o painel como estão no HTML
+  const encs = [...lista.querySelectorAll(".encomenda")].map((el) => ({ el, selo: el.querySelector(".selo").textContent, titulo: el.querySelector("h3").textContent,
+    vago: el.querySelector(".fc-vago")?.textContent || "", ficha: [".recado", ".partes"].map((q) => el.querySelector(q)?.outerHTML || "").join("") }));
 
   // palco, painel e lista acessível
   const palco = document.createElement("div"); palco.className = "esteira-palco";
@@ -183,7 +190,10 @@ async function montarEsteira() {
     b.addEventListener("click", () => (pronta ? escolher(i, true) : (pedido = i)));
     return b;
   });
-  try { await Promise.all([document.fonts.load('60px ' + FONTE), document.fonts.load('600 24px "Gabarito"')]); } catch {}
+  try { await Promise.all([document.fonts.load('60px ' + FONTE), document.fonts.load('600 24px "Alegreya"'), document.fonts.load('italic 400 24px "Alegreya"')]); } catch {}
+  // a fileira de florões da capa: a mesma imagem que o CSS usa como máscara, pintada aqui na cor da tinta
+  const floroes = new Image(); floroes.src = BASE + "assets/img/ornamentos/floroes.png";
+  try { await floroes.decode(); } catch {}
 
   // cena
   const renderer = new T3.WebGLRenderer({ antialias: true });
@@ -199,17 +209,32 @@ async function montarEsteira() {
   cena.add(new T3.AmbientLight(new T3.Color(COR.amb), AMB));
   const luz = new T3.PointLight(new T3.Color(COR.luz), FORCA, 14, 1.6); luz.position.set(0, 2.4, 1); luz.castShadow = true; luz.shadow.mapSize.set(1024, 1024); cena.add(luz);
 
+  // a capa (melhoria A3): cercadura de filete duplo, selo, florões, título, o lugar marcado para a xilogravura e o pé
+  const fileira = (g, cx, y, larg, alt, cor) => {
+    if (!floroes.naturalWidth) return;
+    const w = Math.min(larg, alt * floroes.naturalWidth / floroes.naturalHeight), c = document.createElement("canvas");
+    c.width = Math.round(w); c.height = alt; const k = c.getContext("2d");
+    k.drawImage(floroes, 0, 0, c.width, c.height); k.globalCompositeOperation = "source-in"; k.fillStyle = cor; k.fillRect(0, 0, c.width, c.height);
+    g.drawImage(c, Math.round(cx - w / 2), y);
+  };
+  const linhas = (g, texto, larg) => { const r = []; let l = ""; for (const p of texto.split(" ")) { const t = l ? l + " " + p : p; if (g.measureText(t).width > larg && l) { r.push(l); l = p; } else l = t; } if (l) r.push(l); return r; };
   const capaTextura = (e, i) => {
     const c = document.createElement("canvas"); c.width = 512; c.height = 732; const g = c.getContext("2d");
     g.fillStyle = COR.papel; g.fillRect(0, 0, 512, 732);
     g.strokeStyle = COR.tinta; g.lineWidth = 6; g.strokeRect(18, 18, 476, 696); g.lineWidth = 2; g.strokeRect(30, 30, 452, 672);
-    g.fillStyle = COR.destaque; g.font = '600 22px "Gabarito", sans-serif'; g.fillText(e.selo.toUpperCase(), 56, 84);
-    g.font = '400 150px ' + FONTE; g.fillText(String(i + 1), 50, 250);
-    g.fillStyle = COR.tinta; g.font = '400 50px ' + FONTE;
-    const palavras = e.titulo.toUpperCase().split(" "); let linha = "", y = 360;
-    for (const p of palavras) { const t = linha ? linha + " " + p : p; if (g.measureText(t).width > 400 && linha) { g.fillText(linha, 56, y); y += 56; linha = p; } else linha = t; }
-    g.fillText(linha, 56, y);
-    g.font = '500 22px "Gabarito", sans-serif'; g.fillStyle = "#3d3226"; g.fillText(T.capa + (i + 1), 56, 668);
+    g.textAlign = "center"; g.textBaseline = "alphabetic";
+    g.fillStyle = COR.destaque; g.font = '600 25px "Alegreya", Georgia, serif'; if ("fontVariantCaps" in g) g.fontVariantCaps = "all-small-caps"; if ("letterSpacing" in g) g.letterSpacing = "1.5px";
+    g.fillText(e.selo, 256, 82);
+    if ("fontVariantCaps" in g) g.fontVariantCaps = "normal"; if ("letterSpacing" in g) g.letterSpacing = "0px";
+    fileira(g, 256, 100, 330, 26, COR.tinta);
+    g.fillStyle = COR.tinta; g.font = '400 46px ' + FONTE;
+    let y = 178; for (const l of linhas(g, e.titulo, 410)) { g.fillText(l, 256, y); y += 50; }
+    const topo = y - 18, base = 584;
+    g.setLineDash([10, 7]); g.lineWidth = 2.5; g.strokeStyle = "#6b573b"; g.strokeRect(96, topo, 320, base - topo); g.setLineDash([]);
+    g.fillStyle = "#5b4630"; g.font = 'italic 400 25px "Alegreya", Georgia, serif';
+    const vl = linhas(g, e.vago, 270); let vy = (topo + base) / 2 - (vl.length - 1) * 15 + 8; for (const l of vl) { g.fillText(l, 256, vy); vy += 30; }
+    fileira(g, 256, 604, 330, 26, COR.tinta);
+    g.fillStyle = "#3d3226"; g.font = 'italic 400 25px "Alegreya", Georgia, serif'; g.fillText(T.capa + (i + 1), 256, 672);
     const tx = new T3.CanvasTexture(c); tx.colorSpace = T3.SRGBColorSpace; tx.anisotropy = 4; return tx;
   };
   const lugares = [[-4.6, -2.2, .08], [-1.6, -2.5, -.06], [1.5, -2.1, .05], [4.5, -2.4, -.09], [-4.4, 1.7, -.05], [-1.5, 1.9, .07], [1.6, 1.6, -.04], [4.6, 1.9, .06]];
@@ -237,7 +262,7 @@ async function montarEsteira() {
     if (escolhido < 0) { painel.classList.remove("aberto"); painel.innerHTML = ""; }
     else {
       const e = encs[escolhido];
-      painel.innerHTML = `<button type="button" aria-label="${T.fecharFolheto}">×</button><p class="selo">${e.selo}</p><h3>${e.titulo}</h3><p>${e.texto}</p>`;
+      painel.innerHTML = `<button type="button" aria-label="${T.fecharFolheto}">×</button><p class="selo">${e.selo}</p><h3>${e.titulo}</h3>${e.ficha}`;
       painel.querySelector("button").addEventListener("click", () => { escolher(-1); botoes[i].focus(); });
       painel.classList.add("aberto");
       const f = folhetos[escolhido].userData.base; luz.position.set(f.x, 2.4, f.z + 1.2);
@@ -294,8 +319,10 @@ if (fasesOl) {
     b.innerHTML = `<span class="pouso-num">${num}</span><span class="pouso-titulo">${titulo}</span>`;
     if (estado) { const e = estado.cloneNode(true); e.classList.add("pouso-estado"); b.appendChild(e); }
     abas.appendChild(b);
-    li.id = "fase-" + i; li.setAttribute("role", "tabpanel"); li.setAttribute("aria-labelledby", b.id); li.tabIndex = 0;
-    paineis.appendChild(li);
+    // o painel é um div com o conteúdo da etapa: um item de lista fora da lista seria lido como lista quebrada
+    const painel = document.createElement("div"); painel.className = li.className; painel.append(...li.childNodes);
+    painel.id = "fase-" + i; painel.setAttribute("role", "tabpanel"); painel.setAttribute("aria-labelledby", b.id); painel.tabIndex = 0;
+    paineis.appendChild(painel); fases[i] = painel;
     return b;
   });
   trilha.append(abas, paineis); fasesOl.replaceWith(trilha);
@@ -602,4 +629,154 @@ if (T && (estado3d === "sim" || estado3d === "desligado")) {
     location.reload();
   });
   document.querySelector(".imprint .langs")?.after(b);
+  window.ARRIBACAO_LUGAR_3D?.();
+}
+
+
+// 8) Cabeçalho no celular (melhoria C1): os links se recolhem no botão «Índice»; o aviso de projeto acadêmico desce
+//    para a capa, junto da situação; o botão do 3D entra no índice. No computador, tudo volta ao lugar de sempre.
+const cabecalho = document.querySelector(".site-header"), navPrincipal = cabecalho?.querySelector(".main-nav");
+if (cabecalho && navPrincipal && T) {
+  const estreito = matchMedia("(max-width: 760px)");
+  navPrincipal.id ||= "navegacao-principal";
+  const botao = document.createElement("button");
+  botao.type = "button"; botao.className = "indice-botao"; botao.textContent = T.indice;
+  botao.setAttribute("aria-expanded", "false"); botao.setAttribute("aria-controls", navPrincipal.id);
+  navPrincipal.before(botao);
+  const abrir = (sim, devolver) => {
+    cabecalho.classList.toggle("indice-aberto", sim); botao.setAttribute("aria-expanded", String(sim));
+    if (!sim && devolver) botao.focus();
+  };
+  botao.addEventListener("click", () => abrir(botao.getAttribute("aria-expanded") !== "true"));
+  navPrincipal.addEventListener("click", (e) => { if (e.target.closest("a")) abrir(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && cabecalho.classList.contains("indice-aberto")) abrir(false, true); });
+  document.addEventListener("click", (e) => { if (!cabecalho.contains(e.target)) abrir(false); });
+  cabecalho.addEventListener("focusout", (e) => { if (estreito.matches && e.relatedTarget && !cabecalho.contains(e.relatedTarget)) abrir(false); });
+  const aviso = cabecalho.querySelector(".imprint > p"), situacao = document.querySelector(".capa .situacao");
+  const lugar = () => {
+    if (!estreito.matches) abrir(false);
+    if (aviso && situacao) {
+      if (estreito.matches) { aviso.classList.add("aviso-academico"); situacao.after(aviso); }
+      else { aviso.classList.remove("aviso-academico"); cabecalho.querySelector(".imprint").prepend(aviso); }
+    }
+    const b3 = document.querySelector(".botao-3d");
+    if (b3) (estreito.matches ? navPrincipal.appendChild(b3) : cabecalho.querySelector(".imprint .langs")?.after(b3));
+  };
+  window.ARRIBACAO_LUGAR_3D = lugar;
+  estreito.addEventListener("change", lugar); lugar();
+}
+
+// 9) Rodapé (melhoria C2): no celular, as listas de fontes e de créditos começam fechadas e abrem ao toque.
+if (matchMedia("(max-width: 760px)").matches) document.querySelectorAll(".rodape details.dobra").forEach((d) => { d.open = false; });
+
+// 10) O folheto muda com a escolha (melhoria A4): sob a sextilha, dois botões dizem como a encomenda da moenda terminou,
+//     e aparece o folheto que sairia dessa escolha. As legendas dos folhetos viram os botões; sem script, os dois
+//     folhetos aparecem, cada um com a sua escolha.
+document.querySelectorAll(".desfecho").forEach((caixa) => {
+  const folhetos = [...caixa.querySelectorAll(".desfecho-folheto")];
+  if (folhetos.length < 2) return;
+  const ops = document.createElement("div"); ops.className = "desfecho-ops";
+  const perg = caixa.querySelector(".desfecho-perg");
+  if (perg?.id) { ops.setAttribute("role", "group"); ops.setAttribute("aria-labelledby", perg.id); }
+  const botoes = folhetos.map((f, i) => {
+    const b = document.createElement("button"); b.type = "button";
+    b.innerHTML = f.querySelector(".desfecho-escolha").innerHTML;
+    b.addEventListener("click", () => escolher(i));
+    ops.appendChild(b); return b;
+  });
+  const escolher = (i) => { botoes.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i))); folhetos.forEach((f, k) => { f.hidden = k !== i; }); };
+  caixa.querySelector(".desfecho-folhetos").before(ops);
+  escolher(0);
+});
+
+// 11) O caderno que corrige o folheto (melhoria A2): a página impressa fica sempre legível; as notas a lápis aparecem
+//     onde a lamparina passa, como no texto da noite (styles.css, «O caderno»), e os riscos aparecem quando a luz chega
+//     perto. O botão acende tudo de uma vez. No toque, pelo teclado ou com movimento reduzido, o CSS já mostra as notas.
+document.querySelectorAll("[data-caderno]").forEach((caderno) => {
+  const pagina = caderno.querySelector(".caderno-pagina");
+  if (!pagina || !T) return;
+  const botao = document.createElement("button"); botao.type = "button"; botao.className = "acender"; botao.textContent = T.acender;
+  botao.addEventListener("click", () => { const sim = !caderno.classList.contains("aceso"); caderno.classList.toggle("aceso", sim); botao.textContent = sim ? T.apagar : T.acender; });
+  pagina.after(botao);
+  if (!fino || reduzir) return;
+  const notas = [...pagina.querySelectorAll(".mao")];
+  caderno.classList.add("luz-fora");
+  const luz = {
+    medir() { for (const n of notas) { n.style.setProperty("--ox", n.offsetLeft + "px"); n.style.setProperty("--oy", n.offsetTop + "px"); } luz.c = caixaNaPagina(pagina); },
+    fora(sim) { caderno.classList.toggle("luz-fora", sim); if (sim) caderno.classList.remove("perto"); },
+    acender(px, py) {
+      const x = px + scrollX - luz.c.x, y = py + scrollY - luz.c.y;
+      pagina.style.setProperty("--tx", x.toFixed(0) + "px"); pagina.style.setProperty("--ty", y.toFixed(0) + "px");
+      caderno.classList.toggle("perto", x > -60 && y > -60 && x < luz.c.w + 60 && y < luz.c.h + 60);
+    },
+  };
+  new ResizeObserver(() => { luz.medir(); pedirLuz(); }).observe(pagina);
+  lamparina(caderno, pagina, "--lx", "--ly", [50, 50], luz);
+});
+
+// 12) As palavras do sertão (melhoria B6): onde a glosa cabe à margem (CSS), ela fica lá, ao lado da linha. Onde não
+//     cabe (tela estreita, ao lado de uma estampa, fora do artigo), a palavra vira um botão que abre a glosa logo abaixo.
+//     Medido de novo quando a largura muda.
+const glosas = [...document.querySelectorAll(".glosado")].map((w) => ({ w, g: document.getElementById(w.dataset.glosa), palavra: w.textContent })).filter((x) => x.g);
+if (glosas.length) {
+  for (const x of glosas) {
+    // um span com papel de botão, e não um <button>: o botão é uma caixa à parte, e a capitular do parágrafo
+    // (::first-letter) não entra nela («Encomenda» abre um capítulo)
+    const b = document.createElement("span"); b.className = "glosa-botao"; b.textContent = x.palavra;
+    b.setAttribute("role", "button"); b.tabIndex = 0;
+    b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", x.g.id);
+    const alternar = () => { const sim = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", String(sim)); x.g.classList.toggle("aberta", sim); };
+    b.addEventListener("click", alternar);
+    b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); alternar(); } });
+    x.b = b;
+  }
+  let largura = -1;
+  const arrumar = () => {
+    if (innerWidth === largura) return; largura = innerWidth;
+    for (const x of glosas) { x.g.classList.remove("recolhida"); if (x.b.isConnected) x.w.replaceChildren(x.palavra); }
+    const recolher = glosas.filter((x) => {
+      if (getComputedStyle(x.g).float === "none") return true;
+      const g = x.g.getBoundingClientRect(), w = x.w.getBoundingClientRect(), p = x.w.closest("p").getBoundingClientRect();
+      return g.left < p.right - 2 || g.top - w.top > 48; // empurrada para dentro do texto ou para longe da palavra
+    });
+    for (const x of recolher) { x.g.classList.add("recolhida"); x.w.replaceChildren(x.b); }
+  };
+  arrumar();
+  document.fonts?.ready.then(() => { largura = -1; arrumar(); });
+  let rafGlosa = 0;
+  addEventListener("resize", () => { cancelAnimationFrame(rafGlosa); rafGlosa = requestAnimationFrame(arrumar); });
+}
+
+// 13) O som da noite (melhoria A6): um som só, o grito real da suindara, desligado de início. Com o som ligado, toca
+//     uma vez quando a lamparina acende a noite por um gesto (o mouse que se move na seção, um toque nela ou o botão
+//     «Acender»), nunca pela rolagem. A escolha fica guardada neste navegador. Gravação: «American Barn Owl Screech»,
+//     Daniel Polin, 2023, CC BY 4.0 (Wikimedia Commons), comprimida para a página.
+const noiteSom = document.querySelector("#noite");
+if (T && noiteSom && cabecalho && navPrincipal) {
+  let ligado = false; try { ligado = localStorage.getItem("arribacao-som") === "sim"; } catch {}
+  let tocou = false, audio = null;
+  const b = document.createElement("button"); b.type = "button"; b.className = "som-botao"; b.textContent = T.som;
+  b.setAttribute("aria-pressed", String(ligado));
+  b.addEventListener("click", () => {
+    ligado = !ligado; b.setAttribute("aria-pressed", String(ligado));
+    try { if (ligado) localStorage.setItem("arribacao-som", "sim"); else localStorage.removeItem("arribacao-som"); } catch {}
+    if (!ligado && audio) audio.pause();
+  });
+  const estreitoSom = matchMedia("(max-width: 760px)");
+  const lugarSom = () => { if (estreitoSom.matches) navPrincipal.appendChild(b); else (cabecalho.querySelector(".imprint .botao-3d") || cabecalho.querySelector(".imprint .langs"))?.after(b); };
+  estreitoSom.addEventListener("change", lugarSom); lugarSom();
+  const lugar3d = window.ARRIBACAO_LUGAR_3D; window.ARRIBACAO_LUGAR_3D = () => { lugar3d?.(); lugarSom(); };
+  const gritar = () => {
+    if (!ligado || tocou) return;
+    tocou = true;
+    if (!audio) {
+      audio = new Audio(); audio.preload = "none";
+      audio.src = BASE + (audio.canPlayType('audio/webm; codecs="opus"') ? "assets/som/suindara-grito.webm" : "assets/som/suindara-grito.mp3");
+      audio.volume = 0.7;
+    }
+    audio.play().catch(() => { tocou = false; }); // sem permissão do navegador para tocar: tenta no próximo gesto
+  };
+  noiteSom.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" && (e.movementX || e.movementY)) gritar(); }, { passive: true });
+  noiteSom.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") gritar(); }, { passive: true });
+  noiteSom.querySelector(".acender")?.addEventListener("click", () => { if (noiteSom.classList.contains("acesa")) gritar(); });
 }
