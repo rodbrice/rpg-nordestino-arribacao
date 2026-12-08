@@ -1,4 +1,4 @@
-// Arribação · a página. Funciona sem este arquivo: sem ele, tudo vira lista e links comuns.
+// Sertão de Cinzas · a página. Funciona sem este arquivo: sem ele, tudo vira lista e links comuns.
 // 1) a lamparina (capa, mapa, noite); 2) o mundo em 3D: o mapa de 1800 sobre o relevo real, com a câmera que só
 // viaja quando se escolhe um lugar (assets/js/mundo.js, three.js MIT, local, carregados sob demanda); 3) a esteira de
 // folhetos em 3D; 4) o roadmap como trilha; 5) os quatro caminhos, como ferros de marcar; 6) os cards do mapa, com a
@@ -10,7 +10,7 @@ const T = {
   pt: { escolhaLugar: "Escolha um nome no mapa para ler aqui a história do lugar.", aq: ["“", "”"], dicaCapaF: "Mova o cursor: a lamparina vai junto. Foto: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.", dicaCapaT: "Toque ou role a tela: a lamparina vai junto. Foto: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.",
         esteiraF: "A esteira do folheteiro, à noite. Mova a lamparina com o cursor; clique num folheto para ler.", esteiraT: "A esteira do folheteiro, à noite. Toque num folheto para ler.",
         painel: "Folheto aberto", fecharFolheto: "Fechar o folheto", fases: "Fases do roadmap", caminhos: "Os quatro caminhos para a protagonista", aDefinir: "a definir",
-        noMapa: "No mapa", irPara: "Ir para", fecharCard: "Fechar", capa: "Arribação · folheto n.º ",
+        noMapa: "No mapa", irPara: "Ir para", fecharCard: "Fechar", capa: "Sertão de Cinzas · folheto n.º ",
         dica3dF: "Clique num nome do mapa e a câmera viaja até ele; role a página para ler. Mova o cursor: a lamparina vai junto.", dica3dT: "Toque num nome do mapa e a câmera viaja até ele; role a página para ler.",
         relevo: "Relevo: Copernicus GLO-90, com a altura exagerada 20 vezes.", sem3d: "Ver sem 3D", com3d: "Ver em 3D",
         dicaFerrosF: "Passe a lamparina pelos ferros e escolha um para ler o caminho.", dicaFerrosT: "Toque num ferro para ler o caminho.", notaFerros: "Ferros desenhados para esta página na forma das marcas de ferrar gado do sertão; não são marcas de famílias reais.", caminho: "Caminho", de: "de",
@@ -19,7 +19,7 @@ const T = {
   en: { escolhaLugar: "Choose a name on the map to read the story of the place here.", aq: ["“", "”"], dicaCapaF: "Move the cursor: the oil lamp goes with it. Photo: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.", dicaCapaT: "Touch or scroll: the oil lamp goes with you. Photo: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.",
         esteiraF: "The pamphlet seller’s mat, at night. Move the lamp with the cursor; click a folheto to read it.", esteiraT: "The pamphlet seller’s mat, at night. Tap a folheto to read it.",
         painel: "Open folheto", fecharFolheto: "Close the folheto", fases: "Roadmap phases", caminhos: "The four paths for the protagonist", aDefinir: "to be decided",
-        noMapa: "On the map", irPara: "Go to", fecharCard: "Close", capa: "Arribação · folheto no. ",
+        noMapa: "On the map", irPara: "Go to", fecharCard: "Close", capa: "Sertão de Cinzas · folheto no. ",
         dica3dF: "Click a name on the map and the camera travels there; scroll to read. Move the cursor: the oil lamp goes with it.", dica3dT: "Tap a name on the map and the camera travels there; scroll to read.",
         relevo: "Terrain: Copernicus GLO-90, with height exaggerated 20 times.", sem3d: "View without 3D", com3d: "View in 3D",
         dicaFerrosF: "Pass the lamp over the irons and choose one to read the path.", dicaFerrosT: "Tap an iron to read the path.", notaFerros: "Irons drawn for this page in the shape of the cattle brands of the backlands; they are not real family brands.", caminho: "Path", de: "of",
@@ -28,7 +28,7 @@ const T = {
   es: { escolhaLugar: "Elige un nombre en el mapa para leer aquí la historia del lugar.", aq: ["«", "»"], dicaCapaF: "Mueve el cursor: el candil va contigo. Foto: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.", dicaCapaT: "Toca o desplázate: el candil va contigo. Foto: Fabio Tavora, Noite do Sertão, 2016, CC BY-SA 4.0.",
         esteiraF: "La estera del vendedor de folhetos, de noche. Mueve el candil con el cursor; haz clic en un folheto para leerlo.", esteiraT: "La estera del vendedor de folhetos, de noche. Toca un folheto para leerlo.",
         painel: "Folheto abierto", fecharFolheto: "Cerrar el folheto", fases: "Fases de la hoja de ruta", caminhos: "Los cuatro caminos para el protagonista", aDefinir: "por definir",
-        noMapa: "En el mapa", irPara: "Ir a", fecharCard: "Cerrar", capa: "Arribação · folheto n.º ",
+        noMapa: "En el mapa", irPara: "Ir a", fecharCard: "Cerrar", capa: "Sertão de Cinzas · folheto n.º ",
         dica3dF: "Haz clic en un nombre del mapa y la cámara viaja hasta allí; desplázate para leer. Mueve el candil con el cursor.", dica3dT: "Toca un nombre del mapa y la cámara viaja hasta allí; desplázate para leer.",
         relevo: "Relieve: Copernicus GLO-90, con la altura exagerada 20 veces.", sem3d: "Ver sin 3D", com3d: "Ver en 3D",
         dicaFerrosF: "Pasa el candil por los hierros y elige uno para leer el camino.", dicaFerrosT: "Toca un hierro para leer el camino.", notaFerros: "Hierros dibujados para esta página con la forma de las marcas de herrar ganado del sertón; no son marcas de familias reales.", caminho: "Camino", de: "de",
@@ -172,7 +172,7 @@ async function montarEsteira() {
   const FORCA = Number(css('--cena-forca', '26')), AMB = Number(css('--cena-amb-forca', '0.35'));
   // a ficha (melhoria A3): o recado e as três partes vão para o painel como estão no HTML
   const encs = [...lista.querySelectorAll(".encomenda")].map((el) => ({ el, selo: el.querySelector(".selo").textContent, titulo: el.querySelector("h3").textContent,
-    vago: el.querySelector(".fc-vago")?.textContent || "", ficha: [".recado", ".partes"].map((q) => el.querySelector(q)?.outerHTML || "").join("") }));
+    arte: el.querySelector(".fc-vago img")?.src || "", ficha: [".recado", ".partes"].map((q) => el.querySelector(q)?.outerHTML || "").join("") }));
 
   // palco, painel e lista acessível
   const palco = document.createElement("div"); palco.className = "esteira-palco";
@@ -209,7 +209,8 @@ async function montarEsteira() {
   cena.add(new T3.AmbientLight(new T3.Color(COR.amb), AMB));
   const luz = new T3.PointLight(new T3.Color(COR.luz), FORCA, 14, 1.6); luz.position.set(0, 2.4, 1); luz.castShadow = true; luz.shadow.mapSize.set(1024, 1024); cena.add(luz);
 
-  // a capa (melhoria A3): cercadura de filete duplo, selo, florões, título, o lugar marcado para a xilogravura e o pé
+  // a capa (melhoria A3): cercadura de filete duplo, selo, florões, título, o lugar da xilogravura e o pé. A arte de cada
+  // capa é o arquivo de assets/arte/ (hoje, a moldura vazia): entra por cima da legenda quando chega.
   const fileira = (g, cx, y, larg, alt, cor) => {
     if (!floroes.naturalWidth) return;
     const w = Math.min(larg, alt * floroes.naturalWidth / floroes.naturalHeight), c = document.createElement("canvas");
@@ -230,12 +231,17 @@ async function montarEsteira() {
     g.fillStyle = COR.tinta; g.font = '400 46px ' + FONTE;
     let y = 178; for (const l of linhas(g, e.titulo, 410)) { g.fillText(l, 256, y); y += 50; }
     const topo = y - 18, base = 584;
-    g.setLineDash([10, 7]); g.lineWidth = 2.5; g.strokeStyle = "#6b573b"; g.strokeRect(96, topo, 320, base - topo); g.setLineDash([]);
-    g.fillStyle = "#5b4630"; g.font = 'italic 400 25px "Alegreya", Georgia, serif';
-    const vl = linhas(g, e.vago, 270); let vy = (topo + base) / 2 - (vl.length - 1) * 15 + 8; for (const l of vl) { g.fillText(l, 256, vy); vy += 30; }
+    const lado = Math.min(320, base - topo), ay = (topo + base - lado) / 2;
     fileira(g, 256, 604, 330, 26, COR.tinta);
     g.fillStyle = "#3d3226"; g.font = 'italic 400 25px "Alegreya", Georgia, serif'; g.fillText(T.capa + (i + 1), 256, 672);
-    const tx = new T3.CanvasTexture(c); tx.colorSpace = T3.SRGBColorSpace; tx.anisotropy = 4; return tx;
+    const tx = new T3.CanvasTexture(c); tx.colorSpace = T3.SRGBColorSpace; tx.anisotropy = 4;
+    if (e.arte) {
+      const im = new Image();
+      im.onload = () => { const k = Math.min(lado / im.naturalWidth, lado / im.naturalHeight), aw = im.naturalWidth * k, ah = im.naturalHeight * k;
+        g.drawImage(im, 256 - aw / 2, ay + (lado - ah) / 2, aw, ah); tx.needsUpdate = true; desenhar(); };
+      im.src = e.arte;
+    }
+    return tx;
   };
   const lugares = [[-4.6, -2.2, .08], [-1.6, -2.5, -.06], [1.5, -2.1, .05], [4.5, -2.4, -.09], [-4.4, 1.7, -.05], [-1.5, 1.9, .07], [1.6, 1.6, -.04], [4.6, 1.9, .06]];
   const folhetos = encs.map((e, i) => {
@@ -666,8 +672,16 @@ if (cabecalho && navPrincipal && T) {
   estreito.addEventListener("change", lugar); lugar();
 }
 
-// 9) Rodapé (melhoria C2): no celular, as listas de fontes e de créditos começam fechadas e abrem ao toque.
-if (matchMedia("(max-width: 760px)").matches) document.querySelectorAll(".rodape details.dobra").forEach((d) => { d.open = false; });
+// 9) Rodapé (melhoria C2, rodada 11): as listas de fontes e de créditos vêm fechadas na própria página e abrem ao toque,
+//    com ou sem script. Aqui ficam só dois confortos: quem pede «Fontes» pelo menu já encontra a primeira lista aberta,
+//    e a impressão leva as duas.
+{
+  const dobras = [...document.querySelectorAll(".rodape details.dobra")];
+  const abrir = () => { if (dobras[0]) dobras[0].open = true; };
+  document.querySelectorAll('a[href="#fontes"]').forEach((a) => a.addEventListener("click", abrir));
+  if (location.hash === "#fontes") abrir();
+  addEventListener("beforeprint", () => dobras.forEach((d) => { d.open = true; }));
+}
 
 // 10) O folheto muda com a escolha (melhoria A4): sob a sextilha, dois botões dizem como a encomenda da moenda terminou,
 //     e aparece o folheto que sairia dessa escolha. As legendas dos folhetos viram os botões; sem script, os dois

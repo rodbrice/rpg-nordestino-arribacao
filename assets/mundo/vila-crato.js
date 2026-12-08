@@ -1,4 +1,4 @@
-// Arribação · o Crato em miniatura, como seria entre 1890 e 1930, ao pé da Chapada do Araripe. Medidas em metros;
+// Sertão de Cinzas · o Crato em miniatura, como seria entre 1890 e 1930, ao pé da Chapada do Araripe. Medidas em metros;
 // x para a direita e z para a frente, de quem olha a Sé (a Chapada fica atrás dela). Fontes (créditos no rodapé e
 // em referencias/fontes.md):
 // - a Matriz, hoje Sé, de Nossa Senhora da Penha (matriz de 1768 a 1914, catedral desde 1914): duas torres com

@@ -1,4 +1,4 @@
-// Arribação · as vilas em miniatura, como maquetes de barro, cal e madeira postas sobre o mapa de 1800.
+// Sertão de Cinzas · as vilas em miniatura, como maquetes de barro, cal e madeira postas sobre o mapa de 1800.
 // Carregado por mundo.js só quando a câmera chega perto de uma vila. Os prédios não são sorteados: cada casa, igreja,
 // cruzeiro e árvore foi posto à mão no arquivo da vila (assets/mundo/vila-*.js), com medidas e cores tiradas de fotos
 // e documentos reais (ver os créditos no rodapé da página). Aqui ficam só as peças: paredes, telhados de duas e de

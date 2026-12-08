@@ -1,4 +1,4 @@
-// Arribação · o Rio Jaguaribe em miniatura, no trecho da Telha (Iguatu), onde o mapa de 1800 escreve o nome do rio,
+// Sertão de Cinzas · o Rio Jaguaribe em miniatura, no trecho da Telha (Iguatu), onde o mapa de 1800 escreve o nome do rio,
 // como seria entre 1890 e 1930. Não é uma vila: é o rio. Medidas em metros; o leito corre na direção z, de quem olha.
 // Fontes (créditos no rodapé e em referencias/fontes.md):
 // - o leito largo de areia, seco quase o ano todo, com bancos e braços: a cartela do mapa diz que "os rios se cortão

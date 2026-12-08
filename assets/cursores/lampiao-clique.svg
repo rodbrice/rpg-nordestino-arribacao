@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><!-- Arribação · o cursor sobre o que é clicável: o mesmo lampião em brasa viva. Ponta: a cruz do topo, em (10, 2). --><defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><!-- Sertão de Cinzas · o cursor sobre o que é clicável: o mesmo lampião em brasa viva. Ponta: a cruz do topo, em (10, 2). --><defs>
 <linearGradient id="ferro" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b352f"/><stop offset=".42" stop-color="#5d554c"/><stop offset=".43" stop-color="#2a2520"/><stop offset="1" stop-color="#15110e"/></linearGradient>
 <linearGradient id="bronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a0683a"/><stop offset=".3" stop-color="#7a4a26"/><stop offset=".31" stop-color="#4f2f18"/><stop offset="1" stop-color="#2a180d"/></linearGradient>
 <radialGradient id="vidro1" cx=".5" cy=".72" r=".62"><stop offset="0" stop-color="#ffb04a"/><stop offset=".45" stop-color="#c9661e"/><stop offset="1" stop-color="#4a2210"/></radialGradient>

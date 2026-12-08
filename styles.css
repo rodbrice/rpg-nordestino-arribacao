@@ -1,4 +1,4 @@
-/* Arribação · Sertão de Cinzas. Direção «Noite», escolhida na rodada visual de 2/12/2026.
+/* Sertão de Cinzas. Direção «Noite», escolhida na rodada visual de 2/12/2026.
    A página acontece à noite: tudo em carvão, e a lamparina é a interface. O folheto (o artigo) é a folha iluminada.
    Fontes locais (SIL OFL 1.1): IM Fell English SC, Alegreya (também nas versaletes dos menus e botões) e Cedarville
    Cursive (só nas notas a lápis do caderno). Cena 3D da esteira com three.js (MIT), local. */
@@ -51,7 +51,7 @@ figcaption{font:13px/1.45 var(--ui);color:var(--cinza);margin-top:8px}
    que está atrás, desfocado e escurecido (backdrop-filter); sem a cena, ou sem esse recurso no navegador, ela é quase
    opaca. O contraste do texto é medido nos dois casos. */
 :root{--vao:72px;--folha:rgba(20,17,13,.94);--folha-borda:rgba(236,222,190,.16)}
-:is(.capa-texto,.lugar,.papel,.indice,.noite-cab,.inacia-grade,.pilares>.wrap,.livro>.wrap,.acompanhe>.wrap,.roadmap>.wrap,.regra>.wrap,.glossario>.wrap,.faq-grade,.convite-grade,.rodape>.wrap){
+:is(.capa-texto,.lugar,.papel,.indice,.noite-cab,.inacia-grade,.pilares>.wrap,.gente>.wrap,.livro>.wrap,.acompanhe>.wrap,.roadmap>.wrap,.regra>.wrap,.glossario>.wrap,.faq-grade,.convite-grade,.rodape>.wrap){
   background:var(--folha);border:1px solid var(--folha-borda);border-radius:3px;box-shadow:0 1px 0 rgba(255,236,200,.08) inset,0 30px 60px -28px rgba(0,0,0,.7)}
 .pilares>.wrap{--folha:rgba(58,38,26,.95)}
 .convite-grade{--folha:rgba(104,45,29,.96)}
@@ -91,8 +91,9 @@ figcaption{font:13px/1.45 var(--ui);color:var(--cinza);margin-top:8px}
 .capa-texto{width:min(640px,100%);container-type:inline-size;padding:30px 34px 24px}
 .capa-rubrica{font:italic 600 17px/1.4 var(--texto);color:var(--ocre);margin-bottom:12px}
 h1{margin:0 0 22px}
-.h1-marca{display:block;font:400 clamp(52px,18.5cqi,180px)/.85 var(--madeira);letter-spacing:.01em;color:var(--pergaminho);white-space:nowrap}
-.h1-sub{display:block;font:italic 700 clamp(22px,3.6cqi,34px)/1.2 var(--texto);color:var(--ocre);margin-top:14px;max-width:26ch}
+.h1-marca{display:block;font:400 clamp(52px,16cqi,180px)/.85 var(--madeira);letter-spacing:.01em;color:var(--pergaminho)}
+.h1-marca>span,.brand-name>span{display:inline-block;white-space:nowrap}
+.h1-sub{display:block;font:italic 700 clamp(22px,3.6cqi,34px)/1.2 var(--texto);color:var(--ocre);margin-top:14px;max-width:32ch}
 .resposta{font-size:20px;max-width:48ch;margin-bottom:26px}
 .capa-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}
 .dica-lamparina{font:500 13px/1.4 var(--ui);color:var(--cinza);margin-top:18px}
@@ -146,7 +147,7 @@ h1{margin:0 0 22px}
    folheto, um florão solto. */
 :root{--floroes:url("assets/img/ornamentos/floroes.png");--florao:url("assets/img/ornamentos/florao.png")}
 .papel section{margin-bottom:50px;display:flow-root}
-.papel section::before,:is(.pilares,.livro,.acompanhe,.roadmap)>.wrap::before,.faq-intro::before{content:"";display:block;width:243px;max-width:100%;height:16px;margin:0 0 18px;background:var(--ocre);
+.papel section::before,:is(.pilares,.gente,.livro,.acompanhe,.roadmap)>.wrap::before,.faq-intro::before{content:"";display:block;width:243px;max-width:100%;height:16px;margin:0 0 18px;background:var(--ocre);
   -webkit-mask:var(--floroes) left center/auto 100% no-repeat;mask:var(--floroes) left center/auto 100% no-repeat}
 .papel section>p{max-width:64ch}
 .papel section>p:first-of-type::first-letter{float:left;font:400 3.35em/.8 var(--madeira);margin:.07em .1em 0 0;color:#ecca90}
@@ -436,7 +437,7 @@ h1{margin:0 0 22px}
   .ficha-jogo dl,.glossario dl{grid-template-columns:minmax(0,1fr)}
   .prancha-folheto{float:none;width:auto;max-width:260px;margin:0 auto 22px}
   .ficha-jogo dl>div{grid-template-columns:minmax(0,8.5em) minmax(0,1fr)}
-  .inacia-grade,.pilares>.wrap,.livro>.wrap,.acompanhe>.wrap,.roadmap>.wrap,.regra>.wrap,.glossario>.wrap,.faq-grade,.convite-grade,.rodape>.wrap{padding:28px 18px 18px}
+  .inacia-grade,.pilares>.wrap,.gente>.wrap,.livro>.wrap,.acompanhe>.wrap,.roadmap>.wrap,.regra>.wrap,.glossario>.wrap,.faq-grade,.convite-grade,.rodape>.wrap{padding:28px 18px 18px}
   .capa-texto{padding:24px 20px 18px}
   :root{--vao:48px}
   .rodape-grade{grid-template-columns:minmax(0,1fr)}
@@ -635,7 +636,7 @@ h1{margin:0 0 22px}
 .tem-3d{--vao:clamp(72px,15vh,160px);--folha:linear-gradient(rgba(14,12,9,.52),rgba(14,12,9,.62));--folha-borda:rgba(236,222,190,.14)}
 .tem-3d .pilares>.wrap{--folha:linear-gradient(rgba(66,43,29,.6),rgba(56,36,24,.68))}
 .tem-3d .convite-grade{--folha:linear-gradient(rgba(112,48,31,.64),rgba(96,40,26,.72))}
-.tem-3d :is(.site-header,.capa-texto,.mapa-card,.papel,.indice,.noite-cab,.inacia-grade,.pilares>.wrap,.livro>.wrap,.acompanhe>.wrap,.roadmap>.wrap,.regra>.wrap,.glossario>.wrap,.faq-grade,.convite-grade,.rodape>.wrap){
+.tem-3d :is(.site-header,.capa-texto,.mapa-card,.papel,.indice,.noite-cab,.inacia-grade,.pilares>.wrap,.gente>.wrap,.livro>.wrap,.acompanhe>.wrap,.roadmap>.wrap,.regra>.wrap,.glossario>.wrap,.faq-grade,.convite-grade,.rodape>.wrap){
   -webkit-backdrop-filter:blur(14px) saturate(1.12) brightness(.66);backdrop-filter:blur(14px) saturate(1.12) brightness(.66)}
 .tem-3d .mapa-card{text-shadow:0 1px 2px rgba(0,0,0,.45)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
@@ -648,7 +649,7 @@ h1{margin:0 0 22px}
 .tem-3d.sem-desfoque{--folha:rgba(14,12,9,.9)}
 .tem-3d.sem-desfoque .pilares>.wrap{--folha:rgba(58,38,26,.93)}
 .tem-3d.sem-desfoque .convite-grade{--folha:rgba(104,45,29,.94)}
-.tem-3d.sem-desfoque :is(.site-header,.capa-texto,.mapa-card,.papel,.indice,.noite-cab,.inacia-grade,.pilares>.wrap,.livro>.wrap,.acompanhe>.wrap,.roadmap>.wrap,.regra>.wrap,.glossario>.wrap,.faq-grade,.convite-grade,.rodape>.wrap){-webkit-backdrop-filter:none;backdrop-filter:none}
+.tem-3d.sem-desfoque :is(.site-header,.capa-texto,.mapa-card,.papel,.indice,.noite-cab,.inacia-grade,.pilares>.wrap,.gente>.wrap,.livro>.wrap,.acompanhe>.wrap,.roadmap>.wrap,.regra>.wrap,.glossario>.wrap,.faq-grade,.convite-grade,.rodape>.wrap){-webkit-backdrop-filter:none;backdrop-filter:none}
 .tem-3d.sem-desfoque .site-header{background:rgba(11,10,9,.92)}
 
 /* a abertura: o pôster (a foto da noite) até a cena chegar */
@@ -713,7 +714,7 @@ h1{margin:0 0 22px}
   .tem-3d .capa .folheto{width:min(1240px,calc(100% - 48px));padding:0}
   .tem-3d .capa-texto{position:relative;z-index:2;pointer-events:auto;width:min(560px,41vw);padding:22px 30px 16px}
   .tem-3d .capa-texto h1{margin-bottom:16px}
-  .tem-3d .capa-texto .h1-marca{font-size:clamp(56px,min(18.5cqi,10.5svh),104px)}
+  .tem-3d .capa-texto .h1-marca{font-size:clamp(50px,min(16cqi,9svh),104px)}
   .tem-3d .capa-texto .h1-sub{font-size:clamp(20px,min(5cqi,3.2svh),28px);margin-top:10px}
   .tem-3d .capa-texto .resposta{font-size:clamp(16px,2.15svh,19px);line-height:1.55;margin-bottom:16px}
   .tem-3d .capa-texto .capa-rubrica{margin-bottom:6px;font-size:16px}
@@ -747,7 +748,7 @@ h1{margin:0 0 22px}
   .tem-3d .mapa-nav ol::before{left:0;right:auto;width:var(--regua,100%)}
   .tem-3d .pino{flex:0 0 auto;scroll-snap-align:center}
   .tem-3d .pino .pino-lugar{position:static;width:auto;height:auto;overflow:visible;clip:auto}
-  .tem-3d .pino a{min-width:0;border-radius:2px;padding:6px 10px}
+  .tem-3d .pino a{min-width:44px;border-radius:2px;padding:6px 10px}
   .tem-3d .pino a::before{content:none}
   .tem-3d .pino-lugar{font-size:17px}
   .tem-3d .mapa-card{max-height:min(48svh,460px)}
@@ -783,7 +784,7 @@ h1{margin:0 0 22px}
   .js .site-header>.wrap{width:auto;margin:0}
   .js .masthead{flex:1 1 auto;min-width:0;min-height:58px;flex-wrap:nowrap;gap:6px}
   .js .brand{padding-block:8px;min-height:44px;justify-content:center}
-  .js .brand-name{font-size:27px}
+  .js .brand-name{font-size:clamp(18px,5vw,20px);line-height:1.05}
   .js .brand-line{display:none}
   .js .indice-botao{display:inline-flex;align-items:center;gap:7px;margin-left:auto;min-height:44px;padding:4px 12px;font:600 15px/1 var(--ui);color:var(--pergaminho);background:transparent;border:1px solid var(--linha);border-radius:2px;cursor:var(--cursor-clique)}
   .js .indice-botao::after{content:"";width:7px;height:7px;border-right:2px solid var(--ocre);border-bottom:2px solid var(--ocre);transform:translateY(-2px) rotate(45deg);transition:transform .2s}
@@ -809,9 +810,13 @@ h1{margin:0 0 22px}
   .ferro-nome{font-size:14px;letter-spacing:-.02em}
   .langs a,.langs [aria-current]{min-width:44px;min-height:44px;font-size:14px}
   .botao-3d{min-height:44px}
-  .indice a,.link-quieto,.rodape-fim a,.referencias>li>a:only-child{display:inline-flex;align-items:center;min-height:44px}
+  .indice a,.link-quieto,.rodape-fim a{display:inline-flex;align-items:center;min-height:44px}
+  /* listas do rodapé (rodada 11): cada item com o mesmo respiro, seja link, seja frase; o link corre com o texto
+     e ganha altura de toque sem empurrar as linhas */
+  .referencias>li{padding:10px 0}
+  .referencias>li>a:only-child{padding:11px 0}
   .indice a{padding-block:0}
-  .referencias{gap:2px}
+  .referencias{gap:0}
   .rodape-grade{gap:18px}
   .pino a{min-width:44px;min-height:44px}
   .mapa-card-fechar,.esteira-painel button{width:44px;height:44px;min-width:44px;min-height:44px}
@@ -969,3 +974,34 @@ html:not(.js) .glosa .sr{position:static;width:auto;height:auto;overflow:visible
 /* B2, por último: o atalho «font» das regras acima desliga as versaletes, então elas são ligadas aqui, depois de tudo */
 .main-nav,.indice nav,.langs,.selo,.estado,.caminho-num,.mapa-card-passo-rot,.diario time,.ficha-jogo dt,.partes dt,.rodape h2,.rodape-sub,.dobra-n{font-feature-settings:"smcp","c2sc";letter-spacing:.05em}
 .botao,.link-quieto,.botao-3d,.js .indice-botao,.js .acender,.som-botao,.desfecho-escolha,.skip,.legenda,.ferros-dica{font-feature-settings:"smcp";letter-spacing:.05em}
+
+/* Rodadas 10 e 11 · a arte de cada espaço é um arquivo, com nome e tamanho fixos em assets/arte/: capa-<n>.webp
+   (600 × 600) e retrato-<nome>.webp (600 × 750). As capas das encomendas trazem as estampas do projeto, só tinta sobre
+   fundo transparente. Os retratos ainda são molduras vazias, feitas com os florões do folheto de 1919: a legenda fica
+   por trás da moldura, e a arte de verdade, gravada no mesmo arquivo com fundo opaco, cobre a legenda. */
+.fc-vago{position:relative;width:88%;padding:0;border:0}
+.fc-vago img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.fc-n{display:block}
+.encomenda .fc-tit{display:grid;place-content:center;min-height:2.2em}
+.encomenda{grid-template-columns:minmax(0,190px) minmax(0,1fr)}
+@media (max-width:560px){.folha-capa{float:none;width:188px;max-width:100%;margin:0 auto 18px}.fc-vago{width:88%}.encomenda .fc-tit{font-size:18px}}
+
+/* Rodada 10 · A5, «Gente do Sertão de Cinzas»: cinco pessoas, uma linha cada, e a moldura do retrato. */
+.gente{padding-top:var(--vao);position:relative;z-index:2}
+.gente>.wrap{padding:44px clamp(22px,4vw,52px) 40px}
+.gente-cab{max-width:920px}
+.gente-cab p:last-child{max-width:760px;color:var(--cinza)}
+.gente-lista{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 22px}
+.pessoa h3{margin:0 0 6px;font:400 24px/1.1 var(--madeira);color:var(--pergaminho)}
+.pessoa p{margin:0;font-size:17px;color:var(--cinza)}
+.retrato{position:relative;margin:0 0 14px;padding:10px;background:var(--pergaminho);border:1px solid #9c8a66}
+.retrato img{position:relative;z-index:1;display:block;width:100%;height:auto}
+.retrato-vago{position:absolute;inset:10px;display:grid;place-items:center;padding:0 16%;text-align:center;font:italic 15px/1.3 var(--texto);color:#5b4630}
+@media (max-width:1000px){.gente-lista{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){
+  .gente-lista{grid-template-columns:minmax(0,1fr);gap:22px}
+  .pessoa{display:grid;grid-template-columns:124px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:16px}
+  .retrato{grid-row:1 / span 2;align-self:start;margin:0;padding:8px}
+  .retrato-vago{inset:8px;padding:0 13%;font-size:14px}
+  .pessoa h3{font-size:22px}
+}

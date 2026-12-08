@@ -1,4 +1,4 @@
-// Arribação · os rios e os caminhos sobre o mapa de 1800, em pixels do desenho (1800 x 1810).
+// Sertão de Cinzas · os rios e os caminhos sobre o mapa de 1800, em pixels do desenho (1800 x 1810).
 // Rios: traçados à mão sobre o próprio mapa de Mariano Gregório do Amaral (pontos de passagem escolhidos um a um,
 // e entre eles o traço de tinta do desenho). A cartela do mapa diz: «os rios se cortão em tempo de verão, excepto o
 // Salgado, que corre até abaixo do Icó três Legoas». Por isso o Jaguaribe aparece de leito seco, e o Salgado com

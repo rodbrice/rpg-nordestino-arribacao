@@ -1,4 +1,4 @@
-// Arribação · a Serra de Uruburetama em miniatura, pela povoação de Santa Cruz (Itapajé desde 1938), no alto da
+// Sertão de Cinzas · a Serra de Uruburetama em miniatura, pela povoação de Santa Cruz (Itapajé desde 1938), no alto da
 // serra, como seria entre 1890 e 1930. Medidas em metros; x para a direita e z para a frente, de quem olha a Matriz.
 // Fontes (créditos no rodapé e em referencias/fontes.md):
 // - a Matriz de São Francisco, "com sua linda tôrre medindo 36 metros de altura, construída ... de 1870 a 1878"

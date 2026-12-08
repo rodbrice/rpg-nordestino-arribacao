@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aqui o rastro some · Sertão de Cinzas</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0a09">
+  <link rel="icon" href="https://rodbrice.github.io/rpg-nordestino-arribacao/assets/cursores/lampiao.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="https://rodbrice.github.io/rpg-nordestino-arribacao/assets/img/icone-180.png">
+  <!-- A página de endereço errado. O GitHub Pages a mostra em qualquer endereço que não exista, raso ou fundo; por isso
+       todos os endereços daqui são absolutos, e o estilo vem nesta própria página. -->
+  <style>
+    @font-face{font-family:"IM Fell English SC";src:url("https://rodbrice.github.io/rpg-nordestino-arribacao/assets/fontes/IMFellEnglishSC.woff2") format("woff2");font-weight:400;font-display:swap}
+    @font-face{font-family:"Alegreya";src:url("https://rodbrice.github.io/rpg-nordestino-arribacao/assets/fontes/Alegreya-wght.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+    @font-face{font-family:"Alegreya";src:url("https://rodbrice.github.io/rpg-nordestino-arribacao/assets/fontes/Alegreya-Italic-wght.woff2") format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+    :root{--noite:#0b0a09;--pergaminho:#E5D3AE;--ocre:#C49A55;--cinza:#c3b495;--carvao:#11100E;
+      --madeira:"IM Fell English SC",Georgia,serif;--texto:"Alegreya",Georgia,serif;--cursor:default;--cursor-clique:pointer}
+    @media (hover:hover) and (pointer:fine){:root{--cursor:url("https://rodbrice.github.io/rpg-nordestino-arribacao/assets/cursores/lampiao.svg") 10 2,default;--cursor-clique:url("https://rodbrice.github.io/rpg-nordestino-arribacao/assets/cursores/lampiao-clique.svg") 10 2,pointer}}
+    *{box-sizing:border-box}
+    html{background:var(--noite);cursor:var(--cursor)}
+    body{margin:0;color:var(--pergaminho);font:19px/1.55 var(--texto)}
+    a{color:var(--ocre);cursor:var(--cursor-clique)}
+    a:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+    .sumiu{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto;isolation:isolate;overflow:hidden}
+    .sumiu-foto{position:absolute;inset:0;z-index:-1}
+    .sumiu-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:brightness(.5)}
+    .sumiu-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,10,9,.82),rgba(11,10,9,.42) 62%,rgba(11,10,9,.2))}
+    .sumiu-texto{align-self:center;width:min(1240px,calc(100% - 48px));margin:0 auto;padding:56px 0 40px}
+    .rubrica{margin:0 0 10px;font:italic 600 16px/1.4 var(--texto);color:var(--ocre)}
+    .rubrica::before{content:"";display:block;width:243px;max-width:100%;height:16px;margin:0 0 18px;background:var(--ocre);
+      -webkit-mask:url("https://rodbrice.github.io/rpg-nordestino-arribacao/assets/img/ornamentos/floroes.png") left center/auto 100% no-repeat;mask:url("https://rodbrice.github.io/rpg-nordestino-arribacao/assets/img/ornamentos/floroes.png") left center/auto 100% no-repeat}
+    h1{margin:0 0 14px;font:400 clamp(44px,7.4vw,92px)/.98 var(--madeira);letter-spacing:.01em;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+    .porque{max-width:34ch;margin:0 0 26px;font-size:clamp(20px,2vw,24px);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+    .volta{display:inline-flex;align-items:center;min-height:52px;padding:12px 24px;background:var(--ocre);color:var(--carvao);font:700 19px/1.2 var(--texto);font-feature-settings:"smcp","c2sc";letter-spacing:.05em;text-decoration:none}
+    .volta:hover{background:#dcb672}
+    .outras{display:grid;grid-template-columns:repeat(2,minmax(0,340px));gap:18px 40px;margin:44px 0 0;padding:22px 0 0;border-top:1px solid rgba(229,211,174,.3)}
+    .outra h2{margin:0 0 4px;font:400 25px/1.1 var(--madeira);letter-spacing:.01em}
+    .outra p{margin:0;font-size:17px;color:#f0e3c6;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+    .outra .volta{min-height:44px;margin:4px 0 0;padding:6px 0;background:none;color:var(--ocre);font-size:18px;text-decoration:underline;text-underline-offset:4px}
+    .outra .volta:hover{background:none;color:#ecca90}
+    .sumiu-credito{margin:0;padding:12px 24px;background:rgba(11,10,9,.86);border-top:1px solid rgba(229,211,174,.16);font:15px/1.45 var(--texto);color:var(--cinza);text-align:center}
+    .sumiu-credito a{display:inline-block;padding:12px 0;margin:-12px 0;color:var(--pergaminho)}
+    @media (max-width:560px){
+      .sumiu-texto{width:calc(100% - 32px);padding:40px 0 30px}
+      .outras{grid-template-columns:minmax(0,1fr);margin-top:34px}
+      .sumiu-foto img{object-position:86% 50%}
+      .sumiu-foto::after{background:linear-gradient(rgba(11,10,9,.62),rgba(11,10,9,.42))}
+      .sumiu-credito{padding:12px 16px;font-size:14px}
+    }
+    @media (forced-colors:active){.volta{border:1px solid}}
+  </style>
+</head>
+<body>
+  <main class="sumiu">
+    <picture class="sumiu-foto"><source type="image/avif" srcset="https://rodbrice.github.io/rpg-nordestino-arribacao/assets/img/leve/noite-do-sertao-640.avif 640w, https://rodbrice.github.io/rpg-nordestino-arribacao/assets/img/leve/noite-do-sertao-1000.avif 1000w, https://rodbrice.github.io/rpg-nordestino-arribacao/assets/img/leve/noite-do-sertao-1600.avif 1600w" sizes="100vw"><source type="image/webp" srcset="https://rodbrice.github.io/rpg-nordestino-arribacao/assets/img/leve/noite-do-sertao-640.webp 640w, https://rodbrice.github.io/rpg-nordestino-arribacao/assets/img/leve/noite-do-sertao-1000.webp 1000w, https://rodbrice.github.io/rpg-nordestino-arribacao/assets/img/leve/noite-do-sertao-1600.webp 1600w" sizes="100vw"><img src="https://rodbrice.github.io/rpg-nordestino-arribacao/assets/img/noite-do-sertao.jpg" width="1800" height="1200" alt=""></picture>
+    <div class="sumiu-texto">
+      <p class="rubrica" lang="pt-BR">Sertão de Cinzas</p>
+      <div class="lingua" lang="pt-BR">
+        <h1 class="dito">Aqui o rastro some.</h1>
+        <p class="porque">Esta página não existe, ou mudou de lugar.</p>
+        <a class="volta" href="https://rodbrice.github.io/rpg-nordestino-arribacao/">Voltar para a feira</a>
+      </div>
+      <div class="outras">
+        <div class="lingua outra" lang="en">
+          <h2 class="dito">The tracks end here.</h2>
+          <p class="porque">This page does not exist, or has moved.</p>
+          <a class="volta" href="https://rodbrice.github.io/rpg-nordestino-arribacao/en/">Back to the fair</a>
+        </div>
+        <div class="lingua outra" lang="es">
+          <h2 class="dito">Aquí se pierde el rastro.</h2>
+          <p class="porque">Esta página no existe, o cambió de lugar.</p>
+          <a class="volta" href="https://rodbrice.github.io/rpg-nordestino-arribacao/es/">Volver a la feria</a>
+        </div>
+      </div>
+    </div>
+    <p class="sumiu-credito">Foto: <a href="https://commons.wikimedia.org/wiki/File:Noite_do_Sert%C3%A3o.jpg">Fabio Tavora, <cite>Noite do Sertão</cite></a>, Irauçuba (CE), 2016 · CC BY-SA 4.0 · <span lang="pt-BR">exibida escurecida</span> · <span lang="en">shown darkened</span> · <span lang="es">mostrada oscurecida</span></p>
+  </main>
+  <script>
+    // Quem errou o endereço dentro de /en/ ou /es/ lê primeiro na sua língua: a frase grande troca de lugar com a dela.
+    (function () {
+      var m = /^\/(en|es)(\/|$)/.exec(location.pathname.replace(/^\/rpg-nordestino-arribacao/, ""));
+      if (!m) return;
+      var a = document.querySelector(".lingua"), b = document.querySelector('.lingua[lang="' + m[1] + '"]');
+      if (!a || !b || a === b) return;
+      [".dito", ".porque", ".volta"].forEach(function (q) {
+        var x = a.querySelector(q), y = b.querySelector(q), t = x.textContent; x.textContent = y.textContent; y.textContent = t;
+        if (x.href) { t = x.href; x.href = y.href; y.href = t; }
+      });
+      b.lang = a.lang; a.lang = m[1]; document.documentElement.lang = m[1];
+      document.title = a.querySelector(".dito").textContent.replace(/\.$/, "") + " · Sertão de Cinzas";
+    })();
+  </script>
+</body>
+</html>

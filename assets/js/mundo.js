@@ -1,4 +1,4 @@
-// Arribação · o mundo em 3D (three.js r187, licença MIT, nesta pasta). Carregado sob demanda por script.js.
+// Sertão de Cinzas · o mundo em 3D (three.js r187, licença MIT, nesta pasta). Carregado sob demanda por script.js.
 // O mapa manuscrito de 1800 (Mariano Gregório do Amaral, domínio público) assentado sobre o relevo real do Ceará
 // (Copernicus GLO-90), à noite, sob a lua e uma lamparina. A câmera só se move quando alguém escolhe um lugar (um nome
 // sobre o mapa, o roteiro ou o card): ela voa direto, rente ao relevo, e a rolagem só rola a página. Atrás da leitura,

@@ -1,4 +1,4 @@
-// Arribação · Riacho do Sangue em miniatura (a vila que é hoje Jaguaretama), como seria entre 1890 e 1930: uma vila
+// Sertão de Cinzas · Riacho do Sangue em miniatura (a vila que é hoje Jaguaretama), como seria entre 1890 e 1930: uma vila
 // pequena de gado, em volta da matriz da freguesia de 1784. Medidas em metros; x para a direita e z para a frente, de
 // quem olha a Matriz. Fontes (créditos no rodapé e em referencias/fontes.md):
 // - a Matriz de Nossa Senhora da Conceição, da freguesia criada "por Provisão de 6 de abril" de 1784 (IBGE,

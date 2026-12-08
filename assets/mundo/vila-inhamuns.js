@@ -1,4 +1,4 @@
-// Arribação · o Sertão dos Inhamuns em miniatura, pela vila de São João do Príncipe (Tauá desde 1892), a terra dos
+// Sertão de Cinzas · o Sertão dos Inhamuns em miniatura, pela vila de São João do Príncipe (Tauá desde 1892), a terra dos
 // Feitosas, como seria entre 1890 e 1930. Medidas em metros; x para a direita e z para a frente, de quem olha a
 // Matriz. Fontes (créditos no rodapé e em referencias/fontes.md):
 // - a Matriz de Nossa Senhora do Rosário, erguida em 1762, "em torno da qual foram construídas residências" (Feitosa,

@@ -1,4 +1,4 @@
-// Arribação · Jardim em miniatura, como seria entre 1890 e 1930: a cidade no fundo do vale, com as encostas do Araripe
+// Sertão de Cinzas · Jardim em miniatura, como seria entre 1890 e 1930: a cidade no fundo do vale, com as encostas do Araripe
 // subindo atrás (o relevo é o real; a maquete fica no ponto do vale a 620 m, a altitude que a Enciclopédia dos
 // Municípios dá para a sede, uns 7 km do ponto que o ajuste do relevo dá para a cidade). Medidas em
 // metros; x para a direita e z para a frente, de quem olha a Matriz. Fontes (créditos no rodapé e em

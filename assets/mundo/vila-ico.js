@@ -1,4 +1,4 @@
-// Arribação · Icó em miniatura, como seria entre 1890 e 1930. Medidas em metros; x para a direita e z para a
+// Sertão de Cinzas · Icó em miniatura, como seria entre 1890 e 1930. Medidas em metros; x para a direita e z para a
 // frente, de quem olha a Matriz. Cada prédio segue fotos reais e a cartilha do Iphan sobre o conjunto tombado
 // (créditos no rodapé da página e em referencias/fontes.md):
 // - a Matriz de Nossa Senhora da Expectação: uma torre só, à esquerda, com relógio, sineira e cupulim com quatro
